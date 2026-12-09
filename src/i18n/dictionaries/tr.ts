@@ -43,7 +43,7 @@ export const trDictionary: Dictionary = {
     "Seçilen her olasılık yaklaşık %15 genişletilip birleştirilir. Bu bir güven aralığı değildir.",
   assumptionsTitle: "Hesaplama yöntemi",
   assumptionsBody:
-    "Seçilen olasılıklar çarpılır, sonra {alpha} kuvvetine yükseltilir. 1'den küçük bir üs, 1'den küçük olasılığı büyütür; birlikte görülen özellikleri dengelemek içindir. Taban, {country} nüfusudur (nüfus yılı {year}). Yaş seçilince sigara, eğitim, boy ve medeni hal o yaşa göre hesaplanır. Her ülkede aynı küresel tahmini kullanan özellikler sayıya katılmaz.",
+    "Seçilen olasılıklar çarpılır, sonra {alpha} kuvvetine yükseltilir. 1'den küçük bir üs, 1'den küçük olasılığı büyütür; birlikte görülen özellikleri dengelemek içindir. Taban, {country} nüfusudur (nüfus yılı {year}). Yaş seçilince tütün, eğitim, boy, alkol ve medeni hal o yaşa göre hesaplanır. Telefon işletim sistemi cihaz payıdır ve sayıya katılmaz.",
   countryStepTitle: "İlk soru: Ülke",
   countryStepBody:
     "Tahmin bu ülkenin nüfusunu kullanır. Sonraki sorular da o ülkenin olasılıklarını kullanır.",
@@ -51,7 +51,7 @@ export const trDictionary: Dictionary = {
   loadingCountry: "Ülke verisi yükleniyor…",
   datasetLoadError: "Bu ülkenin verisi yüklenemedi.",
   syntheticTraitNote:
-    "Bu özellik her ülkede aynı küresel tahmini kullanır, bu yüzden sayıya dahil edilmez.",
+    "Bu bir telefon payıdır, kişi payı değil, bu yüzden sayı değişmez.",
   syntheticExcludedNote: "Sayıya dahil değil:",
   sourceLabel: "Kaynak",
   yearLabel: "Veri yılı",

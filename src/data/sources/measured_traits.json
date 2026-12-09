@@ -1,0 +1,196 @@
+{
+  "blood_type": {
+    "turkiye": {
+      "year": 2021,
+      "source": "Sağdur et al. 2025, Turkish Journal of Medical Sciences, Turkish Red Crescent donors 1998–2021, n=9,587,592, CC BY 4.0. Donors are mostly men aged 18–70, not a census.",
+      "values": {
+        "o_plus": 0.2974471588,
+        "a_plus": 0.3715872557,
+        "b_plus": 0.1443269593,
+        "ab_plus": 0.0661736544,
+        "o_minus": 0.0423317972,
+        "a_minus": 0.0497336558,
+        "b_minus": 0.0192538439,
+        "ab_minus": 0.009145675
+      }
+    },
+    "united_states": {
+      "year": 2014,
+      "source": "Stanford Blood Center, citing the AABB Technical Manual, 18th edition, as a US population educational estimate.",
+      "values": {
+        "o_plus": 0.374,
+        "a_plus": 0.357,
+        "b_plus": 0.085,
+        "ab_plus": 0.034,
+        "o_minus": 0.066,
+        "a_minus": 0.063,
+        "b_minus": 0.015,
+        "ab_minus": 0.006
+      }
+    },
+    "mexico": {
+      "year": 2016,
+      "source": "Canizalez-Román et al. 2018, BioMed Research International, 271,164 clinic patients in 17 states, tested 2014–2016, CC BY 4.0. State shares differ widely.",
+      "values": {
+        "o_plus": 0.5926,
+        "a_plus": 0.2608,
+        "b_plus": 0.0853,
+        "ab_plus": 0.0171,
+        "o_minus": 0.0256,
+        "a_minus": 0.0135,
+        "b_minus": 0.004,
+        "ab_minus": 0.001
+      }
+    },
+    "japan": {
+      "source": "Japanese Red Cross Hyogo blood center. ABO shares are labeled approximate. Rh-negative is stated as 0.5%, and the eight types are ABO multiplied by that split.",
+      "values": {
+        "o_plus": 0.2985,
+        "a_plus": 0.398,
+        "b_plus": 0.199,
+        "ab_plus": 0.0995,
+        "o_minus": 0.0015,
+        "a_minus": 0.002,
+        "b_minus": 0.001,
+        "ab_minus": 0.0005
+      }
+    },
+    "germany": {
+      "source": "DRK-Blutspendedienste, eight blood types stated for the population.",
+      "values": {
+        "o_plus": 0.35,
+        "a_plus": 0.37,
+        "b_plus": 0.09,
+        "ab_plus": 0.04,
+        "o_minus": 0.06,
+        "a_minus": 0.06,
+        "b_minus": 0.02,
+        "ab_minus": 0.01
+      }
+    },
+    "france": {
+      "source": "Établissement français du sang, eight blood types stated for the population. Page dated 26 January 2026; the underlying study year is not named.",
+      "values": {
+        "o_plus": 0.36,
+        "a_plus": 0.38,
+        "b_plus": 0.08,
+        "ab_plus": 0.03,
+        "o_minus": 0.06,
+        "a_minus": 0.07,
+        "b_minus": 0.01,
+        "ab_minus": 0.01
+      }
+    },
+    "italy": {
+      "source": "Istituto Superiore di Sanità, ISSalute, eight blood types. Updated 14 March 2025. The page does not name an Italian sample.",
+      "values": {
+        "o_plus": 0.39,
+        "a_plus": 0.36,
+        "b_plus": 0.075,
+        "ab_plus": 0.025,
+        "o_minus": 0.07,
+        "a_minus": 0.06,
+        "b_minus": 0.015,
+        "ab_minus": 0.005
+      }
+    },
+    "netherlands": {
+      "source": "Sanquin, eight blood types stated for people in the Netherlands.",
+      "values": {
+        "o_plus": 0.382,
+        "a_plus": 0.366,
+        "b_plus": 0.077,
+        "ab_plus": 0.025,
+        "o_minus": 0.068,
+        "a_minus": 0.064,
+        "b_minus": 0.013,
+        "ab_minus": 0.005
+      }
+    },
+    "switzerland": {
+      "source": "Blutspende SRK Schweiz, eight blood types stated for the Swiss population.",
+      "values": {
+        "o_plus": 0.35,
+        "a_plus": 0.38,
+        "b_plus": 0.08,
+        "ab_plus": 0.04,
+        "o_minus": 0.06,
+        "a_minus": 0.07,
+        "b_minus": 0.01,
+        "ab_minus": 0.01
+      }
+    }
+  },
+  "eye_color": {
+    "poland": {
+      "year": 2016,
+      "source": "Pośpiech et al. 2016, International Journal of Legal Medicine, 1,020 unrelated Polish adults, CC BY 4.0. Gray and amber were not separate scores.",
+      "values": {
+        "brown": 0.13725490196,
+        "blue": 0.52450980392,
+        "hazel": 0.2137254902,
+        "green": 0.12450980392
+      }
+    },
+    "denmark": {
+      "year": 2009,
+      "source": "Mengel-From et al. 2009, BMC Genetics, n=382 people of north European ancestry in Denmark, CC BY 2.0. Blue includes grey. Brown includes hazel.",
+      "values": {
+        "blue": 0.70157068063,
+        "green": 0.11780104712,
+        "brown": 0.18062827225
+      }
+    },
+    "brazil": {
+      "year": 2014,
+      "source": "Ruiz-Linares et al. 2014, PLOS Genetics, CANDELA sample in Porto Alegre, CC BY. Equal-sex mean. Honey eyes are in Other. Not a census.",
+      "values": {
+        "blue": 0.08,
+        "green": 0.145,
+        "other": 0.03,
+        "brown": 0.745
+      }
+    },
+    "colombia": {
+      "year": 2014,
+      "source": "Ruiz-Linares et al. 2014, PLOS Genetics, CANDELA sample in Medellín, CC BY. Equal-sex mean. Honey eyes are in Other. Not a census.",
+      "values": {
+        "blue": 0.02,
+        "green": 0.08,
+        "other": 0.105,
+        "brown": 0.795
+      }
+    }
+  },
+  "hair_color": {
+    "denmark": {
+      "year": 2009,
+      "source": "Mengel-From et al. 2009, BMC Genetics, n=382 people of north European ancestry in Denmark, CC BY 2.0. Brown includes black, brown, and dark blond. Red includes auburn.",
+      "description": {
+        "en": "Brown here includes black, brown, and dark blond, because the study did not separate them. Red includes auburn.",
+        "tr": "Kahverengi burada siyahı, kahverengiyi ve koyu sarıyı da kapsar; çalışma bunları ayırmamış. Kızıl, kestaneyi de kapsar."
+      },
+      "values": {
+        "blonde": 0.45811518325,
+        "brown": 0.49738219895,
+        "red": 0.0445026178
+      }
+    }
+  },
+  "diet_type": {
+    "netherlands": {
+      "year": 2023,
+      "source": "CBS, RIVM, and Voedingscentrum, Gezondheidsenquête/Leefstijlmonitor 2023, CC BY 4.0. Omnivore collapses the three rows that still include meat, including meatless meals. This is a derivation of the six published rows.",
+      "description": {
+        "en": "Omnivore includes people who still eat meat, even if some main meals are meatless. The Dutch survey's flexitarian rows were not a separate answer.",
+        "tr": "Hepçil, hâlâ et yiyenleri kapsar; bazı ana öğünler etsiz olsa da. Hollanda anketindeki esnek satırlar ayrı bir seçenek değildir."
+      },
+      "values": {
+        "omnivore": 0.951,
+        "vegetarian": 0.023,
+        "vegan": 0.005,
+        "pescatarian": 0.021
+      }
+    }
+  }
+}

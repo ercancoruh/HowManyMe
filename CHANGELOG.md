@@ -8,4 +8,6 @@
 - The result shows an approximate “1 in N” figure from the displayed count.
 - Starting over asks for confirmation. A result link can be copied; the answers live in the address hash and are not sent as a page request.
 - Wizard answers are kept in the tab and are no longer written to session storage.
+- Blood type, eye color, hair color, and diet are counted only where a cited country series exists. Countries without that series are not asked the question. Pet ownership is omitted. Phone operating system stays out of the count because it is a share of devices.
+- Education uses one attainment year and does not invent a missing rung. Sex is the two World Bank shares. Religion names Judaism and keeps folk religions inside the remaining group. Recorded alcohol of zero liters is counted as never. Adult height uses the country mean when both sex means are available. The tobacco question is labeled as tobacco use.
 - Theme and language settings use `howmanyme.theme` and `howmanyme.language`.

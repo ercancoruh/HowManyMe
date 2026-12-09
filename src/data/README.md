@@ -24,7 +24,7 @@ Each attribute can include:
 - `optional`: if users can safely skip the question.
 - `sensitive`: if trait can be privacy-sensitive in some regions.
 
-`src/data/questions.manifest.json` lists `syntheticAttributeIds`. Those traits are the same global prior in every country. The app shows them and does not multiply them into the estimate.
+`src/data/questions.manifest.json` lists `syntheticAttributeIds`. Right now that is only `mobile_os`: a device share, shown in the wizard and left out of the people count. Blood type, eye color, hair color, and diet are asked only where `src/data/sources/measured_traits.json` has a cited series, and those answers are multiplied in.
 
 ## Update policy
 
@@ -49,7 +49,7 @@ Committed inputs live under `src/data/sources/` (see `sources.lock.json` for URL
 - **`smoker_status`**: the country adult rate applies from age 15. Younger ages are never smoked. The stored share is the age-weighted mixture.
 - **`education_level`**: World Bank attainment is the 25+ mix. Younger ages keep only levels that can be completed by that age, renormalized from the country's 25+ mix.
 - **`marital_status`**: a global age schedule, not a country census. Ages under 15 are never married. The country's age structure weights the stored share, so this trait is included in the count.
-- **Other traits**: Literature-based priors and short citations are maintained in `literaturePatches()` inside `scripts/build-attributes.mts` (Pew, WHO, UNESCO/UIS, StatCounter, Findex, etc.). Some items (eye colour, hair colour, diet, pets, blood type) are explicitly **synthetic global marginals**, not census counts.
+- **Other traits**: Country series and short citations are applied in `scripts/build-attributes.mts`. Blood type, eye color, hair color, and diet come from `measured_traits.json` where a source was opened. Pet ownership has no open exclusive distribution, so the question is omitted. Education uses one UIS year and does not invent a missing rung. Adult height uses the NCD-RisC country mean from the OWID CSVs.
 
 Regenerate datasets after editing sources or the script:
 

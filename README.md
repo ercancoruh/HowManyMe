@@ -22,7 +22,7 @@ For selected attributes:
 
 When age is selected, smoking, education, height, and marital status use the probability for that age instead of the population-wide share. Smoking applies the adult rate from age 15. Education uses the 25+ attainment mix, and younger ages keep only levels that can be completed by then. Height follows a growth curve, and shifts when sex is selected. Marital status follows a global age schedule weighted by the country's age structure. The stored probability, used when age is not selected, is that age-weighted marginal. `alpha` is applied after this step.
 
-Traits in `syntheticAttributeIds` inside `src/data/questions.manifest.json` (blood type, eye color, hair color, diet, pets) use one global estimate in every country. The wizard still asks them, and they are left out of the count.
+Blood type, eye color, hair color, and diet are multiplied in only for countries with a cited series. Countries without that series are not asked those questions, and they are not filled with a world guess. Phone operating system stays in `syntheticAttributeIds` because it is a share of devices, not of people.
 
 The app also shows a sensitivity band: each selected probability is widened by about 15% and compounded. That band is not a confidence interval.
 

@@ -42,7 +42,7 @@ export const enDictionary: Dictionary = {
     "Each selected probability is widened by about 15% on either side, then compounded. This is not a confidence interval.",
   assumptionsTitle: "How this is calculated",
   assumptionsBody:
-    "Selected probabilities are multiplied, then raised to {alpha}. An exponent below 1 makes a probability below 1 larger, which offsets traits that tend to occur together. The baseline is the population of {country} (population year {year}). When age is selected, smoking, education, height, and marital status use that age. Traits that use the same global estimate in every country are left out of the count.",
+    "Selected probabilities are multiplied, then raised to {alpha}. An exponent below 1 makes a probability below 1 larger, which offsets traits that tend to occur together. The baseline is the population of {country} (population year {year}). When age is selected, tobacco, education, height, alcohol, and marital status use that age. A phone operating system is a share of devices and is left out of the count.",
   countryStepTitle: "First question: Country",
   countryStepBody:
     "The estimate uses this country's population. Later questions use that country's probabilities.",
@@ -50,7 +50,7 @@ export const enDictionary: Dictionary = {
   loadingCountry: "Loading this country's data…",
   datasetLoadError: "This country's data could not be loaded.",
   syntheticTraitNote:
-    "This trait uses the same global estimate in every country, so it does not change the count.",
+    "This is a share of phones, not of people, so it does not change the count.",
   syntheticExcludedNote: "Not part of the count:",
   sourceLabel: "Source",
   yearLabel: "Data year",

@@ -140,5 +140,48 @@ describe("country datasets", () => {
     expect(marriedChild.excludedAttributeIds).not.toContain("marital_status")
     expect(marriedChild.expectedCount).toBeLessThan(1)
     expect(marriedAdult.expectedCount).toBeGreaterThan(100_000)
+
+    const withBlood = estimateHowManyLikeMe(turkiye, {
+      age_band: "age_30_34",
+      blood_type: "a_plus",
+    })
+    const adultAge = estimateHowManyLikeMe(turkiye, { age_band: "age_30_34" })
+    expect(withBlood.expectedCount).toBeLessThan(adultAge.expectedCount)
+    expect(withBlood.excludedAttributeIds).not.toContain("blood_type")
+    const withPhone = estimateHowManyLikeMe(turkiye, {
+      age_band: "age_30_34",
+      mobile_os: "android",
+    })
+    expect(withPhone.excludedAttributeIds).toContain("mobile_os")
+    expect(withPhone.expectedCount).toBeCloseTo(adultAge.expectedCount)
+  })
+
+  it("asks cited trait series and skips countries that have none", async () => {
+    const turkiye = await loadDatasetForCountry("turkiye")
+    const india = await loadDatasetForCountry("india")
+    const poland = await loadDatasetForCountry("poland")
+    const netherlands = await loadDatasetForCountry("netherlands")
+    expect(
+      turkiye.attributes
+        .find((attribute) => attribute.id === "blood_type")
+        ?.values.find((value) => value.id === "a_plus")?.p
+    ).toBeCloseTo(0.3716, 3)
+    expect(
+      india.attributes.some((attribute) => attribute.id === "blood_type")
+    ).toBe(false)
+    expect(
+      india.attributes.some((attribute) => attribute.id === "eye_color")
+    ).toBe(false)
+    expect(
+      poland.attributes.some((attribute) => attribute.id === "eye_color")
+    ).toBe(true)
+    expect(
+      netherlands.attributes.some((attribute) => attribute.id === "diet_type")
+    ).toBe(true)
+    expect(
+      turkiye.attributes
+        .find((attribute) => attribute.id === "sex")
+        ?.values.some((value) => value.id === "other")
+    ).toBe(false)
   })
 })

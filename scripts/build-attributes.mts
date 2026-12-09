@@ -23,6 +23,9 @@ const lockPath = join(sourcesDir, "sources.lock.json")
 const wbPath = join(sourcesDir, "world_bank_population_2023_snapshot.json")
 const owidPath = join(sourcesDir, "owid_world_broad_age_2023.csv")
 const age5yPath = join(sourcesDir, "wb_age_5y_2023.json")
+const measuredTraitsPath = join(sourcesDir, "measured_traits.json")
+const heightMenPath = join(sourcesDir, "owid_height_men.csv")
+const heightWomenPath = join(sourcesDir, "owid_height_women.csv")
 const owidReligiousAnyPath = join(sourcesDir, "owid_religious_composition.csv")
 const owidReligiousChristiansPath = join(sourcesDir, "owid_religion_christians.csv")
 const owidReligiousMuslimsPath = join(sourcesDir, "owid_religion_muslims.csv")
@@ -114,6 +117,7 @@ const WB_ALCOHOL_PER_CAPITA = "SH.ALC.PCAP.LI"
 const WB_EDU_PRIMARY_PLUS = "SE.PRM.CUAT.ZS"
 const WB_EDU_LOWER_SEC_PLUS = "SE.SEC.CUAT.LO.ZS"
 const WB_EDU_UPPER_SEC_PLUS = "SE.SEC.CUAT.UP.ZS"
+const WB_EDU_SHORT_PLUS = "SE.TER.CUAT.ST.ZS"
 const WB_EDU_BACHELOR_PLUS = "SE.TER.CUAT.BA.ZS"
 const WB_EDU_MASTER_PLUS = "SE.TER.CUAT.MS.ZS"
 
@@ -149,7 +153,7 @@ function assignMarginal(values: DatasetValue[], marginal: Record<string, number>
 }
 
 function withSentence(source: string | undefined, sentence: string): string {
-  const base = source?.trim() ?? ""
+  const base = (source?.trim() ?? "").replace(/[.\s]+$/, "")
   if (base.includes(sentence)) return base
   return base.length > 0 ? `${base}. ${sentence}` : sentence
 }
@@ -178,12 +182,47 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
     )
     smoker.source = withSentence(
       smoker.source,
-      "Adult prevalence is applied from age 15; younger ages are never smoked",
+      "The adult figure is current tobacco use from age 15, including smokeless tobacco. Former versus never, among people who are not current users, follows one global ratio. Younger ages are never smoked",
     )
     smoker.description = {
-      en: "Self-reported smoking. The adult rate applies from age 15. Younger ages are counted as never smoked.",
-      tr: "Beyana dayalı sigara kullanımı. Yetişkin oranı 15 yaşından itibaren uygulanır. Daha genç yaşlar hiç içmemiş sayılır.",
+      en: "Current tobacco use, smoked or smokeless, from age 15. Former versus never is not a country survey. Younger ages are counted as never smoked.",
+      tr: "15 yaşından itibaren tütün kullanımı, dumansız tütün dahil. Bırakan ile hiç kullanmamış ayrımı ülke anketi değildir. Daha genç yaşlar hiç içmemiş sayılır.",
     }
+  }
+
+  const alcohol = attrs.find((attribute) => attribute.id === "alcohol_status")
+  if (alcohol) {
+    const adult = Object.fromEntries(alcohol.values.map((value) => [value.id, value.p]))
+    const conditioning: AttributeConditioning = {
+      kind: "adult_only",
+      childValueId: "never",
+      adult,
+    }
+    alcohol.conditioning = conditioning
+    assignMarginal(
+      alcohol.values,
+      populationMarginal(
+        conditioning,
+        alcohol.values.map((value) => value.id),
+        shares,
+      ),
+    )
+    const onlyNever = alcohol.values.length === 1 && alcohol.values[0]?.id === "never"
+    alcohol.source = withSentence(
+      alcohol.source,
+      onlyNever
+        ? "Under 15 is counted as never"
+        : "Under 15 is counted as never. The split of adult drinkers into rarely, monthly, and weekly is a formula from liters per person, not a frequency survey",
+    )
+    alcohol.description = onlyNever
+      ? {
+          en: "Recorded liters per adult are zero, so this is counted as never, including under 15.",
+          tr: "Yetişkin başına kayıtlı litre sıfır. 15 yaş altı dahil, hiç içmez sayılır.",
+        }
+      : {
+          en: "How often you drink. Under 15 is counted as never. Only the country's liters per adult are measured; the frequency split is a formula.",
+          tr: "Ne sıklıkla içki içtiğin. 15 yaş altı hiç içmez sayılır. Ölçülen, yetişkin başına litredir; sıklık ayrımı bir formüldür.",
+        }
   }
 
   const education = attrs.find((attribute) => attribute.id === "education_level")
@@ -211,7 +250,10 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
 
   const height = attrs.find((attribute) => attribute.id === "height_band")
   if (height) {
-    const conditioning: AttributeConditioning = { kind: "height_curve" }
+    const previous = height.conditioning
+    const femaleMean = previous?.kind === "height_curve" ? previous.femaleMean : undefined
+    const maleMean = previous?.kind === "height_curve" ? previous.maleMean : undefined
+    const conditioning: AttributeConditioning = { kind: "height_curve", femaleMean, maleMean }
     height.conditioning = conditioning
     assignMarginal(
       height.values,
@@ -221,12 +263,21 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
         shares,
       ),
     )
-    height.source =
-      "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: mean 164.7 cm, sd 11.35 (NCD-RisC-informed). Selecting sex shifts adults by −5.7 cm (female) or +6.3 cm (male), sd 7."
-    height.year = 2024
-    height.description = {
-      en: "Choose the 5 cm height bracket that best matches you. Children use a growth curve, not the adult average. Selecting sex shifts the adult curve.",
-      tr: "Sana en uygun 5 cm'lik boy aralığını seç. Çocuklar yetişkin ortalamasıyla değil, büyüme eğrisiyle hesaplanır. Cinsiyet seçmek yetişkin eğrisini kaydırır.",
+    if (femaleMean !== undefined && maleMean !== undefined) {
+      delete height.year
+      height.source = `Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: NCD-RisC mean via OWID, women ${femaleMean.toFixed(1)} cm and men ${maleMean.toFixed(1)} cm (latest birth cohort in the file). Sd 7 cm when sex is selected, otherwise 11.35 cm.`
+      height.description = {
+        en: "Choose the 5 cm height bracket that best matches you. Children use a growth curve. Adults use this country's mean height.",
+        tr: "Sana en uygun 5 cm'lik boy aralığını seç. Çocuklar büyüme eğrisiyle hesaplanır. Yetişkinler bu ülkenin boy ortalamasını kullanır.",
+      }
+    } else {
+      height.source =
+        "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: mean 164.7 cm, sd 11.35. Selecting sex shifts adults by −5.7 cm (female) or +6.3 cm (male), sd 7. No country mean was available."
+      height.year = 2024
+      height.description = {
+        en: "Choose the 5 cm height bracket that best matches you. Children use a growth curve, not the adult average. Selecting sex shifts the adult curve.",
+        tr: "Sana en uygun 5 cm'lik boy aralığını seç. Çocuklar yetişkin ortalamasıyla değil, büyüme eğrisiyle hesaplanır. Cinsiyet seçmek yetişkin eğrisini kaydırır.",
+      }
     }
   }
 
@@ -338,16 +389,16 @@ function literaturePatches(): Record<
 > {
   return {
     sex: {
-      source: "UN Population Division (WPP 2024 medium variant, global sex composition)",
+      source: "UN Population Division (WPP 2024 medium variant, global two-sex composition)",
       year: 2024,
       values: [
         { id: "female", p: 0.4962 },
-        { id: "male", p: 0.4958 },
-        { id: "other", p: 0.008 },
+        { id: "male", p: 0.5038 },
       ],
     },
     blood_type: {
-      source: "AABB / international donor screening summaries (approximate global phenotype mix)",
+      source:
+        "Label list only. A country file includes blood type only when measured_traits.json has a cited series. These shares are not a world estimate.",
       year: 2022,
       values: [
         { id: "o_plus", p: 0.374 },
@@ -362,7 +413,7 @@ function literaturePatches(): Record<
     },
     eye_color: {
       source:
-        "Synthetic global marginal (survey literature; not a census). Brown-dominant prior with wide uncertainty.",
+        "Label list only. A country file includes eye color only when measured_traits.json has a cited series. These shares are not a world estimate.",
       year: 2020,
       description: {
         en: "Illustrative world blend of national surveys; true joint distribution depends strongly on ancestry and geography.",
@@ -380,7 +431,7 @@ function literaturePatches(): Record<
     },
     hair_color: {
       source:
-        "Synthetic global marginal (ethnic composition model; not self-reported census).",
+        "Label list only. A country file includes hair color only when measured_traits.json has a cited series. These shares are not a world estimate.",
       year: 2020,
       description: {
         en: "Black/dark hair categories dominate globally; light hair is rare outside European-descended populations.",
@@ -447,12 +498,13 @@ function literaturePatches(): Record<
         { id: "hinduism", p: 0.152 },
         { id: "unaffiliated", p: 0.16 },
         { id: "buddhism", p: 0.066 },
-        { id: "folk_religions", p: 0.052 },
-        { id: "other_religion", p: 0.01 },
+        { id: "judaism", p: 0.002 },
+        { id: "other_religion", p: 0.06 },
       ],
     },
     diet_type: {
-      source: "Vegetarianism meta-reviews & FAO food pattern estimates (very uncertain global prior)",
+      source:
+        "Label list only. A country file includes diet only when measured_traits.json has a cited series. These shares are not a world estimate.",
       year: 2022,
       values: [
         { id: "omnivore", p: 0.88 },
@@ -463,7 +515,8 @@ function literaturePatches(): Record<
       ],
     },
     pet_ownership: {
-      source: "Euromonitor / industry reports (household-oriented, mapped to self-report buckets)",
+      source:
+        "Label list only. Pet ownership is omitted from country files. No exclusive person-level series was opened.",
       year: 2022,
       values: [
         { id: "no_pet", p: 0.52 },
@@ -527,7 +580,7 @@ async function fetchWorldBankIndicatorLatest(indicator: string): Promise<Map<str
       continue
     }
     const year = Number.parseInt(row.date, 10)
-    if (Number.isNaN(year)) {
+    if (Number.isNaN(year) || year > 2026) {
       continue
     }
     const current = latestByIso2.get(iso2)
@@ -536,6 +589,115 @@ async function fetchWorldBankIndicatorLatest(indicator: string): Promise<Map<str
     }
   }
   return latestByIso2
+}
+
+async function fetchWorldBankIndicatorSeries(
+  indicator: string,
+): Promise<Map<string, WbIndicatorPoint[]>> {
+  const series = new Map<string, WbIndicatorPoint[]>()
+  let page = 1
+  let pages = 1
+  while (page <= pages) {
+    const url = `https://api.worldbank.org/v2/country/all/indicator/${indicator}?format=json&per_page=20000&page=${page}`
+    const response = await fetch(url)
+    if (!response.ok) {
+      throw new Error(`World Bank API request failed for ${indicator}: ${response.status}`)
+    }
+    const payload = (await response.json()) as [
+      { pages: number },
+      { country: { id: string }; date: string; value: number | null }[] | null,
+    ]
+    pages = Math.max(1, payload[0]?.pages ?? 1)
+    for (const row of payload[1] ?? []) {
+      const iso2 = row.country?.id?.toLowerCase()
+      if (!iso2 || iso2.length !== 2) continue
+      if (typeof row.value !== "number" || Number.isNaN(row.value)) continue
+      const year = Number.parseInt(row.date, 10)
+      if (Number.isNaN(year) || year > 2026) continue
+      const points = series.get(iso2) ?? []
+      points.push({ value: row.value, year })
+      series.set(iso2, points)
+    }
+    page += 1
+  }
+  return series
+}
+
+function bestEducationYear(
+  seriesByRung: Record<EduRung, Map<string, WbIndicatorPoint[]>>,
+  iso2: string,
+): { year: number; levels: Partial<Record<EduRung, number>> } | null {
+  const byYear = new Map<number, Partial<Record<EduRung, number>>>()
+  for (const step of EDU_LADDER) {
+    for (const point of seriesByRung[step.rung].get(iso2) ?? []) {
+      const row = byYear.get(point.year) ?? {}
+      row[step.rung] = point.value
+      byYear.set(point.year, row)
+    }
+  }
+  let best: { year: number; count: number; levels: Partial<Record<EduRung, number>> } | null = null
+  for (const [year, levels] of byYear) {
+    const usable = { ...levels }
+    if (usable.master !== undefined && usable.bachelor === undefined) delete usable.master
+    const count = Object.keys(usable).length
+    if (count === 0) continue
+    if (!best || count > best.count || (count === best.count && year > best.year)) {
+      best = { year, count, levels: usable }
+    }
+  }
+  return best ? { year: best.year, levels: best.levels } : null
+}
+
+type MeasuredRow = {
+  year?: number
+  source: string
+  description?: { en: string; tr: string }
+  values: Record<string, number>
+}
+
+function loadMeasuredTraits(): Record<string, Record<string, MeasuredRow>> {
+  return JSON.parse(readFileSync(measuredTraitsPath, "utf8")) as Record<string, Record<string, MeasuredRow>>
+}
+
+function latestHeightByIso3(csvPath: string): Map<string, { value: number; year: number }> {
+  const lines = readFileSync(csvPath, "utf8").trim().split(/\r?\n/)
+  const header = parseCsvRow(lines[0] ?? "")
+  const codeIndex = header.indexOf("code")
+  const yearIndex = header.indexOf("year")
+  const valueIndex = header.length - 1
+  const latest = new Map<string, { value: number; year: number }>()
+  for (let index = 1; index < lines.length; index += 1) {
+    const row = parseCsvRow(lines[index] ?? "")
+    const code = (row[codeIndex] ?? "").trim().toUpperCase()
+    if (!/^[A-Z]{3}$/.test(code)) continue
+    const year = Number.parseInt(row[yearIndex] ?? "", 10)
+    const value = Number.parseFloat(row[valueIndex] ?? "")
+    if (Number.isNaN(year) || Number.isNaN(value)) continue
+    const current = latest.get(code)
+    if (!current || year > current.year) latest.set(code, { value, year })
+  }
+  return latest
+}
+
+function dropZeroValues(values: DatasetValue[]): DatasetValue[] {
+  const kept = values.filter((value) => value.p > 0)
+  return kept.length > 0 ? kept : values
+}
+
+function applyMeasuredRow(attribute: DatasetAttribute, row: MeasuredRow): void {
+  const ids = new Set(Object.keys(row.values))
+  attribute.values = attribute.values.filter((value) => ids.has(value.id))
+  for (const value of attribute.values) value.p = row.values[value.id] ?? 0
+  normalizeValuesList(attribute.values)
+  attribute.source = row.source
+  if (typeof row.year === "number") attribute.year = row.year
+  else delete attribute.year
+  if (row.description) attribute.description = row.description
+}
+
+function removeAttribute(attributes: DatasetAttribute[], id: string): void {
+  const index = attributes.findIndex((attribute) => attribute.id === id)
+  if (index >= 0) attributes.splice(index, 1)
 }
 
 function parseCsvRow(line: string): string[] {
@@ -683,12 +845,10 @@ function applyAlcoholDistributionFromPerCapita(
   litersPerCapita: number,
 ): DatasetValue[] {
   const liters = Math.max(0, litersPerCapita)
-  // Heuristic mapping from WHO/WB total liters-per-adult into frequency buckets.
-  // Tuned to keep plausible mass while reacting to real country differences.
-  const weekly = Math.min(0.45, Math.max(0.03, 0.06 + liters * 0.03))
-  const monthly = Math.min(0.3, Math.max(0.05, 0.08 + liters * 0.014))
-  const rarely = Math.min(0.35, Math.max(0.08, 0.12 + liters * 0.008))
-  const never = Math.max(0.05, 1 - (weekly + monthly + rarely))
+  const weekly = liters === 0 ? 0 : Math.min(0.45, Math.max(0.03, 0.06 + liters * 0.03))
+  const monthly = liters === 0 ? 0 : Math.min(0.3, Math.max(0.05, 0.08 + liters * 0.014))
+  const rarely = liters === 0 ? 0 : Math.min(0.35, Math.max(0.08, 0.12 + liters * 0.008))
+  const never = liters === 0 ? 1 : Math.max(0, 1 - (weekly + monthly + rarely))
 
   const next = values.map((value) => ({ ...value }))
   for (const value of next) {
@@ -701,45 +861,57 @@ function applyAlcoholDistributionFromPerCapita(
   return next
 }
 
-function applyEducationDistributionFromAttainment(args: {
-  primaryPlusPct: number
-  lowerSecPlusPct: number
-  upperSecPlusPct: number
-  bachelorPlusPct?: number
-  masterPlusPct?: number
-}): Record<string, number> {
-  const primaryPlus = Math.max(0, Math.min(1, args.primaryPlusPct / 100))
-  const lowerPlus = Math.max(0, Math.min(primaryPlus, args.lowerSecPlusPct / 100))
-  const upperPlus = Math.max(0, Math.min(lowerPlus, args.upperSecPlusPct / 100))
-  const bachelorPlus = Math.max(0, Math.min(upperPlus, (args.bachelorPlusPct ?? 0) / 100))
-  const masterPlus = Math.max(0, Math.min(bachelorPlus, (args.masterPlusPct ?? 0) / 100))
+type EduRung = "primary" | "lower" | "upper" | "short" | "bachelor" | "master"
 
-  const noFormal = Math.max(0, 1 - primaryPlus)
-  const primary = Math.max(0, primaryPlus - lowerPlus)
-  const lowerSecondary = Math.max(0, lowerPlus - upperPlus)
+const EDU_LADDER: { rung: EduRung; bucket: string }[] = [
+  { rung: "primary", bucket: "primary" },
+  { rung: "lower", bucket: "lower_secondary" },
+  { rung: "upper", bucket: "upper_secondary" },
+  { rung: "short", bucket: "associate" },
+  { rung: "bachelor", bucket: "bachelor" },
+  { rung: "master", bucket: "postgraduate" },
+]
 
-  const bachelor = Math.max(0, bachelorPlus - masterPlus)
-  const postgraduate = masterPlus
-  const nonBachelorUpper = Math.max(0, upperPlus - bachelorPlus)
-  const associate = nonBachelorUpper * 0.18
-  const upperSecondary = Math.max(0, nonBachelorUpper - associate)
+function educationFromOneYear(
+  levels: Partial<Record<EduRung, number>>,
+): Record<string, number> | null {
+  const raw: Partial<Record<EduRung, number>> = { ...levels }
+  if (raw.master !== undefined && raw.bachelor === undefined) delete raw.master
+  const present = EDU_LADDER.filter((step) => typeof raw[step.rung] === "number")
+  if (present.length === 0) return null
 
-  const result = {
-    no_formal: noFormal,
-    primary,
-    lower_secondary: lowerSecondary,
-    upper_secondary: upperSecondary,
-    associate,
-    bachelor,
-    postgraduate,
+  const capped: Partial<Record<EduRung, number>> = {}
+  let ceiling = 100
+  for (const step of present) {
+    const value = Math.max(0, Math.min(ceiling, raw[step.rung] ?? 0))
+    capped[step.rung] = value
+    ceiling = value
   }
-  const sum = Object.values(result).reduce((a, b) => a + b, 0)
-  if (sum <= 0) {
-    return result
+
+  const result: Record<string, number> = {
+    no_formal: 0,
+    primary: 0,
+    lower_secondary: 0,
+    upper_secondary: 0,
+    associate: 0,
+    bachelor: 0,
+    postgraduate: 0,
   }
-  return Object.fromEntries(
-    Object.entries(result).map(([k, v]) => [k, v / sum]),
-  ) as Record<string, number>
+  const first = present[0]
+  if (!first) return null
+  result.no_formal = Math.max(0, 1 - (capped[first.rung] ?? 0) / 100)
+  for (let index = 0; index < present.length; index += 1) {
+    const step = present[index]
+    const next = present[index + 1]
+    if (!step) continue
+    const current = (capped[step.rung] ?? 0) / 100
+    const following = next ? (capped[next.rung] ?? 0) / 100 : 0
+    result[step.bucket] = Math.max(0, current - following)
+  }
+  const sum = Object.values(result).reduce((total, value) => total + value, 0)
+  if (sum <= 0) return null
+  for (const key of Object.keys(result)) result[key] = (result[key] ?? 0) / sum
+  return result
 }
 
 function stableVersionHash(payload: unknown): string {
@@ -770,11 +942,17 @@ async function buildCountryDatasets(
   const wbFemale = await fetchWorldBankIndicatorLatest(WB_FEMALE_PCT)
   const wbSmoking = await fetchWorldBankIndicatorLatest(WB_SMOKING_PREVALENCE)
   const wbAlcohol = await fetchWorldBankIndicatorLatest(WB_ALCOHOL_PER_CAPITA)
-  const wbEduPrimaryPlus = await fetchWorldBankIndicatorLatest(WB_EDU_PRIMARY_PLUS)
-  const wbEduLowerPlus = await fetchWorldBankIndicatorLatest(WB_EDU_LOWER_SEC_PLUS)
-  const wbEduUpperPlus = await fetchWorldBankIndicatorLatest(WB_EDU_UPPER_SEC_PLUS)
-  const wbEduBachelorPlus = await fetchWorldBankIndicatorLatest(WB_EDU_BACHELOR_PLUS)
-  const wbEduMasterPlus = await fetchWorldBankIndicatorLatest(WB_EDU_MASTER_PLUS)
+  const eduSeries = {
+    primary: await fetchWorldBankIndicatorSeries(WB_EDU_PRIMARY_PLUS),
+    lower: await fetchWorldBankIndicatorSeries(WB_EDU_LOWER_SEC_PLUS),
+    upper: await fetchWorldBankIndicatorSeries(WB_EDU_UPPER_SEC_PLUS),
+    short: await fetchWorldBankIndicatorSeries(WB_EDU_SHORT_PLUS),
+    bachelor: await fetchWorldBankIndicatorSeries(WB_EDU_BACHELOR_PLUS),
+    master: await fetchWorldBankIndicatorSeries(WB_EDU_MASTER_PLUS),
+  }
+  const measuredTraits = loadMeasuredTraits()
+  const heightMen = latestHeightByIso3(heightMenPath)
+  const heightWomen = latestHeightByIso3(heightWomenPath)
   const relAny = parseOwidReligionLatestByIso3(owidReligiousAnyPath)
   const relChristianity = parseOwidReligionLatestByIso3(owidReligiousChristiansPath)
   const relIslam = parseOwidReligionLatestByIso3(owidReligiousMuslimsPath)
@@ -821,11 +999,7 @@ async function buildCountryDatasets(
     const buddhism = relBuddhism.get(facts.iso3)
     const judaism = relJudaism.get(facts.iso3)
     const mobileOs = statcounterMobileOs.get(facts.iso2.toLowerCase())
-    const eduPrimaryPlus = wbEduPrimaryPlus.get(facts.iso2)
-    const eduLowerPlus = wbEduLowerPlus.get(facts.iso2)
-    const eduUpperPlus = wbEduUpperPlus.get(facts.iso2)
-    const eduBachelorPlus = wbEduBachelorPlus.get(facts.iso2)
-    const eduMasterPlus = wbEduMasterPlus.get(facts.iso2)
+    const educationYear = facts.iso2 ? bestEducationYear(eduSeries, facts.iso2) : null
 
     const ageAttr = attrs.find((attribute) => attribute.id === "age_band")
     const ageCounts = facts.iso2 ? ageSnapshot.byIso2[facts.iso2] : undefined
@@ -840,17 +1014,14 @@ async function buildCountryDatasets(
 
     const sexAttr = attrs.find((attribute) => attribute.id === "sex")
     if (sexAttr && female) {
-      const otherShare = sexAttr.values.find((value) => value.id === "other")?.p ?? 0.005
       const femaleShare = Math.max(0, Math.min(1, female.value / 100))
-      const scaledFemale = femaleShare * (1 - otherShare)
-      const scaledMale = (1 - femaleShare) * (1 - otherShare)
       for (const value of sexAttr.values) {
-        if (value.id === "female") value.p = scaledFemale
-        if (value.id === "male") value.p = scaledMale
-        if (value.id === "other") value.p = otherShare
+        if (value.id === "female") value.p = femaleShare
+        if (value.id === "male") value.p = 1 - femaleShare
       }
+      sexAttr.values = dropZeroValues(sexAttr.values)
       normalizeValuesList(sexAttr.values)
-      sexAttr.source = `World Bank WDI ${WB_FEMALE_PCT} (${female.year}) + fixed other-share prior`
+      sexAttr.source = `World Bank WDI ${WB_FEMALE_PCT} (${female.year})`
       sexAttr.year = female.year
       coverageScore += 0.1
     }
@@ -858,17 +1029,26 @@ async function buildCountryDatasets(
     const smokerAttr = attrs.find((attribute) => attribute.id === "smoker_status")
     if (smokerAttr && smoking) {
       smokerAttr.values = applySmokerDistributionFromCurrentRate(smokerAttr.values, smoking.value)
-      smokerAttr.source = `World Bank WDI ${WB_SMOKING_PREVALENCE} (${smoking.year}) + calibrated split prior`
+      smokerAttr.source = `World Bank WDI ${WB_SMOKING_PREVALENCE} (${smoking.year}), current tobacco use`
       smokerAttr.year = smoking.year
       coverageScore += 0.1
+    } else {
+      removeAttribute(attrs, "smoker_status")
     }
 
     const alcoholAttr = attrs.find((attribute) => attribute.id === "alcohol_status")
     if (alcoholAttr && alcohol) {
-      alcoholAttr.values = applyAlcoholDistributionFromPerCapita(alcoholAttr.values, alcohol.value)
-      alcoholAttr.source = `World Bank WDI ${WB_ALCOHOL_PER_CAPITA} (${alcohol.year}) + frequency mapping heuristic`
+      alcoholAttr.values = dropZeroValues(
+        applyAlcoholDistributionFromPerCapita(alcoholAttr.values, alcohol.value),
+      )
+      alcoholAttr.source =
+        alcohol.value === 0
+          ? `World Bank WDI ${WB_ALCOHOL_PER_CAPITA} (${alcohol.year}): recorded liters per adult are zero, so adults are counted as never`
+          : `World Bank WDI ${WB_ALCOHOL_PER_CAPITA} (${alcohol.year}). Liters per adult are measured; rarely, monthly, and weekly are a formula`
       alcoholAttr.year = alcohol.year
       coverageScore += 0.1
+    } else {
+      removeAttribute(attrs, "alcohol_status")
     }
 
     const religionAttr = attrs.find((attribute) => attribute.id === "religion")
@@ -881,28 +1061,31 @@ async function buildCountryDatasets(
       buddhism &&
       judaism
     ) {
-      const known = [christianity.value, islam.value, hinduism.value, buddhism.value, judaism.value]
-        .map((v) => Math.max(0, v / 100))
-        .reduce((a, b) => a + b, 0)
+      const christianShare = Math.max(0, christianity.value / 100)
+      const islamShare = Math.max(0, islam.value / 100)
+      const hinduShare = Math.max(0, hinduism.value / 100)
+      const buddhistShare = Math.max(0, buddhism.value / 100)
+      const jewishShare = Math.max(0, judaism.value / 100)
       const affiliated = Math.max(0, Math.min(1, anyReligion.value / 100))
       const unaffiliated = Math.max(0, 1 - affiliated)
-      const remainingAffiliated = Math.max(0, affiliated - known)
-      const folkRatio = 0.052 / (0.052 + 0.01)
-      const folkReligions = remainingAffiliated * folkRatio
-      const otherReligion = remainingAffiliated - folkReligions
+      const otherReligion = Math.max(
+        0,
+        affiliated - christianShare - islamShare - hinduShare - buddhistShare - jewishShare,
+      )
 
       for (const value of religionAttr.values) {
-        if (value.id === "christianity") value.p = Math.max(0, christianity.value / 100)
-        if (value.id === "islam") value.p = Math.max(0, islam.value / 100)
-        if (value.id === "hinduism") value.p = Math.max(0, hinduism.value / 100)
-        if (value.id === "buddhism") value.p = Math.max(0, buddhism.value / 100)
+        if (value.id === "christianity") value.p = christianShare
+        if (value.id === "islam") value.p = islamShare
+        if (value.id === "hinduism") value.p = hinduShare
+        if (value.id === "buddhism") value.p = buddhistShare
+        if (value.id === "judaism") value.p = jewishShare
         if (value.id === "unaffiliated") value.p = unaffiliated
-        if (value.id === "folk_religions") value.p = folkReligions
-        if (value.id === "other_religion") value.p = otherReligion + Math.max(0, judaism.value / 100)
+        if (value.id === "other_religion") value.p = otherReligion
       }
+      religionAttr.values = dropZeroValues(religionAttr.values)
       normalizeValuesList(religionAttr.values)
       religionAttr.source =
-        "Pew 2025 religious composition by country via OWID grapher + derived unaffiliated/other split"
+        "Pew 2025 religious composition by country via OWID. Other religions is the Pew remainder after Christians, Muslims, Hindus, Buddhists, and Jews. Folk religions are inside that remainder."
       religionAttr.year = Math.min(
         anyReligion.year,
         christianity.year,
@@ -912,6 +1095,8 @@ async function buildCountryDatasets(
         judaism.year,
       )
       coverageScore += 0.15
+    } else {
+      removeAttribute(attrs, "religion")
     }
 
     const mobileAttr = attrs.find((attribute) => attribute.id === "mobile_os")
@@ -928,30 +1113,47 @@ async function buildCountryDatasets(
     }
 
     const educationAttr = attrs.find((attribute) => attribute.id === "education_level")
-    if (educationAttr && eduPrimaryPlus && eduUpperPlus) {
-      const lowerForModel =
-        eduLowerPlus?.value ?? Math.max(eduUpperPlus.value, (eduPrimaryPlus.value + eduUpperPlus.value) / 2)
-      const eduDist = applyEducationDistributionFromAttainment({
-        primaryPlusPct: eduPrimaryPlus.value,
-        lowerSecPlusPct: lowerForModel,
-        upperSecPlusPct: eduUpperPlus.value,
-        bachelorPlusPct: eduBachelorPlus?.value,
-        masterPlusPct: eduMasterPlus?.value,
-      })
+    const eduDist = educationYear ? educationFromOneYear(educationYear.levels) : null
+    if (educationAttr && educationYear && eduDist) {
       for (const value of educationAttr.values) {
-        value.p = eduDist[value.id] ?? value.p
+        value.p = eduDist[value.id] ?? 0
       }
+      if (!educationYear.levels.primary) {
+        const noFormal = educationAttr.values.find((value) => value.id === "no_formal")
+        const first = EDU_LADDER.find((step) => educationYear.levels[step.rung] !== undefined)
+        const below: Record<string, { en: string; tr: string }> = {
+          lower: { en: "Below lower secondary", tr: "Ortaokul altı" },
+          upper: { en: "Below upper secondary", tr: "Lise altı" },
+          short: { en: "Below short-cycle tertiary", tr: "Kısa dönem yükseköğretim altı" },
+          bachelor: { en: "Below a bachelor's degree", tr: "Lisans altı" },
+          master: { en: "Below a master's degree", tr: "Yüksek lisans altı" },
+        }
+        const label = first ? below[first.rung] : undefined
+        if (noFormal && label) noFormal.label = label
+      }
+      educationAttr.values = dropZeroValues(educationAttr.values)
       normalizeValuesList(educationAttr.values)
-      educationAttr.source =
-        "UNESCO UIS attainment via World Bank WDI (SE.PRM.CUAT.ZS, SE.SEC.CUAT.LO.ZS, SE.SEC.CUAT.UP.ZS, SE.TER.CUAT.BA.ZS, SE.TER.CUAT.MS.ZS) + ISCED bucket mapping"
-      educationAttr.year = Math.min(
-        eduPrimaryPlus.year,
-        eduUpperPlus.year,
-        eduLowerPlus?.year ?? eduUpperPlus.year,
-        eduBachelorPlus?.year ?? eduUpperPlus.year,
-        eduMasterPlus?.year ?? eduUpperPlus.year,
-      )
+      const rungs = Object.keys(educationYear.levels).join(", ")
+      educationAttr.source = `UNESCO UIS attainment via World Bank WDI, one year (${educationYear.year}), rungs: ${rungs}. Missing rungs are not filled with zero or with a world mix.`
+      educationAttr.year = educationYear.year
       coverageScore += 0.1
+    } else {
+      removeAttribute(attrs, "education_level")
+    }
+
+    const men = heightMen.get(facts.iso3)
+    const women = heightWomen.get(facts.iso3)
+    const heightAttr = attrs.find((attribute) => attribute.id === "height_band")
+    if (heightAttr && men && women) {
+      heightAttr.conditioning = { kind: "height_curve", femaleMean: women.value, maleMean: men.value }
+      heightAttr.year = Math.min(men.year, women.year)
+    }
+
+    for (const traitId of ["blood_type", "eye_color", "hair_color", "diet_type", "pet_ownership"]) {
+      const row = measuredTraits[traitId]?.[country.id]
+      const attribute = attrs.find((item) => item.id === traitId)
+      if (attribute && row) applyMeasuredRow(attribute, row)
+      else removeAttribute(attrs, traitId)
     }
 
     finalizeAgeConditioning(attrs)

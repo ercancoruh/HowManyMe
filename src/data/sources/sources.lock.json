@@ -18,6 +18,24 @@
       "sha256": "4acabc1850e0db24715631c7d8d009afcb683e5cbb3c537d8626dd43925d6331",
       "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.0004.FE?date=2023&format=json&per_page=20000",
       "description": "World Bank WDI 5-year population counts for 2023, female plus male, summed in scripts/fetch-age-5y.mts. age_65_plus adds 65–69, 70–74, 75–79, and 80+."
+    },
+    {
+      "path": "measured_traits.json",
+      "sha256": "f233df0cddad18c2b378772c13e3b35d419a746a087ab53f109ab0f34bdd1424",
+      "url": "",
+      "description": "Cited country series for blood type, eye color, hair color, and diet. Countries absent from a series are not assigned a world prior."
+    },
+    {
+      "path": "owid_height_men.csv",
+      "sha256": "926dde4affb8c19ec9a4864bcd7fcb0e89bc94762a3b285556d9ed74551c5b8a",
+      "url": "https://ourworldindata.org/grapher/human-height.csv?v=1&csvType=full&useColumnShortNames=true",
+      "description": "NCD-RisC mean male height by country and birth year, via Our World in Data. The build uses the latest birth year for each ISO3 code."
+    },
+    {
+      "path": "owid_height_women.csv",
+      "sha256": "869b3117da7d7e2354eecbc286ef6f59f434e68877a0a21083e8387a0f2656b9",
+      "url": "https://ourworldindata.org/grapher/mean-height-women.csv?v=1&csvType=full&useColumnShortNames=true",
+      "description": "NCD-RisC mean female height by country and birth year, via Our World in Data. The build uses the latest birth year for each ISO3 code."
     }
   ],
   "references": [
@@ -43,12 +61,12 @@
     },
     {
       "topic": "height",
-      "citation": "NCD-RisC adult mean near 165 cm, with a WHO growth curve under age 20. Sex shifts the adult curve when sex is selected.",
+      "citation": "NCD-RisC adult mean height by country via Our World in Data. Under 20 stays on the WHO growth curve. Countries missing either sex mean keep the global adult curve.",
       "url": "https://www.ncdrisc.org/"
     },
     {
       "topic": "eye_hair_color",
-      "citation": "Synthetic global marginal: literature ranges (anthropology / survey) combined; not a census.",
+      "citation": "Country series only, from opened CC BY papers: Pośpiech et al. 2016 (Poland), Mengel-From et al. 2009 (Denmark, north-European ancestry), Ruiz-Linares et al. 2014 CANDELA (Porto Alegre and Medellín). No world prior.",
       "url": ""
     },
     {

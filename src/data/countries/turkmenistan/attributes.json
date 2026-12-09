@@ -140,7 +140,7 @@
         "en": "Sex",
         "tr": "Cinsiyet"
       },
-      "source": "World Bank WDI SP.POP.TOTL.FE.ZS (2025) + fixed other-share prior",
+      "source": "World Bank WDI SP.POP.TOTL.FE.ZS (2025)",
       "year": 2025,
       "optional": true,
       "values": [
@@ -150,7 +150,7 @@
             "en": "Female",
             "tr": "Kadın"
           },
-          "p": 0.5048231039653235
+          "p": 0.50889425802956
         },
         {
           "id": "male",
@@ -158,239 +158,9 @@
             "en": "Male",
             "tr": "Erkek"
           },
-          "p": 0.48717689603467645
-        },
-        {
-          "id": "other",
-          "label": {
-            "en": "Other",
-            "tr": "Diğer"
-          },
-          "p": 0.008
+          "p": 0.49110574197044
         }
       ]
-    },
-    {
-      "id": "blood_type",
-      "label": {
-        "en": "Blood type",
-        "tr": "Kan grubu"
-      },
-      "source": "AABB / international donor screening summaries (approximate global phenotype mix)",
-      "year": 2022,
-      "optional": true,
-      "sensitive": true,
-      "weight": 0.8,
-      "values": [
-        {
-          "id": "o_plus",
-          "label": {
-            "en": "O+",
-            "tr": "0+"
-          },
-          "p": 0.3743743743743744
-        },
-        {
-          "id": "a_plus",
-          "label": {
-            "en": "A+",
-            "tr": "A+"
-          },
-          "p": 0.35735735735735735
-        },
-        {
-          "id": "b_plus",
-          "label": {
-            "en": "B+",
-            "tr": "B+"
-          },
-          "p": 0.0850850850850851
-        },
-        {
-          "id": "ab_plus",
-          "label": {
-            "en": "AB+",
-            "tr": "AB+"
-          },
-          "p": 0.03403403403403404
-        },
-        {
-          "id": "o_minus",
-          "label": {
-            "en": "O-",
-            "tr": "0-"
-          },
-          "p": 0.06306306306306306
-        },
-        {
-          "id": "a_minus",
-          "label": {
-            "en": "A-",
-            "tr": "A-"
-          },
-          "p": 0.06106106106106106
-        },
-        {
-          "id": "b_minus",
-          "label": {
-            "en": "B-",
-            "tr": "B-"
-          },
-          "p": 0.01701701701701702
-        },
-        {
-          "id": "ab_minus",
-          "label": {
-            "en": "AB-",
-            "tr": "AB-"
-          },
-          "p": 0.008008008008008008
-        }
-      ]
-    },
-    {
-      "id": "eye_color",
-      "label": {
-        "en": "Eye color",
-        "tr": "Göz rengi"
-      },
-      "source": "Synthetic global marginal (survey literature; not a census). Brown-dominant prior with wide uncertainty.",
-      "year": 2020,
-      "optional": true,
-      "values": [
-        {
-          "id": "brown",
-          "label": {
-            "en": "Brown",
-            "tr": "Kahverengi"
-          },
-          "p": 0.55
-        },
-        {
-          "id": "blue",
-          "label": {
-            "en": "Blue",
-            "tr": "Mavi"
-          },
-          "p": 0.18
-        },
-        {
-          "id": "gray",
-          "label": {
-            "en": "Gray",
-            "tr": "Gri"
-          },
-          "p": 0.04
-        },
-        {
-          "id": "amber",
-          "label": {
-            "en": "Amber",
-            "tr": "Kehribar"
-          },
-          "p": 0.03
-        },
-        {
-          "id": "hazel",
-          "label": {
-            "en": "Hazel",
-            "tr": "Ela"
-          },
-          "p": 0.1
-        },
-        {
-          "id": "green",
-          "label": {
-            "en": "Green",
-            "tr": "Yeşil"
-          },
-          "p": 0.07
-        },
-        {
-          "id": "other",
-          "label": {
-            "en": "Other",
-            "tr": "Diğer"
-          },
-          "p": 0.03
-        }
-      ],
-      "description": {
-        "en": "Illustrative world blend of national surveys; true joint distribution depends strongly on ancestry and geography.",
-        "tr": "Ulusal anketlerin dünya çapında birleştirilmiş kabaca karışımı; gerçek dağılım köken ve coğrafyaya göre güçlü şekilde değişir."
-      }
-    },
-    {
-      "id": "hair_color",
-      "label": {
-        "en": "Hair color",
-        "tr": "Saç rengi"
-      },
-      "source": "Synthetic global marginal (ethnic composition model; not self-reported census).",
-      "year": 2020,
-      "optional": true,
-      "values": [
-        {
-          "id": "black",
-          "label": {
-            "en": "Black",
-            "tr": "Siyah"
-          },
-          "p": 0.52
-        },
-        {
-          "id": "dark_brown",
-          "label": {
-            "en": "Dark brown",
-            "tr": "Koyu kahverengi"
-          },
-          "p": 0.22
-        },
-        {
-          "id": "brown",
-          "label": {
-            "en": "Brown",
-            "tr": "Kahverengi"
-          },
-          "p": 0.14
-        },
-        {
-          "id": "blonde",
-          "label": {
-            "en": "Blonde",
-            "tr": "Sarı"
-          },
-          "p": 0.06
-        },
-        {
-          "id": "auburn",
-          "label": {
-            "en": "Auburn",
-            "tr": "Kestane kızılı"
-          },
-          "p": 0.02
-        },
-        {
-          "id": "red",
-          "label": {
-            "en": "Red",
-            "tr": "Kızıl"
-          },
-          "p": 0.02
-        },
-        {
-          "id": "gray_white",
-          "label": {
-            "en": "Gray/White",
-            "tr": "Beyaz/Gri"
-          },
-          "p": 0.02
-        }
-      ],
-      "description": {
-        "en": "Black/dark hair categories dominate globally; light hair is rare outside European-descended populations.",
-        "tr": "Siyah/koyu saç kategorileri küresel olarak baskın; açık renkli saç Avrupa kökenli olmayan nüfuslarda nadirdir."
-      }
     },
     {
       "id": "height_band",
@@ -399,8 +169,7 @@
         "tr": "Boy aralığı"
       },
       "ui": "searchable_select",
-      "source": "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: mean 164.7 cm, sd 11.35 (NCD-RisC-informed). Selecting sex shifts adults by −5.7 cm (female) or +6.3 cm (male), sd 7.",
-      "year": 2024,
+      "source": "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: NCD-RisC mean via OWID, women 161.7 cm and men 172.0 cm (latest birth cohort in the file). Sd 7 cm when sex is selected, otherwise 11.35 cm.",
       "optional": true,
       "values": [
         {
@@ -409,7 +178,7 @@
             "en": "Under 120 cm",
             "tr": "120 cm altı"
           },
-          "p": 0.14736603594952738
+          "p": 0.14735438831427788
         },
         {
           "id": "height_120_124",
@@ -417,7 +186,7 @@
             "en": "120–124 cm",
             "tr": "120–124 cm"
           },
-          "p": 0.025869989517838587
+          "p": 0.025818274932404694
         },
         {
           "id": "height_125_129",
@@ -425,7 +194,7 @@
             "en": "125–129 cm",
             "tr": "125–129 cm"
           },
-          "p": 0.02380856970091793
+          "p": 0.023587856107645983
         },
         {
           "id": "height_130_134",
@@ -433,7 +202,7 @@
             "en": "130–134 cm",
             "tr": "130–134 cm"
           },
-          "p": 0.02097119600507911
+          "p": 0.02020564494717676
         },
         {
           "id": "height_135_139",
@@ -441,7 +210,7 @@
             "en": "135–139 cm",
             "tr": "135–139 cm"
           },
-          "p": 0.02233956680757217
+          "p": 0.02019311614516921
         },
         {
           "id": "height_140_144",
@@ -449,7 +218,7 @@
             "en": "140–144 cm",
             "tr": "140–144 cm"
           },
-          "p": 0.03207993101623765
+          "p": 0.027256107287285357
         },
         {
           "id": "height_145_149",
@@ -457,7 +226,7 @@
             "en": "145–149 cm",
             "tr": "145–149 cm"
           },
-          "p": 0.05183235171767844
+          "p": 0.04326842657515144
         },
         {
           "id": "height_150_154",
@@ -465,7 +234,7 @@
             "en": "150–154 cm",
             "tr": "150–154 cm"
           },
-          "p": 0.07973958135401517
+          "p": 0.06806369287532124
         },
         {
           "id": "height_155_159",
@@ -473,7 +242,7 @@
             "en": "155–159 cm",
             "tr": "155–159 cm"
           },
-          "p": 0.10887081809182633
+          "p": 0.09744588589275248
         },
         {
           "id": "height_160_164",
@@ -481,7 +250,7 @@
             "en": "160–164 cm",
             "tr": "160–164 cm"
           },
-          "p": 0.12752478558487393
+          "p": 0.12128492032618386
         },
         {
           "id": "height_165_169",
@@ -489,7 +258,7 @@
             "en": "165–169 cm",
             "tr": "165–169 cm"
           },
-          "p": 0.1253493408187747
+          "p": 0.12747754153239044
         },
         {
           "id": "height_170_174",
@@ -497,7 +266,7 @@
             "en": "170–174 cm",
             "tr": "170–174 cm"
           },
-          "p": 0.10198664050799061
+          "p": 0.11136386201167507
         },
         {
           "id": "height_175_179",
@@ -505,7 +274,7 @@
             "en": "175–179 cm",
             "tr": "175–179 cm"
           },
-          "p": 0.06828672745968586
+          "p": 0.08041475633768139
         },
         {
           "id": "height_180_184",
@@ -513,7 +282,7 @@
             "en": "180–184 cm",
             "tr": "180–184 cm"
           },
-          "p": 0.037641209566825776
+          "p": 0.04803540640482687
         },
         {
           "id": "height_185_189",
@@ -521,7 +290,7 @@
             "en": "185–189 cm",
             "tr": "185–189 cm"
           },
-          "p": 0.017145108452538034
+          "p": 0.02380959547929837
         },
         {
           "id": "height_190_194",
@@ -529,7 +298,7 @@
             "en": "190–194 cm",
             "tr": "190–194 cm"
           },
-          "p": 0.006479479182766353
+          "p": 0.009815451389273078
         },
         {
           "id": "height_195_199",
@@ -537,7 +306,7 @@
             "en": "195–199 cm",
             "tr": "195–199 cm"
           },
-          "p": 0.0020364804425167604
+          "p": 0.0033664663914174937
         },
         {
           "id": "height_200_plus",
@@ -545,15 +314,17 @@
             "en": "200 cm or more",
             "tr": "200 cm ve üzeri"
           },
-          "p": 0.0006721878233351929
+          "p": 0.001238607050068355
         }
       ],
       "description": {
-        "en": "Choose the 5 cm height bracket that best matches you. Children use a growth curve, not the adult average. Selecting sex shifts the adult curve.",
-        "tr": "Sana en uygun 5 cm'lik boy aralığını seç. Çocuklar yetişkin ortalamasıyla değil, büyüme eğrisiyle hesaplanır. Cinsiyet seçmek yetişkin eğrisini kaydırır."
+        "en": "Choose the 5 cm height bracket that best matches you. Children use a growth curve. Adults use this country's mean height.",
+        "tr": "Sana en uygun 5 cm'lik boy aralığını seç. Çocuklar büyüme eğrisiyle hesaplanır. Yetişkinler bu ülkenin boy ortalamasını kullanır."
       },
       "conditioning": {
-        "kind": "height_curve"
+        "kind": "height_curve",
+        "femaleMean": 161.72556,
+        "maleMean": 171.96968
       }
     },
     {
@@ -566,7 +337,7 @@
         "en": "Choose your highest completed education level. Ages 25 and older use the country attainment mix. Younger ages include only levels that can be finished by then.",
         "tr": "Tamamladığın en yüksek eğitim düzeyini seç. 25 yaş ve üzeri ülke dağılımını kullanır. Daha genç yaşlar yalnızca o yaşa kadar bitirilebilecek düzeyleri içerir."
       },
-      "source": "UNESCO UIS attainment via World Bank WDI (SE.PRM.CUAT.ZS, SE.SEC.CUAT.LO.ZS, SE.SEC.CUAT.UP.ZS, SE.TER.CUAT.BA.ZS, SE.TER.CUAT.MS.ZS) + ISCED bucket mapping. The attainment mix is for ages 25 and older; younger ages keep only levels that can be completed by that age",
+      "source": "UNESCO UIS attainment via World Bank WDI, one year (2022), rungs: primary, lower, upper, short, bachelor. Missing rungs are not filled with zero or with a world mix. The attainment mix is for ages 25 and older; younger ages keep only levels that can be completed by that age",
       "year": 2022,
       "optional": true,
       "values": [
@@ -576,7 +347,7 @@
             "en": "No formal education",
             "tr": "Örgün eğitim yok"
           },
-          "p": 0.31172923151545223
+          "p": 0.2983642282351633
         },
         {
           "id": "primary",
@@ -584,7 +355,7 @@
             "en": "Primary",
             "tr": "İlkokul"
           },
-          "p": 0.024768064402942682
+          "p": 0.021128732663272268
         },
         {
           "id": "lower_secondary",
@@ -592,7 +363,7 @@
             "en": "Lower secondary",
             "tr": "Ortaokul"
           },
-          "p": 0.060288097079841556
+          "p": 0.008493309646262288
         },
         {
           "id": "upper_secondary",
@@ -600,7 +371,7 @@
             "en": "Upper secondary",
             "tr": "Lise"
           },
-          "p": 0.44640671668913023
+          "p": 0.5652632201801423
         },
         {
           "id": "associate",
@@ -608,7 +379,7 @@
             "en": "Associate degree",
             "tr": "Ön lisans"
           },
-          "p": 0.09799171829761397
+          "p": 0.04793433726014057
         },
         {
           "id": "bachelor",
@@ -616,15 +387,7 @@
             "en": "Bachelor degree",
             "tr": "Lisans"
           },
-          "p": 0.058816172015019326
-        },
-        {
-          "id": "postgraduate",
-          "label": {
-            "en": "Postgraduate",
-            "tr": "Yüksek lisans/doktora"
-          },
-          "p": 0
+          "p": 0.05881617201501933
         }
       ],
       "conditioning": {
@@ -633,10 +396,9 @@
           "no_formal": 0.0031394195556641025,
           "primary": 0.0008548736572269178,
           "lower_secondary": 0.01216651916503897,
-          "upper_secondary": 0.7280865158081052,
-          "associate": 0.1598238693237304,
-          "bachelor": 0.09592880249023439,
-          "postgraduate": 0
+          "upper_secondary": 0.809729785919189,
+          "associate": 0.07818059921264661,
+          "bachelor": 0.09592880249023439
         }
       }
     },
@@ -693,14 +455,14 @@
     {
       "id": "smoker_status",
       "label": {
-        "en": "Smoking status",
-        "tr": "Sigara kullanımı"
+        "en": "Tobacco use",
+        "tr": "Tütün kullanımı"
       },
       "description": {
-        "en": "Self-reported smoking. The adult rate applies from age 15. Younger ages are counted as never smoked.",
-        "tr": "Beyana dayalı sigara kullanımı. Yetişkin oranı 15 yaşından itibaren uygulanır. Daha genç yaşlar hiç içmemiş sayılır."
+        "en": "Current tobacco use, smoked or smokeless, from age 15. Former versus never is not a country survey. Younger ages are counted as never smoked.",
+        "tr": "15 yaşından itibaren tütün kullanımı, dumansız tütün dahil. Bırakan ile hiç kullanmamış ayrımı ülke anketi değildir. Daha genç yaşlar hiç içmemiş sayılır."
       },
-      "source": "World Bank WDI SH.PRV.SMOK (2024) + calibrated split prior. Adult prevalence is applied from age 15; younger ages are never smoked",
+      "source": "World Bank WDI SH.PRV.SMOK (2024), current tobacco use. The adult figure is current tobacco use from age 15, including smokeless tobacco. Former versus never, among people who are not current users, follows one global ratio. Younger ages are never smoked",
       "year": 2024,
       "optional": true,
       "sensitive": true,
@@ -708,24 +470,24 @@
         {
           "id": "current_smoker",
           "label": {
-            "en": "Current smoker",
-            "tr": "Aktif içici"
+            "en": "Uses tobacco now",
+            "tr": "Şu an tütün kullanıyor"
           },
           "p": 0.036897952144882236
         },
         {
           "id": "former_smoker",
           "label": {
-            "en": "Former smoker",
-            "tr": "Eski içici"
+            "en": "Used to",
+            "tr": "Bıraktı"
           },
           "p": 0.12661393506149546
         },
         {
           "id": "never_smoked",
           "label": {
-            "en": "Never smoked",
-            "tr": "Hiç içmemiş"
+            "en": "Never",
+            "tr": "Hiç kullanmamış"
           },
           "p": 0.8364881127936223
         }
@@ -747,10 +509,10 @@
         "tr": "Alkol kullanımı"
       },
       "description": {
-        "en": "Choose the option that best describes your alcohol use.",
-        "tr": "Alkol kullanımını en iyi tanımlayan seçeneği seç."
+        "en": "How often you drink. Under 15 is counted as never. Only the country's liters per adult are measured; the frequency split is a formula.",
+        "tr": "Ne sıklıkla içki içtiğin. 15 yaş altı hiç içmez sayılır. Ölçülen, yetişkin başına litredir; sıklık ayrımı bir formüldür."
       },
-      "source": "World Bank WDI SH.ALC.PCAP.LI (2020) + frequency mapping heuristic",
+      "source": "World Bank WDI SH.ALC.PCAP.LI (2020). Liters per adult are measured; rarely, monthly, and weekly are a formula. Under 15 is counted as never. The split of adult drinkers into rarely, monthly, and weekly is a formula from liters per person, not a frequency survey",
       "year": 2020,
       "optional": true,
       "sensitive": true,
@@ -761,7 +523,7 @@
             "en": "Never",
             "tr": "Hiç"
           },
-          "p": 0.60376
+          "p": 0.7292510267057755
         },
         {
           "id": "rarely",
@@ -769,7 +531,7 @@
             "en": "Rarely",
             "tr": "Nadiren"
           },
-          "p": 0.14096
+          "p": 0.0963173210063444
         },
         {
           "id": "monthly",
@@ -777,7 +539,7 @@
             "en": "Monthly",
             "tr": "Aylık"
           },
-          "p": 0.11668
+          "p": 0.07972690844934922
         },
         {
           "id": "weekly_or_more",
@@ -785,9 +547,19 @@
             "en": "Weekly or more",
             "tr": "Haftalık veya daha sık"
           },
-          "p": 0.1386
+          "p": 0.09470474383853103
         }
-      ]
+      ],
+      "conditioning": {
+        "kind": "adult_only",
+        "childValueId": "never",
+        "adult": {
+          "never": 0.60376,
+          "rarely": 0.14096,
+          "monthly": 0.11668,
+          "weekly_or_more": 0.1386
+        }
+      }
     },
     {
       "id": "religion",
@@ -799,7 +571,7 @@
         "en": "Optional broad religion group.",
         "tr": "İsteğe bağlı geniş din grubu."
       },
-      "source": "Pew 2025 religious composition by country via OWID grapher + derived unaffiliated/other split",
+      "source": "Pew 2025 religious composition by country via OWID. Other religions is the Pew remainder after Christians, Muslims, Hindus, Buddhists, and Jews. Folk religions are inside that remainder.",
       "year": 2020,
       "optional": true,
       "sensitive": true,
@@ -837,20 +609,20 @@
           "p": 0.00006719529
         },
         {
-          "id": "folk_religions",
+          "id": "judaism",
           "label": {
-            "en": "Folk religions",
-            "tr": "Geleneksel dinler"
+            "en": "Judaism",
+            "tr": "Yahudilik"
           },
-          "p": 0.00011273270387104278
+          "p": 0.00003199776
         },
         {
           "id": "other_religion",
           "label": {
-            "en": "Other religion",
-            "tr": "Diğer din"
+            "en": "Other religions",
+            "tr": "Diğer dinler"
           },
-          "p": 0.000053677126129046695
+          "p": 0.00013441207000006988
         },
         {
           "id": "unaffiliated",
@@ -859,150 +631,6 @@
             "tr": "Dinsiz/bağımsız"
           },
           "p": 0.0007188999999999668
-        }
-      ]
-    },
-    {
-      "id": "diet_type",
-      "label": {
-        "en": "Diet type",
-        "tr": "Beslenme tipi"
-      },
-      "description": {
-        "en": "Choose the eating pattern that best describes you.",
-        "tr": "Seni en iyi tanımlayan beslenme düzenini seç."
-      },
-      "source": "Vegetarianism meta-reviews & FAO food pattern estimates (very uncertain global prior)",
-      "year": 2022,
-      "optional": true,
-      "values": [
-        {
-          "id": "omnivore",
-          "label": {
-            "en": "Omnivore (eats both plant and animal foods)",
-            "tr": "Omnivor (hem bitkisel hem hayvansal tüketir)"
-          },
-          "p": 0.88
-        },
-        {
-          "id": "vegetarian",
-          "label": {
-            "en": "Vegetarian (no meat)",
-            "tr": "Vejetaryen (et tüketmez)"
-          },
-          "p": 0.07
-        },
-        {
-          "id": "vegan",
-          "label": {
-            "en": "Vegan (no animal products)",
-            "tr": "Vegan (hayvansal ürün tüketmez)"
-          },
-          "p": 0.02
-        },
-        {
-          "id": "pescatarian",
-          "label": {
-            "en": "Pescatarian (fish but no other meat)",
-            "tr": "Pesketaryen (balık var, diğer et yok)"
-          },
-          "p": 0.02
-        },
-        {
-          "id": "other_diet",
-          "label": {
-            "en": "Other (custom pattern)",
-            "tr": "Diğer (özel düzen)"
-          },
-          "p": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pet_ownership",
-      "label": {
-        "en": "Pet ownership",
-        "tr": "Evcil hayvan sahipliği"
-      },
-      "description": {
-        "en": "Choose the option that best matches your household.",
-        "tr": "Hanen için en uygun seçeneği seç."
-      },
-      "source": "Euromonitor / industry reports (household-oriented, mapped to self-report buckets)",
-      "year": 2022,
-      "optional": true,
-      "values": [
-        {
-          "id": "no_pet",
-          "label": {
-            "en": "No pet",
-            "tr": "Evcil hayvan yok"
-          },
-          "p": 0.5199999999999999
-        },
-        {
-          "id": "cat",
-          "label": {
-            "en": "Cat",
-            "tr": "Kedi"
-          },
-          "p": 0.14999999999999997
-        },
-        {
-          "id": "dog",
-          "label": {
-            "en": "Dog",
-            "tr": "Köpek"
-          },
-          "p": 0.15999999999999998
-        },
-        {
-          "id": "cat_and_dog",
-          "label": {
-            "en": "Cat and dog",
-            "tr": "Kedi ve köpek"
-          },
-          "p": 0.059999999999999984
-        },
-        {
-          "id": "bird",
-          "label": {
-            "en": "Bird",
-            "tr": "Kuş"
-          },
-          "p": 0.029999999999999992
-        },
-        {
-          "id": "fish",
-          "label": {
-            "en": "Fish",
-            "tr": "Balık"
-          },
-          "p": 0.029999999999999992
-        },
-        {
-          "id": "small_mammal",
-          "label": {
-            "en": "Small mammal",
-            "tr": "Küçük memeli"
-          },
-          "p": 0.019999999999999997
-        },
-        {
-          "id": "reptile",
-          "label": {
-            "en": "Reptile",
-            "tr": "Sürüngen"
-          },
-          "p": 0.009999999999999998
-        },
-        {
-          "id": "other_pet",
-          "label": {
-            "en": "Other pet",
-            "tr": "Diğer evcil hayvan"
-          },
-          "p": 0.019999999999999997
         }
       ]
     },
@@ -1047,5 +675,5 @@
       ]
     }
   ],
-  "version": "15a6b6860355"
+  "version": "28bad9570eea"
 }

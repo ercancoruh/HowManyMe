@@ -139,7 +139,7 @@
         "en": "Sex",
         "tr": "Cinsiyet"
       },
-      "source": "UN Population Division (WPP 2024 medium variant, global sex composition)",
+      "source": "UN Population Division (WPP 2024 medium variant, global two-sex composition)",
       "year": 2024,
       "optional": true,
       "values": [
@@ -157,15 +157,7 @@
             "en": "Male",
             "tr": "Erkek"
           },
-          "p": 0.4958
-        },
-        {
-          "id": "other",
-          "label": {
-            "en": "Other",
-            "tr": "Diğer"
-          },
-          "p": 0.008
+          "p": 0.5038
         }
       ]
     },
@@ -1752,7 +1744,7 @@
         "en": "Blood type",
         "tr": "Kan grubu"
       },
-      "source": "AABB / international donor screening summaries (approximate global phenotype mix)",
+      "source": "Label list only. A country file includes blood type only when measured_traits.json has a cited series. These shares are not a world estimate.",
       "year": 2022,
       "optional": true,
       "sensitive": true,
@@ -1830,7 +1822,7 @@
         "en": "Eye color",
         "tr": "Göz rengi"
       },
-      "source": "Synthetic global marginal (survey literature; not a census). Brown-dominant prior with wide uncertainty.",
+      "source": "Label list only. A country file includes eye color only when measured_traits.json has a cited series. These shares are not a world estimate.",
       "year": 2020,
       "optional": true,
       "values": [
@@ -1902,7 +1894,7 @@
         "en": "Hair color",
         "tr": "Saç rengi"
       },
-      "source": "Synthetic global marginal (ethnic composition model; not self-reported census).",
+      "source": "Label list only. A country file includes hair color only when measured_traits.json has a cited series. These shares are not a world estimate.",
       "year": 2020,
       "optional": true,
       "values": [
@@ -1975,7 +1967,7 @@
         "tr": "Boy aralığı"
       },
       "ui": "searchable_select",
-      "source": "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: mean 164.7 cm, sd 11.35 (NCD-RisC-informed). Selecting sex shifts adults by −5.7 cm (female) or +6.3 cm (male), sd 7.",
+      "source": "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: mean 164.7 cm, sd 11.35. Selecting sex shifts adults by −5.7 cm (female) or +6.3 cm (male), sd 7. No country mean was available.",
       "year": 2024,
       "optional": true,
       "values": [
@@ -2152,7 +2144,7 @@
             "en": "No formal education",
             "tr": "Örgün eğitim yok"
           },
-          "p": 0.2744648516598754
+          "p": 0.2684366748130483
         },
         {
           "id": "primary",
@@ -2160,7 +2152,7 @@
             "en": "Primary",
             "tr": "İlkokul"
           },
-          "p": 0.1978351528649995
+          "p": 0.1868271777534021
         },
         {
           "id": "lower_secondary",
@@ -2168,7 +2160,7 @@
             "en": "Lower secondary",
             "tr": "Ortaokul"
           },
-          "p": 0.1604203762277704
+          "p": 0.14810192788860183
         },
         {
           "id": "upper_secondary",
@@ -2176,7 +2168,7 @@
             "en": "Upper secondary",
             "tr": "Lise"
           },
-          "p": 0.17704276729184132
+          "p": 0.2063973675894345
         },
         {
           "id": "associate",
@@ -2269,14 +2261,14 @@
     {
       "id": "smoker_status",
       "label": {
-        "en": "Smoking status",
-        "tr": "Sigara kullanımı"
+        "en": "Tobacco use",
+        "tr": "Tütün kullanımı"
       },
       "description": {
-        "en": "Self-reported smoking. The adult rate applies from age 15. Younger ages are counted as never smoked.",
-        "tr": "Beyana dayalı sigara kullanımı. Yetişkin oranı 15 yaşından itibaren uygulanır. Daha genç yaşlar hiç içmemiş sayılır."
+        "en": "Current tobacco use, smoked or smokeless, from age 15. Former versus never is not a country survey. Younger ages are counted as never smoked.",
+        "tr": "15 yaşından itibaren tütün kullanımı, dumansız tütün dahil. Bırakan ile hiç kullanmamış ayrımı ülke anketi değildir. Daha genç yaşlar hiç içmemiş sayılır."
       },
-      "source": "WHO Global Report on Tobacco Prevalence (adults, rounded categories). Adult prevalence is applied from age 15; younger ages are never smoked",
+      "source": "WHO Global Report on Tobacco Prevalence (adults, rounded categories). The adult figure is current tobacco use from age 15, including smokeless tobacco. Former versus never, among people who are not current users, follows one global ratio. Younger ages are never smoked",
       "year": 2022,
       "optional": true,
       "sensitive": true,
@@ -2284,24 +2276,24 @@
         {
           "id": "current_smoker",
           "label": {
-            "en": "Current smoker",
-            "tr": "Aktif içici"
+            "en": "Uses tobacco now",
+            "tr": "Şu an tütün kullanıyor"
           },
           "p": 0.1679009836220948
         },
         {
           "id": "former_smoker",
           "label": {
-            "en": "Former smoker",
-            "tr": "Eski içici"
+            "en": "Used to",
+            "tr": "Bıraktı"
           },
           "p": 0.11393281031499289
         },
         {
           "id": "never_smoked",
           "label": {
-            "en": "Never smoked",
-            "tr": "Hiç içmemiş"
+            "en": "Never",
+            "tr": "Hiç kullanmamış"
           },
           "p": 0.7181662060629124
         }
@@ -2323,10 +2315,10 @@
         "tr": "Alkol kullanımı"
       },
       "description": {
-        "en": "Choose the option that best describes your alcohol use.",
-        "tr": "Alkol kullanımını en iyi tanımlayan seçeneği seç."
+        "en": "How often you drink. Under 15 is counted as never. Only the country's liters per adult are measured; the frequency split is a formula.",
+        "tr": "Ne sıklıkla içki içtiğin. 15 yaş altı hiç içmez sayılır. Ölçülen, yetişkin başına litredir; sıklık ayrımı bir formüldür."
       },
-      "source": "WHO Global status report on alcohol and health (frequency classes mapped loosely)",
+      "source": "WHO Global status report on alcohol and health (frequency classes mapped loosely). Under 15 is counted as never. The split of adult drinkers into rarely, monthly, and weekly is a formula from liters per person, not a frequency survey",
       "year": 2018,
       "optional": true,
       "sensitive": true,
@@ -2337,7 +2329,7 @@
             "en": "Never",
             "tr": "Hiç"
           },
-          "p": 0.43
+          "p": 0.5727519613187767
         },
         {
           "id": "rarely",
@@ -2345,7 +2337,7 @@
             "en": "Rarely",
             "tr": "Nadiren"
           },
-          "p": 0.22
+          "p": 0.16490275177170022
         },
         {
           "id": "monthly",
@@ -2353,7 +2345,7 @@
             "en": "Monthly",
             "tr": "Aylık"
           },
-          "p": 0.17
+          "p": 0.12742485364176837
         },
         {
           "id": "weekly_or_more",
@@ -2361,9 +2353,19 @@
             "en": "Weekly or more",
             "tr": "Haftalık veya daha sık"
           },
-          "p": 0.18
+          "p": 0.1349204332677547
         }
-      ]
+      ],
+      "conditioning": {
+        "kind": "adult_only",
+        "childValueId": "never",
+        "adult": {
+          "never": 0.43,
+          "rarely": 0.22,
+          "monthly": 0.17,
+          "weekly_or_more": 0.18
+        }
+      }
     },
     {
       "id": "religion",
@@ -2413,20 +2415,20 @@
           "p": 0.066
         },
         {
-          "id": "folk_religions",
+          "id": "judaism",
           "label": {
-            "en": "Folk religions",
-            "tr": "Geleneksel dinler"
+            "en": "Judaism",
+            "tr": "Yahudilik"
           },
-          "p": 0.052
+          "p": 0.002
         },
         {
           "id": "other_religion",
           "label": {
-            "en": "Other religion",
-            "tr": "Diğer din"
+            "en": "Other religions",
+            "tr": "Diğer dinler"
           },
-          "p": 0.01
+          "p": 0.06
         },
         {
           "id": "unaffiliated",
@@ -2448,7 +2450,7 @@
         "en": "Choose the eating pattern that best describes you.",
         "tr": "Seni en iyi tanımlayan beslenme düzenini seç."
       },
-      "source": "Vegetarianism meta-reviews & FAO food pattern estimates (very uncertain global prior)",
+      "source": "Label list only. A country file includes diet only when measured_traits.json has a cited series. These shares are not a world estimate.",
       "year": 2022,
       "optional": true,
       "values": [
@@ -2504,7 +2506,7 @@
         "en": "Choose the option that best matches your household.",
         "tr": "Hanen için en uygun seçeneği seç."
       },
-      "source": "Euromonitor / industry reports (household-oriented, mapped to self-report buckets)",
+      "source": "Label list only. Pet ownership is omitted from country files. No exclusive person-level series was opened.",
       "year": 2022,
       "optional": true,
       "values": [

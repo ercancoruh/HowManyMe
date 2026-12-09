@@ -5,7 +5,7 @@ export type AttributeConditioning =
       adult: Record<string, number>
     }
   | { kind: "attainment_25"; adult: Record<string, number> }
-  | { kind: "height_curve" }
+  | { kind: "height_curve"; femaleMean?: number; maleMean?: number }
   | { kind: "marital_schedule" }
 
 export type AgeShare = { id: string; p: number }
@@ -45,7 +45,7 @@ const EDUCATION_ALLOWED: Record<string, readonly string[]> = {
   age_0_4: ["no_formal"],
   age_5_9: ["no_formal"],
   age_10_14: ["no_formal", "primary"],
-  age_15_19: ["no_formal", "primary", "lower_secondary"],
+  age_15_19: ["no_formal", "primary", "lower_secondary", "upper_secondary"],
   age_20_24: [
     "no_formal",
     "primary",
@@ -205,25 +205,45 @@ function shareOf(row: Record<string, number>, valueId: string): number {
   return Math.max(0, row[valueId] ?? 0) / sum
 }
 
+function adultHeight(
+  sexId: string | undefined,
+  femaleMean: number | undefined,
+  maleMean: number | undefined
+): { mean: number; sd: number } {
+  if (femaleMean !== undefined && maleMean !== undefined) {
+    if (sexId === "female") return { mean: femaleMean, sd: 7 }
+    if (sexId === "male") return { mean: maleMean, sd: 7 }
+    return { mean: (femaleMean + maleMean) / 2, sd: 11.35 }
+  }
+  const shift = sexId ? SEX_SHIFT[sexId] : undefined
+  if (!shift) return ADULT_HEIGHT
+  return { mean: ADULT_HEIGHT.mean + shift.delta, sd: shift.sd }
+}
+
 function heightCurve(
   ageId: string,
-  sexId: string | undefined
+  sexId: string | undefined,
+  femaleMean: number | undefined,
+  maleMean: number | undefined
 ): { mean: number; sd: number } {
-  const base = HEIGHT_BY_AGE[ageId] ?? ADULT_HEIGHT
+  const growing = HEIGHT_BY_AGE[ageId]
+  if (!growing) return adultHeight(sexId, femaleMean, maleMean)
   const shift = sexId ? SEX_SHIFT[sexId] : undefined
-  if (!shift || CHILD_AGES.has(ageId)) return base
+  if (!shift || CHILD_AGES.has(ageId)) return growing
   const factor = ageId === "age_15_19" ? 0.5 : 1
-  return { mean: base.mean + shift.delta * factor, sd: shift.sd }
+  return { mean: growing.mean + shift.delta * factor, sd: shift.sd }
 }
 
 function heightProbability(
   ageId: string,
   sexId: string | undefined,
-  valueId: string
+  valueId: string,
+  femaleMean: number | undefined,
+  maleMean: number | undefined
 ): number {
   const band = HEIGHT_BANDS.find((item) => item.id === valueId)
   if (!band) return 0
-  const curve = heightCurve(ageId, sexId)
+  const curve = heightCurve(ageId, sexId, femaleMean, maleMean)
   if (curve.sd <= 0) return 0
   const upper =
     band.hi === Number.POSITIVE_INFINITY
@@ -283,15 +303,21 @@ export function conditionalValueProbability(
     return shareOf(row, valueId)
   }
 
+  const femaleMean =
+    conditioning.kind === "height_curve" ? conditioning.femaleMean : undefined
+  const maleMean =
+    conditioning.kind === "height_curve" ? conditioning.maleMean : undefined
   const ageId = answers.age_band
   if (ageId) {
     if (!isKnownAge(ageId)) return undefined
-    return heightProbability(ageId, answers.sex, valueId)
+    return heightProbability(ageId, answers.sex, valueId, femaleMean, maleMean)
   }
   if (!answers.sex || !ageShares || ageShares.length === 0) return undefined
   return ageShares.reduce(
     (total, age) =>
-      total + age.p * heightProbability(age.id, answers.sex, valueId),
+      total +
+      age.p *
+        heightProbability(age.id, answers.sex, valueId, femaleMean, maleMean),
     0
   )
 }

@@ -51,7 +51,9 @@ describe("estimateHowManyLikeMe", () => {
   it("raises a single probability when alpha is below 1", () => {
     const result = estimateHowManyLikeMe(dataset, { a: "x" })
     const independent = dataset.worldPopulation * 0.5
-    expect(result.expectedCount).toBeCloseTo(dataset.worldPopulation * 0.5 ** dataset.alpha)
+    expect(result.expectedCount).toBeCloseTo(
+      dataset.worldPopulation * 0.5 ** dataset.alpha
+    )
     expect(result.expectedCount).toBeGreaterThan(independent)
     expect(result.lowCount).toBeLessThanOrEqual(result.expectedCount)
     expect(result.highCount).toBeGreaterThanOrEqual(result.expectedCount)
@@ -86,19 +88,26 @@ describe("estimateHowManyLikeMe", () => {
         {
           id: "age_band",
           label: { en: "Age", tr: "Yaş" },
-          values: [{ id: "age_30_34", label: { en: "30–34", tr: "30–34" }, p: 0.5 }],
+          values: [
+            { id: "age_30_34", label: { en: "30–34", tr: "30–34" }, p: 0.5 },
+          ],
         },
         {
-          id: "eye_color",
-          label: { en: "Eyes", tr: "Göz" },
-          values: [{ id: "blue", label: { en: "Blue", tr: "Mavi" }, p: 0.1 }],
+          id: "mobile_os",
+          label: { en: "Phone", tr: "Telefon" },
+          values: [
+            { id: "android", label: { en: "Android", tr: "Android" }, p: 0.1 },
+          ],
         },
       ],
     }
     const ageOnly = estimateHowManyLikeMe(mixed, { age_band: "age_30_34" })
-    const both = estimateHowManyLikeMe(mixed, { age_band: "age_30_34", eye_color: "blue" })
+    const both = estimateHowManyLikeMe(mixed, {
+      age_band: "age_30_34",
+      mobile_os: "android",
+    })
     expect(both.expectedCount).toBeCloseTo(ageOnly.expectedCount)
-    expect(both.excludedAttributeIds).toEqual(["eye_color"])
+    expect(both.excludedAttributeIds).toEqual(["mobile_os"])
     expect(both.selectedAttributes).toBe(1)
     expect(both.totalAttributes).toBe(1)
   })
@@ -108,15 +117,17 @@ describe("estimateHowManyLikeMe", () => {
       ...dataset,
       attributes: [
         {
-          id: "eye_color",
-          label: { en: "Eyes", tr: "Göz" },
-          values: [{ id: "blue", label: { en: "Blue", tr: "Mavi" }, p: 0.1 }],
+          id: "mobile_os",
+          label: { en: "Phone", tr: "Telefon" },
+          values: [
+            { id: "android", label: { en: "Android", tr: "Android" }, p: 0.1 },
+          ],
         },
       ],
     }
-    const result = estimateHowManyLikeMe(eyes, { eye_color: "blue" })
+    const result = estimateHowManyLikeMe(eyes, { mobile_os: "android" })
     expect(result.expectedCount).toBe(eyes.worldPopulation)
-    expect(result.excludedAttributeIds).toEqual(["eye_color"])
+    expect(result.excludedAttributeIds).toEqual(["mobile_os"])
     expect(result.selectedAttributes).toBe(0)
   })
 })

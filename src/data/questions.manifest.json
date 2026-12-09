@@ -16,11 +16,5 @@
     "pet_ownership",
     "mobile_os"
   ],
-  "syntheticAttributeIds": [
-    "blood_type",
-    "eye_color",
-    "hair_color",
-    "diet_type",
-    "pet_ownership"
-  ]
+  "syntheticAttributeIds": ["mobile_os"]
 }

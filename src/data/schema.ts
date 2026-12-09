@@ -133,7 +133,12 @@ function parseConditioning(
   if (!isObject(raw) || typeof raw.kind !== "string") {
     throw new Error(`${context} must be an object`)
   }
-  if (raw.kind === "height_curve") return { kind: "height_curve" }
+  if (raw.kind === "height_curve") {
+    const femaleMean =
+      typeof raw.femaleMean === "number" ? raw.femaleMean : undefined
+    const maleMean = typeof raw.maleMean === "number" ? raw.maleMean : undefined
+    return { kind: "height_curve", femaleMean, maleMean }
+  }
   if (raw.kind === "marital_schedule") return { kind: "marital_schedule" }
   if (raw.kind === "adult_only") {
     if (typeof raw.childValueId !== "string" || raw.childValueId.length === 0) {
