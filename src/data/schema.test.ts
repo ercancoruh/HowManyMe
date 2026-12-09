@@ -25,6 +25,64 @@ describe("parsePopulationDataset", () => {
     expect(dataset.attributes).toHaveLength(1)
   })
 
+  it("parses age conditioning and rejects an unknown kind", () => {
+    const dataset = parsePopulationDataset({
+      countryCode: "tr",
+      version: "v1",
+      worldPopulation: 1_000_000,
+      asOfYear: 2023,
+      alpha: 0.9,
+      minProbabilityFloor: 1e-12,
+      attributes: [
+        {
+          id: "smoker_status",
+          label: { en: "Smoking", tr: "Sigara" },
+          conditioning: {
+            kind: "adult_only",
+            childValueId: "never_smoked",
+            adult: { current_smoker: 0.3, never_smoked: 0.7 },
+          },
+          values: [
+            {
+              id: "current_smoker",
+              label: { en: "Current", tr: "Aktif" },
+              p: 0.2,
+            },
+          ],
+        },
+      ],
+    })
+    expect(dataset.attributes[0]?.conditioning).toEqual({
+      kind: "adult_only",
+      childValueId: "never_smoked",
+      adult: { current_smoker: 0.3, never_smoked: 0.7 },
+    })
+    expect(() =>
+      parsePopulationDataset({
+        countryCode: "tr",
+        version: "v1",
+        worldPopulation: 1_000_000,
+        asOfYear: 2023,
+        alpha: 0.9,
+        minProbabilityFloor: 1e-12,
+        attributes: [
+          {
+            id: "smoker_status",
+            label: { en: "Smoking", tr: "Sigara" },
+            conditioning: { kind: "guess" },
+            values: [
+              {
+                id: "current_smoker",
+                label: { en: "Current", tr: "Aktif" },
+                p: 1,
+              },
+            ],
+          },
+        ],
+      })
+    ).toThrow(/unknown/)
+  })
+
   it("throws when countryCode/version missing", () => {
     expect(() =>
       parsePopulationDataset({
@@ -33,7 +91,7 @@ describe("parsePopulationDataset", () => {
         alpha: 0.9,
         minProbabilityFloor: 1e-12,
         attributes: [],
-      }),
+      })
     ).toThrow()
   })
 })

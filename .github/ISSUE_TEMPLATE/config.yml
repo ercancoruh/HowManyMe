@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: HowManyMe
+    url: https://github.com/ercancoruh/HowManyMe
+    about: Report bugs and ideas through GitHub issues. There is no maintainer email.

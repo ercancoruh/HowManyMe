@@ -15,7 +15,7 @@
         "en": "Choose the 5-year age bracket that includes your current age.",
         "tr": "Yaşının dahil olduğu 5 yıllık aralığı seç."
       },
-      "source": "Derived from Our World in Data broad age groups (World, 2023; UN WPP–based), split into 5-year bands with uniform distribution within each UN broad group",
+      "source": "World Bank WDI 5-year age groups, female plus male (2023 World row)",
       "year": 2023,
       "optional": false,
       "values": [
@@ -25,7 +25,7 @@
             "en": "0–4",
             "tr": "0–4 yaş"
           },
-          "p": 0.08083220305865992
+          "p": 0.08091454225539206
         },
         {
           "id": "age_5_9",
@@ -33,7 +33,7 @@
             "en": "5–9",
             "tr": "5–9 yaş"
           },
-          "p": 0.08469429407182316
+          "p": 0.08521201140698359
         },
         {
           "id": "age_10_14",
@@ -41,7 +41,7 @@
             "en": "10–14",
             "tr": "10–14 yaş"
           },
-          "p": 0.08469429407182316
+          "p": 0.08431548373898703
         },
         {
           "id": "age_15_19",
@@ -49,7 +49,7 @@
             "en": "15–19",
             "tr": "15–19 yaş"
           },
-          "p": 0.07776278770074205
+          "p": 0.07954872599729443
         },
         {
           "id": "age_20_24",
@@ -57,7 +57,7 @@
             "en": "20–24",
             "tr": "20–24 yaş"
           },
-          "p": 0.07776278770074205
+          "p": 0.07608086102122172
         },
         {
           "id": "age_25_29",
@@ -65,7 +65,7 @@
             "en": "25–29",
             "tr": "25–29 yaş"
           },
-          "p": 0.06179332491031677
+          "p": 0.0741615156366651
         },
         {
           "id": "age_30_34",
@@ -73,7 +73,7 @@
             "en": "30–34",
             "tr": "30–34 yaş"
           },
-          "p": 0.06179332491031677
+          "p": 0.0751757976155333
         },
         {
           "id": "age_35_39",
@@ -81,7 +81,7 @@
             "en": "35–39",
             "tr": "35–39 yaş"
           },
-          "p": 0.06179332491031677
+          "p": 0.07185355860260371
         },
         {
           "id": "age_40_44",
@@ -89,7 +89,7 @@
             "en": "40–44",
             "tr": "40–44 yaş"
           },
-          "p": 0.06179332491031677
+          "p": 0.0647108849779032
         },
         {
           "id": "age_45_49",
@@ -97,7 +97,7 @@
             "en": "45–49",
             "tr": "45–49 yaş"
           },
-          "p": 0.06179332491031677
+          "p": 0.05857549438187358
         },
         {
           "id": "age_50_54",
@@ -105,7 +105,7 @@
             "en": "50–54",
             "tr": "50–54 yaş"
           },
-          "p": 0.06179332491031677
+          "p": 0.05693074939515329
         },
         {
           "id": "age_55_59",
@@ -113,7 +113,7 @@
             "en": "55–59",
             "tr": "55–59 yaş"
           },
-          "p": 0.06179332491031677
+          "p": 0.05112496716028311
         },
         {
           "id": "age_60_64",
@@ -121,7 +121,7 @@
             "en": "60–64",
             "tr": "60–64 yaş"
           },
-          "p": 0.06179332491031677
+          "p": 0.0415808385289458
         },
         {
           "id": "age_65_plus",
@@ -129,7 +129,7 @@
             "en": "65+",
             "tr": "65 ve üzeri"
           },
-          "p": 0.09990703411367563
+          "p": 0.09981456928116007
         }
       ]
     },
@@ -188,7 +188,7 @@
           "id": "afghanistan",
           "label": {
             "en": "Afghanistan",
-            "tr": "Afghanistan"
+            "tr": "Afganistan"
           },
           "p": 0.005165256791760241
         },
@@ -196,7 +196,7 @@
           "id": "albania",
           "label": {
             "en": "Albania",
-            "tr": "Albania"
+            "tr": "Arnavutluk"
           },
           "p": 0.00030079586262008454
         },
@@ -204,7 +204,7 @@
           "id": "algeria",
           "label": {
             "en": "Algeria",
-            "tr": "Algeria"
+            "tr": "Cezayir"
           },
           "p": 0.00575205452821347
         },
@@ -228,7 +228,7 @@
           "id": "antigua_and_barbuda",
           "label": {
             "en": "Antigua and Barbuda",
-            "tr": "Antigua and Barbuda"
+            "tr": "Antigua ve Barbuda"
           },
           "p": 0.000011627159128474982
         },
@@ -236,7 +236,7 @@
           "id": "argentina",
           "label": {
             "en": "Argentina",
-            "tr": "Argentina"
+            "tr": "Arjantin"
           },
           "p": 0.00567407770246586
         },
@@ -244,7 +244,7 @@
           "id": "armenia",
           "label": {
             "en": "Armenia",
-            "tr": "Armenia"
+            "tr": "Ermenistan"
           },
           "p": 0.000369351320293823
         },
@@ -252,7 +252,7 @@
           "id": "australia",
           "label": {
             "en": "Australia",
-            "tr": "Australia"
+            "tr": "Avustralya"
           },
           "p": 0.0033218221467565152
         },
@@ -260,7 +260,7 @@
           "id": "austria",
           "label": {
             "en": "Austria",
-            "tr": "Austria"
+            "tr": "Avusturya"
           },
           "p": 0.001137816004438701
         },
@@ -268,7 +268,7 @@
           "id": "azerbaijan",
           "label": {
             "en": "Azerbaijan",
-            "tr": "Azerbaijan"
+            "tr": "Azerbaycan"
           },
           "p": 0.0012651815921155168
         },
@@ -276,7 +276,7 @@
           "id": "bahamas",
           "label": {
             "en": "Bahamas",
-            "tr": "Bahamas"
+            "tr": "Bahamalar"
           },
           "p": 0.000049770162054503476
         },
@@ -284,7 +284,7 @@
           "id": "bahrain",
           "label": {
             "en": "Bahrain",
-            "tr": "Bahrain"
+            "tr": "Bahreyn"
           },
           "p": 0.00019650130682834268
         },
@@ -292,7 +292,7 @@
           "id": "bangladesh",
           "label": {
             "en": "Bangladesh",
-            "tr": "Bangladesh"
+            "tr": "Bangladeş"
           },
           "p": 0.02136476036275267
         },
@@ -316,7 +316,7 @@
           "id": "belgium",
           "label": {
             "en": "Belgium",
-            "tr": "Belgium"
+            "tr": "Belçika"
           },
           "p": 0.0014677794447559083
         },
@@ -340,7 +340,7 @@
           "id": "bhutan",
           "label": {
             "en": "Bhutan",
-            "tr": "Bhutan"
+            "tr": "Butan"
           },
           "p": 0.00009798344904674223
         },
@@ -348,7 +348,7 @@
           "id": "bolivia",
           "label": {
             "en": "Bolivia",
-            "tr": "Bolivia"
+            "tr": "Bolivya"
           },
           "p": 0.0015256203125653595
         },
@@ -356,7 +356,7 @@
           "id": "bosnia_and_herzegovina",
           "label": {
             "en": "Bosnia and Herzegovina",
-            "tr": "Bosnia and Herzegovina"
+            "tr": "Bosna-Hersek"
           },
           "p": 0.0003968596018561575
         },
@@ -364,7 +364,7 @@
           "id": "botswana",
           "label": {
             "en": "Botswana",
-            "tr": "Botswana"
+            "tr": "Botsvana"
           },
           "p": 0.0003090380177616411
         },
@@ -372,7 +372,7 @@
           "id": "brazil",
           "label": {
             "en": "Brazil",
-            "tr": "Brazil"
+            "tr": "Brezilya"
           },
           "p": 0.026308102089515326
         },
@@ -388,7 +388,7 @@
           "id": "bulgaria",
           "label": {
             "en": "Bulgaria",
-            "tr": "Bulgaria"
+            "tr": "Bulgaristan"
           },
           "p": 0.0008032448618563837
         },
@@ -412,7 +412,7 @@
           "id": "cabo_verde",
           "label": {
             "en": "Cabo Verde",
-            "tr": "Cabo Verde"
+            "tr": "Yeşil Burun Adaları"
           },
           "p": 0.00006508236159646219
         },
@@ -420,7 +420,7 @@
           "id": "cambodia",
           "label": {
             "en": "Cambodia",
-            "tr": "Cambodia"
+            "tr": "Kamboçya"
           },
           "p": 0.002171012745889801
         },
@@ -428,7 +428,7 @@
           "id": "cameroon",
           "label": {
             "en": "Cameroon",
-            "tr": "Cameroon"
+            "tr": "Kamerun"
           },
           "p": 0.0035352324001394556
         },
@@ -436,7 +436,7 @@
           "id": "canada",
           "label": {
             "en": "Canada",
-            "tr": "Canada"
+            "tr": "Kanada"
           },
           "p": 0.00499439589021905
         },
@@ -444,7 +444,7 @@
           "id": "central_african_republic",
           "label": {
             "en": "Central African Republic",
-            "tr": "Central African Republic"
+            "tr": "Orta Afrika Cumhuriyeti"
           },
           "p": 0.0006419908575581486
         },
@@ -452,7 +452,7 @@
           "id": "chad",
           "label": {
             "en": "Chad",
-            "tr": "Chad"
+            "tr": "Çad"
           },
           "p": 0.0024071523783830468
         },
@@ -460,7 +460,7 @@
           "id": "chile",
           "label": {
             "en": "Chile",
-            "tr": "Chile"
+            "tr": "Şili"
           },
           "p": 0.0024494877922910697
         },
@@ -468,7 +468,7 @@
           "id": "china",
           "label": {
             "en": "China",
-            "tr": "China"
+            "tr": "Çin"
           },
           "p": 0.17577424722588775
         },
@@ -476,7 +476,7 @@
           "id": "colombia",
           "label": {
             "en": "Colombia",
-            "tr": "Colombia"
+            "tr": "Kolombiya"
           },
           "p": 0.0065192074251910394
         },
@@ -484,7 +484,7 @@
           "id": "comoros",
           "label": {
             "en": "Comoros",
-            "tr": "Comoros"
+            "tr": "Komorlar"
           },
           "p": 0.00010595808832125739
         },
@@ -492,7 +492,7 @@
           "id": "congo",
           "label": {
             "en": "Congo",
-            "tr": "Congo"
+            "tr": "Kongo"
           },
           "p": 0.0007703865121529109
         },
@@ -500,7 +500,7 @@
           "id": "costa_rica",
           "label": {
             "en": "Costa Rica",
-            "tr": "Costa Rica"
+            "tr": "Kosta Rika"
           },
           "p": 0.0006361476232308204
         },
@@ -508,7 +508,7 @@
           "id": "cote_divoire",
           "label": {
             "en": "Cote d'Ivoire",
-            "tr": "Cote d'Ivoire"
+            "tr": "Fildişi Sahili"
           },
           "p": 0.0038832356552037464
         },
@@ -516,7 +516,7 @@
           "id": "croatia",
           "label": {
             "en": "Croatia",
-            "tr": "Croatia"
+            "tr": "Hırvatistan"
           },
           "p": 0.000480916277036597
         },
@@ -524,7 +524,7 @@
           "id": "cuba",
           "label": {
             "en": "Cuba",
-            "tr": "Cuba"
+            "tr": "Küba"
           },
           "p": 0.001373081693619684
         },
@@ -532,7 +532,7 @@
           "id": "cyprus",
           "label": {
             "en": "Cyprus",
-            "tr": "Cyprus"
+            "tr": "Kıbrıs"
           },
           "p": 0.00016758380101997264
         },
@@ -540,7 +540,7 @@
           "id": "czechia",
           "label": {
             "en": "Czechia",
-            "tr": "Czechia"
+            "tr": "Çekya"
           },
           "p": 0.0013536579483950833
         },
@@ -548,7 +548,7 @@
           "id": "democratic_republic_of_the_congo",
           "label": {
             "en": "Democratic Republic of the Congo",
-            "tr": "Democratic Republic of the Congo"
+            "tr": "Demokratik Kongo Cumhuriyeti"
           },
           "p": 0.013181384076638119
         },
@@ -556,7 +556,7 @@
           "id": "denmark",
           "label": {
             "en": "Denmark",
-            "tr": "Denmark"
+            "tr": "Danimarka"
           },
           "p": 0.0007409892969416021
         },
@@ -564,7 +564,7 @@
           "id": "djibouti",
           "label": {
             "en": "Djibouti",
-            "tr": "Djibouti"
+            "tr": "Cibuti"
           },
           "p": 0.00014365664360045929
         },
@@ -572,7 +572,7 @@
           "id": "dominica",
           "label": {
             "en": "Dominica",
-            "tr": "Dominica"
+            "tr": "Dominika"
           },
           "p": 0.000008287135685572367
         },
@@ -580,7 +580,7 @@
           "id": "dominican_republic",
           "label": {
             "en": "Dominican Republic",
-            "tr": "Dominican Republic"
+            "tr": "Dominik Cumhuriyeti"
           },
           "p": 0.0014118738617377412
         },
@@ -588,7 +588,7 @@
           "id": "ecuador",
           "label": {
             "en": "Ecuador",
-            "tr": "Ecuador"
+            "tr": "Ekvador"
           },
           "p": 0.0022403155534333643
         },
@@ -596,7 +596,7 @@
           "id": "egypt",
           "label": {
             "en": "Egypt",
-            "tr": "Egypt"
+            "tr": "Mısır"
           },
           "p": 0.014271139428894608
         },
@@ -612,7 +612,7 @@
           "id": "equatorial_guinea",
           "label": {
             "en": "Equatorial Guinea",
-            "tr": "Equatorial Guinea"
+            "tr": "Ekvator Ginesi"
           },
           "p": 0.00023020431888052235
         },
@@ -620,7 +620,7 @@
           "id": "eritrea",
           "label": {
             "en": "Eritrea",
-            "tr": "Eritrea"
+            "tr": "Eritre"
           },
           "p": 0.00043241005580895337
         },
@@ -628,7 +628,7 @@
           "id": "estonia",
           "label": {
             "en": "Estonia",
-            "tr": "Estonia"
+            "tr": "Estonya"
           },
           "p": 0.0001707374230948762
         },
@@ -636,7 +636,7 @@
           "id": "eswatini",
           "label": {
             "en": "Eswatini",
-            "tr": "Eswatini"
+            "tr": "Esvatini"
           },
           "p": 0.00015332085677207806
         },
@@ -644,7 +644,7 @@
           "id": "ethiopia",
           "label": {
             "en": "Ethiopia",
-            "tr": "Ethiopia"
+            "tr": "Etiyopya"
           },
           "p": 0.016034964865582438
         },
@@ -660,7 +660,7 @@
           "id": "finland",
           "label": {
             "en": "Finland",
-            "tr": "Finland"
+            "tr": "Finlandiya"
           },
           "p": 0.0006957544446423106
         },
@@ -668,7 +668,7 @@
           "id": "france",
           "label": {
             "en": "France",
-            "tr": "France"
+            "tr": "Fransa"
           },
           "p": 0.008519176232367464
         },
@@ -684,7 +684,7 @@
           "id": "gambia",
           "label": {
             "en": "Gambia",
-            "tr": "Gambia"
+            "tr": "Gambiya"
           },
           "p": 0.0003361510686158921
         },
@@ -692,7 +692,7 @@
           "id": "georgia",
           "label": {
             "en": "Georgia",
-            "tr": "Georgia"
+            "tr": "Gürcistan"
           },
           "p": 0.0004629486055997215
         },
@@ -700,7 +700,7 @@
           "id": "germany",
           "label": {
             "en": "Germany",
-            "tr": "Germany"
+            "tr": "Almanya"
           },
           "p": 0.010377581299538535
         },
@@ -708,7 +708,7 @@
           "id": "ghana",
           "label": {
             "en": "Ghana",
-            "tr": "Ghana"
+            "tr": "Gana"
           },
           "p": 0.004209968844541425
         },
@@ -716,7 +716,7 @@
           "id": "greece",
           "label": {
             "en": "Greece",
-            "tr": "Greece"
+            "tr": "Yunanistan"
           },
           "p": 0.0012967543206191137
         },
@@ -740,7 +740,7 @@
           "id": "guinea",
           "label": {
             "en": "Guinea",
-            "tr": "Guinea"
+            "tr": "Gine"
           },
           "p": 0.001794919078787713
         },
@@ -748,7 +748,7 @@
           "id": "guinea_bissau",
           "label": {
             "en": "Guinea-Bissau",
-            "tr": "Guinea-Bissau"
+            "tr": "Gine-Bissau"
           },
           "p": 0.00026830570545834787
         },
@@ -780,7 +780,7 @@
           "id": "hungary",
           "label": {
             "en": "Hungary",
-            "tr": "Hungary"
+            "tr": "Macaristan"
           },
           "p": 0.0011951848880355986
         },
@@ -788,7 +788,7 @@
           "id": "iceland",
           "label": {
             "en": "Iceland",
-            "tr": "Iceland"
+            "tr": "İzlanda"
           },
           "p": 0.00004805354999105241
         },
@@ -796,7 +796,7 @@
           "id": "india",
           "label": {
             "en": "India",
-            "tr": "India"
+            "tr": "Hindistan"
           },
           "p": 0.17918324864453822
         },
@@ -804,7 +804,7 @@
           "id": "indonesia",
           "label": {
             "en": "Indonesia",
-            "tr": "Indonesia"
+            "tr": "Endonezya"
           },
           "p": 0.03503623874100413
         },
@@ -812,7 +812,7 @@
           "id": "iran",
           "label": {
             "en": "Iran",
-            "tr": "Iran"
+            "tr": "İran"
           },
           "p": 0.011289830840524293
         },
@@ -820,7 +820,7 @@
           "id": "iraq",
           "label": {
             "en": "Iraq",
-            "tr": "Iraq"
+            "tr": "Irak"
           },
           "p": 0.005616219515277965
         },
@@ -828,7 +828,7 @@
           "id": "ireland",
           "label": {
             "en": "Ireland",
-            "tr": "Ireland"
+            "tr": "İrlanda"
           },
           "p": 0.0006618168110821482
         },
@@ -836,7 +836,7 @@
           "id": "israel",
           "label": {
             "en": "Israel",
-            "tr": "Israel"
+            "tr": "İsrail"
           },
           "p": 0.0012271838726086641
         },
@@ -844,7 +844,7 @@
           "id": "italy",
           "label": {
             "en": "Italy",
-            "tr": "Italy"
+            "tr": "İtalya"
           },
           "p": 0.007349424166277381
         },
@@ -852,7 +852,7 @@
           "id": "jamaica",
           "label": {
             "en": "Jamaica",
-            "tr": "Jamaica"
+            "tr": "Jamaika"
           },
           "p": 0.00035383689520356054
         },
@@ -860,7 +860,7 @@
           "id": "japan",
           "label": {
             "en": "Japan",
-            "tr": "Japan"
+            "tr": "Japonya"
           },
           "p": 0.015514755279851519
         },
@@ -868,7 +868,7 @@
           "id": "jordan",
           "label": {
             "en": "Jordan",
-            "tr": "Jordan"
+            "tr": "Ürdün"
           },
           "p": 0.001425324165797073
         },
@@ -876,7 +876,7 @@
           "id": "kazakhstan",
           "label": {
             "en": "Kazakhstan",
-            "tr": "Kazakhstan"
+            "tr": "Kazakistan"
           },
           "p": 0.0025331278055900994
         },
@@ -900,7 +900,7 @@
           "id": "kuwait",
           "label": {
             "en": "Kuwait",
-            "tr": "Kuwait"
+            "tr": "Kuveyt"
           },
           "p": 0.0006047353793274792
         },
@@ -908,7 +908,7 @@
           "id": "kyrgyzstan",
           "label": {
             "en": "Kyrgyzstan",
-            "tr": "Kyrgyzstan"
+            "tr": "Kırgızistan"
           },
           "p": 0.0008846277489647032
         },
@@ -924,7 +924,7 @@
           "id": "latvia",
           "label": {
             "en": "Latvia",
-            "tr": "Latvia"
+            "tr": "Letonya"
           },
           "p": 0.00023470997387264357
         },
@@ -932,7 +932,7 @@
           "id": "lebanon",
           "label": {
             "en": "Lebanon",
-            "tr": "Lebanon"
+            "tr": "Lübnan"
           },
           "p": 0.0007193763324417721
         },
@@ -948,7 +948,7 @@
           "id": "liberia",
           "label": {
             "en": "Liberia",
-            "tr": "Liberia"
+            "tr": "Liberya"
           },
           "p": 0.0006844308107360587
         },
@@ -964,7 +964,7 @@
           "id": "liechtenstein",
           "label": {
             "en": "Liechtenstein",
-            "tr": "Liechtenstein"
+            "tr": "Lihtenştayn"
           },
           "p": 0.000004964805420648272
         },
@@ -972,7 +972,7 @@
           "id": "lithuania",
           "label": {
             "en": "Lithuania",
-            "tr": "Lithuania"
+            "tr": "Litvanya"
           },
           "p": 0.0003577990456721444
         },
@@ -980,7 +980,7 @@
           "id": "luxembourg",
           "label": {
             "en": "Luxembourg",
-            "tr": "Luxembourg"
+            "tr": "Lüksemburg"
           },
           "p": 0.00008303707464946613
         },
@@ -988,7 +988,7 @@
           "id": "madagascar",
           "label": {
             "en": "Madagascar",
-            "tr": "Madagascar"
+            "tr": "Madagaskar"
           },
           "p": 0.0038870082893082084
         },
@@ -996,7 +996,7 @@
           "id": "malawi",
           "label": {
             "en": "Malawi",
-            "tr": "Malawi"
+            "tr": "Malavi"
           },
           "p": 0.002629615184298898
         },
@@ -1004,7 +1004,7 @@
           "id": "malaysia",
           "label": {
             "en": "Malaysia",
-            "tr": "Malaysia"
+            "tr": "Malezya"
           },
           "p": 0.004376731283383691
         },
@@ -1012,7 +1012,7 @@
           "id": "maldives",
           "label": {
             "en": "Maldives",
-            "tr": "Maldives"
+            "tr": "Maldivler"
           },
           "p": 0.00006553877082840102
         },
@@ -1036,7 +1036,7 @@
           "id": "marshall_islands",
           "label": {
             "en": "Marshall Islands",
-            "tr": "Marshall Islands"
+            "tr": "Marshall Adaları"
           },
           "p": 0.000004837838178675662
         },
@@ -1044,7 +1044,7 @@
           "id": "mauritania",
           "label": {
             "en": "Mauritania",
-            "tr": "Mauritania"
+            "tr": "Moritanya"
           },
           "p": 0.000625795369715558
         },
@@ -1060,7 +1060,7 @@
           "id": "mexico",
           "label": {
             "en": "Mexico",
-            "tr": "Mexico"
+            "tr": "Meksika"
           },
           "p": 0.01616555385124731
         },
@@ -1068,7 +1068,7 @@
           "id": "micronesia",
           "label": {
             "en": "Micronesia",
-            "tr": "Micronesia"
+            "tr": "Mikronezya"
           },
           "p": 0.000014033680533243357
         },
@@ -1084,7 +1084,7 @@
           "id": "monaco",
           "label": {
             "en": "Monaco",
-            "tr": "Monaco"
+            "tr": "Monako"
           },
           "p": 0.000004853911558670232
         },
@@ -1092,7 +1092,7 @@
           "id": "mongolia",
           "label": {
             "en": "Mongolia",
-            "tr": "Mongolia"
+            "tr": "Moğolistan"
           },
           "p": 0.00043375012714105875
         },
@@ -1100,7 +1100,7 @@
           "id": "montenegro",
           "label": {
             "en": "Montenegro",
-            "tr": "Montenegro"
+            "tr": "Karadağ"
           },
           "p": 0.00007769161670258987
         },
@@ -1108,7 +1108,7 @@
           "id": "morocco",
           "label": {
             "en": "Morocco",
-            "tr": "Morocco"
+            "tr": "Fas"
           },
           "p": 0.0046989722745125
         },
@@ -1116,7 +1116,7 @@
           "id": "mozambique",
           "label": {
             "en": "Mozambique",
-            "tr": "Mozambique"
+            "tr": "Mozambik"
           },
           "p": 0.004190935719830646
         },
@@ -1132,7 +1132,7 @@
           "id": "namibia",
           "label": {
             "en": "Namibia",
-            "tr": "Namibia"
+            "tr": "Namibya"
           },
           "p": 0.00036920117748069544
         },
@@ -1156,7 +1156,7 @@
           "id": "netherlands",
           "label": {
             "en": "Netherlands",
-            "tr": "Netherlands"
+            "tr": "Hollanda"
           },
           "p": 0.0022274860058014196
         },
@@ -1164,7 +1164,7 @@
           "id": "new_zealand",
           "label": {
             "en": "New Zealand",
-            "tr": "New Zealand"
+            "tr": "Yeni Zelanda"
           },
           "p": 0.0006479191935795566
         },
@@ -1172,7 +1172,7 @@
           "id": "nicaragua",
           "label": {
             "en": "Nicaragua",
-            "tr": "Nicaragua"
+            "tr": "Nikaragua"
           },
           "p": 0.0008502211215882651
         },
@@ -1180,7 +1180,7 @@
           "id": "niger",
           "label": {
             "en": "Niger",
-            "tr": "Niger"
+            "tr": "Nijer"
           },
           "p": 0.003259515371305472
         },
@@ -1188,7 +1188,7 @@
           "id": "nigeria",
           "label": {
             "en": "Nigeria",
-            "tr": "Nigeria"
+            "tr": "Nijerya"
           },
           "p": 0.028394179606718164
         },
@@ -1196,7 +1196,7 @@
           "id": "north_korea",
           "label": {
             "en": "North Korea",
-            "tr": "North Korea"
+            "tr": "Kuzey Kore"
           },
           "p": 0.003291704121442349
         },
@@ -1204,7 +1204,7 @@
           "id": "north_macedonia",
           "label": {
             "en": "North Macedonia",
-            "tr": "North Macedonia"
+            "tr": "Kuzey Makedonya"
           },
           "p": 0.00022774559014073284
         },
@@ -1212,7 +1212,7 @@
           "id": "norway",
           "label": {
             "en": "Norway",
-            "tr": "Norway"
+            "tr": "Norveç"
           },
           "p": 0.0006877414286155604
         },
@@ -1220,7 +1220,7 @@
           "id": "oman",
           "label": {
             "en": "Oman",
-            "tr": "Oman"
+            "tr": "Umman"
           },
           "p": 0.0006291381343550489
         },
@@ -1244,7 +1244,7 @@
           "id": "palestine",
           "label": {
             "en": "Palestine",
-            "tr": "Palestine"
+            "tr": "Filistin"
           },
           "p": 0.0006436547638871988
         },
@@ -1260,7 +1260,7 @@
           "id": "papua_new_guinea",
           "label": {
             "en": "Papua New Guinea",
-            "tr": "Papua New Guinea"
+            "tr": "Papua Yeni Gine"
           },
           "p": 0.0012945469097665262
         },
@@ -1284,7 +1284,7 @@
           "id": "philippines",
           "label": {
             "en": "Philippines",
-            "tr": "Philippines"
+            "tr": "Filipinler"
           },
           "p": 0.014315425577974685
         },
@@ -1292,7 +1292,7 @@
           "id": "poland",
           "label": {
             "en": "Poland",
-            "tr": "Poland"
+            "tr": "Polonya"
           },
           "p": 0.004571238494293947
         },
@@ -1300,7 +1300,7 @@
           "id": "portugal",
           "label": {
             "en": "Portugal",
-            "tr": "Portugal"
+            "tr": "Portekiz"
           },
           "p": 0.001318038839927737
         },
@@ -1308,7 +1308,7 @@
           "id": "qatar",
           "label": {
             "en": "Qatar",
-            "tr": "Qatar"
+            "tr": "Katar"
           },
           "p": 0.00033094117530028786
         },
@@ -1316,7 +1316,7 @@
           "id": "romania",
           "label": {
             "en": "Romania",
-            "tr": "Romania"
+            "tr": "Romanya"
           },
           "p": 0.002375005369194217
         },
@@ -1324,7 +1324,7 @@
           "id": "russia",
           "label": {
             "en": "Russia",
-            "tr": "Russia"
+            "tr": "Rusya"
           },
           "p": 0.01792071349332086
         },
@@ -1332,7 +1332,7 @@
           "id": "rwanda",
           "label": {
             "en": "Rwanda",
-            "tr": "Rwanda"
+            "tr": "Ruanda"
           },
           "p": 0.0017387249225287132
         },
@@ -1340,7 +1340,7 @@
           "id": "saint_kitts_and_nevis",
           "label": {
             "en": "Saint Kitts and Nevis",
-            "tr": "Saint Kitts and Nevis"
+            "tr": "Saint Kitts ve Nevis"
           },
           "p": 0.000005826039548729405
         },
@@ -1356,7 +1356,7 @@
           "id": "saint_vincent_and_the_grenadines",
           "label": {
             "en": "Saint Vincent and the Grenadines",
-            "tr": "Saint Vincent and the Grenadines"
+            "tr": "Saint Vincent ve Grenadinler"
           },
           "p": 0.00001262483008674258
         },
@@ -1380,7 +1380,7 @@
           "id": "sao_tome_and_principe",
           "label": {
             "en": "Sao Tome and Principe",
-            "tr": "Sao Tome and Principe"
+            "tr": "São Tomé ve Príncipe"
           },
           "p": 0.00002876649079632804
         },
@@ -1388,7 +1388,7 @@
           "id": "saudi_arabia",
           "label": {
             "en": "Saudi Arabia",
-            "tr": "Saudi Arabia"
+            "tr": "Suudi Arabistan"
           },
           "p": 0.004199355055951677
         },
@@ -1404,7 +1404,7 @@
           "id": "serbia",
           "label": {
             "en": "Serbia",
-            "tr": "Serbia"
+            "tr": "Sırbistan"
           },
           "p": 0.0008252475746711209
         },
@@ -1412,7 +1412,7 @@
           "id": "seychelles",
           "label": {
             "en": "Seychelles",
-            "tr": "Seychelles"
+            "tr": "Seyşeller"
           },
           "p": 0.000014923697225500814
         },
@@ -1428,7 +1428,7 @@
           "id": "singapore",
           "label": {
             "en": "Singapore",
-            "tr": "Singapore"
+            "tr": "Singapur"
           },
           "p": 0.0007373380230860916
         },
@@ -1436,7 +1436,7 @@
           "id": "slovakia",
           "label": {
             "en": "Slovakia",
-            "tr": "Slovakia"
+            "tr": "Slovakya"
           },
           "p": 0.0006761709624165237
         },
@@ -1444,7 +1444,7 @@
           "id": "slovenia",
           "label": {
             "en": "Slovenia",
-            "tr": "Slovenia"
+            "tr": "Slovenya"
           },
           "p": 0.0002642091117570962
         },
@@ -1452,7 +1452,7 @@
           "id": "solomon_islands",
           "label": {
             "en": "Solomon Islands",
-            "tr": "Solomon Islands"
+            "tr": "Solomon Adaları"
           },
           "p": 0.00009968049893454099
         },
@@ -1460,7 +1460,7 @@
           "id": "somalia",
           "label": {
             "en": "Somalia",
-            "tr": "Somalia"
+            "tr": "Somali"
           },
           "p": 0.0022874805819302984
         },
@@ -1468,7 +1468,7 @@
           "id": "south_africa",
           "label": {
             "en": "South Africa",
-            "tr": "South Africa"
+            "tr": "Güney Afrika"
           },
           "p": 0.007876253243369474
         },
@@ -1476,7 +1476,7 @@
           "id": "south_korea",
           "label": {
             "en": "South Korea",
-            "tr": "South Korea"
+            "tr": "Güney Kore"
           },
           "p": 0.006443384307762857
         },
@@ -1484,7 +1484,7 @@
           "id": "south_sudan",
           "label": {
             "en": "South Sudan",
-            "tr": "South Sudan"
+            "tr": "Güney Sudan"
           },
           "p": 0.0014308266195485475
         },
@@ -1492,7 +1492,7 @@
           "id": "spain",
           "label": {
             "en": "Spain",
-            "tr": "Spain"
+            "tr": "İspanya"
           },
           "p": 0.00602471749024864
         },
@@ -1516,7 +1516,7 @@
           "id": "suriname",
           "label": {
             "en": "Suriname",
-            "tr": "Suriname"
+            "tr": "Surinam"
           },
           "p": 0.00007835909807182174
         },
@@ -1524,7 +1524,7 @@
           "id": "sweden",
           "label": {
             "en": "Sweden",
-            "tr": "Sweden"
+            "tr": "İsveç"
           },
           "p": 0.0013128627131701058
         },
@@ -1532,7 +1532,7 @@
           "id": "switzerland",
           "label": {
             "en": "Switzerland",
-            "tr": "Switzerland"
+            "tr": "İsviçre"
           },
           "p": 0.0011075458427138888
         },
@@ -1540,7 +1540,7 @@
           "id": "syria",
           "label": {
             "en": "Syria",
-            "tr": "Syria"
+            "tr": "Suriye"
           },
           "p": 0.0029398863667257037
         },
@@ -1548,7 +1548,7 @@
           "id": "tajikistan",
           "label": {
             "en": "Tajikistan",
-            "tr": "Tajikistan"
+            "tr": "Tacikistan"
           },
           "p": 0.001294567344141093
         },
@@ -1556,7 +1556,7 @@
           "id": "tanzania",
           "label": {
             "en": "Tanzania",
-            "tr": "Tanzania"
+            "tr": "Tanzanya"
           },
           "p": 0.008300543376484736
         },
@@ -1564,7 +1564,7 @@
           "id": "thailand",
           "label": {
             "en": "Thailand",
-            "tr": "Thailand"
+            "tr": "Tayland"
           },
           "p": 0.00893411228132511
         },
@@ -1596,7 +1596,7 @@
           "id": "trinidad_and_tobago",
           "label": {
             "en": "Trinidad and Tobago",
-            "tr": "Trinidad and Tobago"
+            "tr": "Trinidad ve Tobago"
           },
           "p": 0.00017039153392538065
         },
@@ -1604,7 +1604,7 @@
           "id": "tunisia",
           "label": {
             "en": "Tunisia",
-            "tr": "Tunisia"
+            "tr": "Tunus"
           },
           "p": 0.0015201718105467353
         },
@@ -1620,7 +1620,7 @@
           "id": "turkmenistan",
           "label": {
             "en": "Turkmenistan",
-            "tr": "Turkmenistan"
+            "tr": "Türkmenistan"
           },
           "p": 0.0009176078327166621
         },
@@ -1644,7 +1644,7 @@
           "id": "ukraine",
           "label": {
             "en": "Ukraine",
-            "tr": "Ukraine"
+            "tr": "Ukrayna"
           },
           "p": 0.00470150551395955
         },
@@ -1652,7 +1652,7 @@
           "id": "united_arab_emirates",
           "label": {
             "en": "United Arab Emirates",
-            "tr": "United Arab Emirates"
+            "tr": "Birleşik Arap Emirlikleri"
           },
           "p": 0.0013062737487709365
         },
@@ -1660,7 +1660,7 @@
           "id": "united_kingdom",
           "label": {
             "en": "United Kingdom",
-            "tr": "United Kingdom"
+            "tr": "Birleşik Krallık"
           },
           "p": 0.008534092578202113
         },
@@ -1668,7 +1668,7 @@
           "id": "united_states",
           "label": {
             "en": "United States",
-            "tr": "United States"
+            "tr": "Amerika Birleşik Devletleri"
           },
           "p": 0.041966004150401894
         },
@@ -1684,7 +1684,7 @@
           "id": "uzbekistan",
           "label": {
             "en": "Uzbekistan",
-            "tr": "Uzbekistan"
+            "tr": "Özbekistan"
           },
           "p": 0.004442271923209766
         },
@@ -1700,7 +1700,7 @@
           "id": "vatican_city",
           "label": {
             "en": "Vatican City",
-            "tr": "Vatican City"
+            "tr": "Vatikan"
           },
           "p": 9.494508182838888e-8
         },
@@ -1732,7 +1732,7 @@
           "id": "zambia",
           "label": {
             "en": "Zambia",
-            "tr": "Zambia"
+            "tr": "Zambiya"
           },
           "p": 0.002582202825109799
         },
@@ -1740,7 +1740,7 @@
           "id": "zimbabwe",
           "label": {
             "en": "Zimbabwe",
-            "tr": "Zimbabwe"
+            "tr": "Zimbabve"
           },
           "p": 0.002036063887051361
         }
@@ -1975,7 +1975,7 @@
         "tr": "Boy aralığı"
       },
       "ui": "searchable_select",
-      "source": "Global Gaussian cm prior in 5 cm bands (mean ~165 cm, sd ~11.3; NCD-RisC-informed level, not age- or sex-conditioned)",
+      "source": "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: mean 164.7 cm, sd 11.35 (NCD-RisC-informed). Selecting sex shifts adults by −5.7 cm (female) or +6.3 cm (male), sd 7.",
       "year": 2024,
       "optional": true,
       "values": [
@@ -1985,7 +1985,7 @@
             "en": "Under 120 cm",
             "tr": "120 cm altı"
           },
-          "p": 0.000034129959369633145
+          "p": 0.11024623284027087
         },
         {
           "id": "height_120_124",
@@ -1993,7 +1993,7 @@
             "en": "120–124 cm",
             "tr": "120–124 cm"
           },
-          "p": 0.0001645768162983896
+          "p": 0.01980828049742503
         },
         {
           "id": "height_125_129",
@@ -2001,7 +2001,7 @@
             "en": "125–129 cm",
             "tr": "125–129 cm"
           },
-          "p": 0.0007646559174332435
+          "p": 0.018531767604126524
         },
         {
           "id": "height_130_134",
@@ -2009,7 +2009,7 @@
             "en": "130–134 cm",
             "tr": "130–134 cm"
           },
-          "p": 0.002934525073928773
+          "p": 0.017125628931546795
         },
         {
           "id": "height_135_139",
@@ -2017,7 +2017,7 @@
             "en": "135–139 cm",
             "tr": "135–139 cm"
           },
-          "p": 0.009302483115570748
+          "p": 0.019963187086659277
         },
         {
           "id": "height_140_144",
@@ -2025,7 +2025,7 @@
             "en": "140–144 cm",
             "tr": "140–144 cm"
           },
-          "p": 0.024359194684948793
+          "p": 0.031118557572516577
         },
         {
           "id": "height_145_149",
@@ -2033,7 +2033,7 @@
             "en": "145–149 cm",
             "tr": "145–149 cm"
           },
-          "p": 0.05269213804171885
+          "p": 0.05277613355900958
         },
         {
           "id": "height_150_154",
@@ -2041,7 +2041,7 @@
             "en": "150–154 cm",
             "tr": "150–154 cm"
           },
-          "p": 0.09416025565759267
+          "p": 0.08359607208685901
         },
         {
           "id": "height_155_159",
@@ -2049,7 +2049,7 @@
             "en": "155–159 cm",
             "tr": "155–159 cm"
           },
-          "p": 0.13901048046177167
+          "p": 0.11630948072392454
         },
         {
           "id": "height_160_164",
@@ -2057,7 +2057,7 @@
             "en": "160–164 cm",
             "tr": "160–164 cm"
           },
-          "p": 0.16954806738267686
+          "p": 0.13786565196114073
         },
         {
           "id": "height_165_169",
@@ -2065,7 +2065,7 @@
             "en": "165–169 cm",
             "tr": "165–169 cm"
           },
-          "p": 0.1708480745671357
+          "p": 0.13646107060390728
         },
         {
           "id": "height_170_174",
@@ -2073,7 +2073,7 @@
             "en": "170–174 cm",
             "tr": "170–174 cm"
           },
-          "p": 0.14223259776374575
+          "p": 0.11143726647149127
         },
         {
           "id": "height_175_179",
@@ -2081,7 +2081,7 @@
             "en": "175–179 cm",
             "tr": "175–179 cm"
           },
-          "p": 0.09782595358681268
+          "p": 0.0747342869400268
         },
         {
           "id": "height_180_184",
@@ -2089,7 +2089,7 @@
             "en": "180–184 cm",
             "tr": "180–184 cm"
           },
-          "p": 0.055586361247823235
+          "p": 0.04121039560070783
         },
         {
           "id": "height_185_189",
@@ -2097,7 +2097,7 @@
             "en": "185–189 cm",
             "tr": "185–189 cm"
           },
-          "p": 0.026092940529423236
+          "p": 0.018765806910141878
         },
         {
           "id": "height_190_194",
@@ -2105,7 +2105,7 @@
             "en": "190–194 cm",
             "tr": "190–194 cm"
           },
-          "p": 0.010118080186555911
+          "p": 0.007088526464397098
         },
         {
           "id": "height_195_199",
@@ -2113,7 +2113,7 @@
             "en": "195–199 cm",
             "tr": "195–199 cm"
           },
-          "p": 0.003240987256502237
+          "p": 0.002226886966436145
         },
         {
           "id": "height_200_plus",
@@ -2121,12 +2121,15 @@
             "en": "200 cm or more",
             "tr": "200 cm ve üzeri"
           },
-          "p": 0.0010844977506916376
+          "p": 0.0007347671794130605
         }
       ],
       "description": {
-        "en": "Choose the 5 cm height bracket that best matches you (e.g. 170–174 cm).",
-        "tr": "Sana en uygun 5 cm'lik boy aralığını seç (ör. 170–174 cm)."
+        "en": "Choose the 5 cm height bracket that best matches you. Children use a growth curve, not the adult average. Selecting sex shifts the adult curve.",
+        "tr": "Sana en uygun 5 cm'lik boy aralığını seç. Çocuklar yetişkin ortalamasıyla değil, büyüme eğrisiyle hesaplanır. Cinsiyet seçmek yetişkin eğrisini kaydırır."
+      },
+      "conditioning": {
+        "kind": "height_curve"
       }
     },
     {
@@ -2136,10 +2139,10 @@
         "tr": "Eğitim düzeyi"
       },
       "description": {
-        "en": "Choose your highest completed education level.",
-        "tr": "Tamamladığın en yüksek eğitim düzeyini seç."
+        "en": "Choose your highest completed education level. Ages 25 and older use the country attainment mix. Younger ages include only levels that can be finished by then.",
+        "tr": "Tamamladığın en yüksek eğitim düzeyini seç. 25 yaş ve üzeri ülke dağılımını kullanır. Daha genç yaşlar yalnızca o yaşa kadar bitirilebilecek düzeyleri içerir."
       },
-      "source": "UNESCO UIS & World Bank (ISCED-oriented adult attainment, rounded global mix)",
+      "source": "UNESCO UIS & World Bank (ISCED-oriented adult attainment, rounded global mix). The attainment mix is for ages 25 and older; younger ages keep only levels that can be completed by that age",
       "year": 2022,
       "optional": true,
       "values": [
@@ -2149,7 +2152,7 @@
             "en": "No formal education",
             "tr": "Örgün eğitim yok"
           },
-          "p": 0.092
+          "p": 0.2744648516598754
         },
         {
           "id": "primary",
@@ -2157,7 +2160,7 @@
             "en": "Primary",
             "tr": "İlkokul"
           },
-          "p": 0.168
+          "p": 0.1978351528649995
         },
         {
           "id": "lower_secondary",
@@ -2165,7 +2168,7 @@
             "en": "Lower secondary",
             "tr": "Ortaokul"
           },
-          "p": 0.188
+          "p": 0.1604203762277704
         },
         {
           "id": "upper_secondary",
@@ -2173,7 +2176,7 @@
             "en": "Upper secondary",
             "tr": "Lise"
           },
-          "p": 0.262
+          "p": 0.17704276729184132
         },
         {
           "id": "associate",
@@ -2181,7 +2184,7 @@
             "en": "Associate degree",
             "tr": "Ön lisans"
           },
-          "p": 0.072
+          "p": 0.04865297421760524
         },
         {
           "id": "bachelor",
@@ -2189,7 +2192,7 @@
             "en": "Bachelor degree",
             "tr": "Lisans"
           },
-          "p": 0.148
+          "p": 0.10000889144729967
         },
         {
           "id": "postgraduate",
@@ -2197,9 +2200,21 @@
             "en": "Postgraduate",
             "tr": "Yüksek lisans/doktora"
           },
-          "p": 0.07
+          "p": 0.04157498629060848
         }
-      ]
+      ],
+      "conditioning": {
+        "kind": "attainment_25",
+        "adult": {
+          "no_formal": 0.092,
+          "primary": 0.168,
+          "lower_secondary": 0.188,
+          "upper_secondary": 0.262,
+          "associate": 0.072,
+          "bachelor": 0.148,
+          "postgraduate": 0.07
+        }
+      }
     },
     {
       "id": "marital_status",
@@ -2207,8 +2222,7 @@
         "en": "Marital status",
         "tr": "Medeni durum"
       },
-      "source": "UN demographic yearbook / DHS-style aggregates (rough global mix)",
-      "year": 2022,
+      "source": "Global age schedule, not a country census. Ages under 15 are never married; marriage, separation, and widowhood rise with age. The country's age structure weights the marginal.",
       "optional": true,
       "values": [
         {
@@ -2217,7 +2231,7 @@
             "en": "Never married",
             "tr": "Hiç evlenmemiş"
           },
-          "p": 0.36
+          "p": 0.4598141129814072
         },
         {
           "id": "married",
@@ -2225,7 +2239,7 @@
             "en": "Married",
             "tr": "Evli"
           },
-          "p": 0.46
+          "p": 0.4008100837534214
         },
         {
           "id": "separated_divorced",
@@ -2233,7 +2247,7 @@
             "en": "Separated/Divorced",
             "tr": "Ayrı/Boşanmış"
           },
-          "p": 0.12
+          "p": 0.0695478636227472
         },
         {
           "id": "widowed",
@@ -2241,9 +2255,16 @@
             "en": "Widowed",
             "tr": "Dul"
           },
-          "p": 0.06
+          "p": 0.0698279396424242
         }
-      ]
+      ],
+      "conditioning": {
+        "kind": "marital_schedule"
+      },
+      "description": {
+        "en": "Choose a marital status. Ages under 15 are never married. The schedule is global; only the age weights come from this country.",
+        "tr": "Bir medeni durum seç. 15 yaş altı hiç evlenmemiş sayılır. Takvim küreseldir; yalnızca yaş ağırlıkları bu ülkeye aittir."
+      }
     },
     {
       "id": "smoker_status",
@@ -2252,10 +2273,10 @@
         "tr": "Sigara kullanımı"
       },
       "description": {
-        "en": "Self-reported smoking habit.",
-        "tr": "Kişinin beyanına dayalı sigara alışkanlığı."
+        "en": "Self-reported smoking. The adult rate applies from age 15. Younger ages are counted as never smoked.",
+        "tr": "Beyana dayalı sigara kullanımı. Yetişkin oranı 15 yaşından itibaren uygulanır. Daha genç yaşlar hiç içmemiş sayılır."
       },
-      "source": "WHO Global Report on Tobacco Prevalence (adults, rounded categories)",
+      "source": "WHO Global Report on Tobacco Prevalence (adults, rounded categories). Adult prevalence is applied from age 15; younger ages are never smoked",
       "year": 2022,
       "optional": true,
       "sensitive": true,
@@ -2266,7 +2287,7 @@
             "en": "Current smoker",
             "tr": "Aktif içici"
           },
-          "p": 0.224
+          "p": 0.1679009836220948
         },
         {
           "id": "former_smoker",
@@ -2274,7 +2295,7 @@
             "en": "Former smoker",
             "tr": "Eski içici"
           },
-          "p": 0.152
+          "p": 0.11393281031499289
         },
         {
           "id": "never_smoked",
@@ -2282,9 +2303,18 @@
             "en": "Never smoked",
             "tr": "Hiç içmemiş"
           },
-          "p": 0.624
+          "p": 0.7181662060629124
         }
-      ]
+      ],
+      "conditioning": {
+        "kind": "adult_only",
+        "childValueId": "never_smoked",
+        "adult": {
+          "current_smoker": 0.224,
+          "former_smoker": 0.152,
+          "never_smoked": 0.624
+        }
+      }
     },
     {
       "id": "alcohol_status",

@@ -2,11 +2,11 @@ import type { Dictionary } from "@/i18n/types"
 
 export const enDictionary: Dictionary = {
   appTitle: "HowManyMe",
-  documentTitle: "HowManyMe — How many people share your traits?",
+  documentTitle: "HowManyMe — How many people in a country share your traits?",
   metaDescription:
-    "Estimate how many people worldwide share the traits you select. Live updating global population model.",
+    "Estimate how many people in a selected country share the traits you pick. The count uses that country's population.",
   appSubtitle:
-    "Let's estimate how many people in the world share your selected traits.",
+    "Pick a country, then estimate how many people there share the traits you select.",
   languageLabel: "Language",
   themeLabel: "Theme",
   themeLight: "Light",
@@ -18,28 +18,50 @@ export const enDictionary: Dictionary = {
   skipButton: "Skip",
   finishButton: "See result",
   restartButton: "Start over",
+  restartConfirmTitle: "Start over?",
+  restartConfirmBody: "This clears the answers in this tab.",
+  restartConfirmAction: "Start over",
+  restartCancel: "Cancel",
+  shareButton: "Copy result link",
+  shareCopied: "Copied",
+  shareNote:
+    "The link contains your answers. It stays in the address bar and is not sent as a page request.",
   selectPrompt: "Choose one option",
   noSearchResult: "No results found.",
   resultTitle: "Our estimate",
   resultDescription: "This is only an estimate.",
-  estimatedPeople: "Estimated similar people",
+  estimatedPeople: "Estimated people",
+  oneInLabel: "About 1 in {n}",
+  estimateScope: "In {country} · population year {year}",
   confidenceLabel: "Confidence",
   confidenceLow: "Low",
   confidenceMedium: "Medium",
   confidenceHigh: "High",
-  rangeLabel: "Likely range",
+  rangeLabel: "Sensitivity band",
+  rangeHint:
+    "Each selected probability is widened by about 15% on either side, then compounded. This is not a confidence interval.",
   assumptionsTitle: "How this is calculated",
   assumptionsBody:
-    "We multiply selected attribute probabilities and apply a dampening factor for correlation between traits.",
+    "Selected probabilities are multiplied, then raised to {alpha}. An exponent below 1 makes a probability below 1 larger, which offsets traits that tend to occur together. The baseline is the population of {country} (population year {year}). When age is selected, smoking, education, height, and marital status use that age. Traits that use the same global estimate in every country are left out of the count.",
+  countryStepTitle: "First question: Country",
+  countryStepBody:
+    "The estimate uses this country's population. Later questions use that country's probabilities.",
+  continueButton: "Continue",
+  loadingCountry: "Loading this country's data…",
+  datasetLoadError: "This country's data could not be loaded.",
+  syntheticTraitNote:
+    "This trait uses the same global estimate in every country, so it does not change the count.",
+  syntheticExcludedNote: "Not part of the count:",
   sourceLabel: "Source",
   yearLabel: "Data year",
   choicesSoFarTitle: "Your answers so far",
   skippedStepLabel: "Skipped",
-  progressPersistHint: "Choices are saved in this browser tab.",
+  progressPersistHint:
+    "Choices stay in this tab until you leave or start over.",
   noAnswersYet: "No answers yet — your selections will appear here.",
   liveEstimateTitle: "Live estimate",
   estimateNoteBaseline:
-    "No attributes selected. Showing global population baseline.",
+    "No traits selected. Showing the population of {country}.",
   estimateNoteExtremelyRare:
-    "Result is extremely rare. Interpreting as below one person on average.",
+    "The expected count is below one person. That is an average under this model, not a claim that nobody matches.",
 }

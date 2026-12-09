@@ -1,12 +1,14 @@
 # HowManyMe
 
 HowManyMe is a privacy-first, fully client-side website that estimates how many
-people in the world may share your selected traits.
+people in a selected country may share your selected traits. The count uses
+that country's population.
 
 ## Core principle
 
 - No backend and no database.
-- No user answers are saved.
+- Answers stay in this tab until you leave or start over. They are not written to site storage.
+- Copying a result link puts those answers in the address hash. The hash is not sent as a page request.
 - Country-conditioned static JSON datasets power all calculations.
 
 ## Formula
@@ -14,11 +16,15 @@ people in the world may share your selected traits.
 For selected attributes:
 
 1. Multiply selected value probabilities.
-2. Apply dampening for trait correlation: `pAdjusted = pRaw ^ alpha`.
+2. Raise the product to `alpha` (`pAdjusted = pRaw ^ alpha`). `alpha` is below 1, so a probability that is already below 1 gets larger. That offsets traits that tend to occur together. It also applies when only one trait is selected.
 3. Apply minimum floor to avoid literal zero.
-4. Estimate count: `estimatedCount = worldPopulation * pAdjusted`.
+4. Estimate count: `estimatedCount = countryPopulation * pAdjusted`. In each country file this baseline is stored in the `worldPopulation` field.
 
-The app also shows a likely range and confidence tier.
+When age is selected, smoking, education, height, and marital status use the probability for that age instead of the population-wide share. Smoking applies the adult rate from age 15. Education uses the 25+ attainment mix, and younger ages keep only levels that can be completed by then. Height follows a growth curve, and shifts when sex is selected. Marital status follows a global age schedule weighted by the country's age structure. The stored probability, used when age is not selected, is that age-weighted marginal. `alpha` is applied after this step.
+
+Traits in `syntheticAttributeIds` inside `src/data/questions.manifest.json` (blood type, eye color, hair color, diet, pets) use one global estimate in every country. The wizard still asks them, and they are left out of the count.
+
+The app also shows a sensitivity band: each selected probability is widened by about 15% and compounded. That band is not a confidence interval.
 
 ## Data transparency
 
@@ -31,7 +37,7 @@ The app also shows a likely range and confidence tier.
 
 ### Data licensing and attribution
 
-Processed inputs include World Bank WDI population figures and Our World in Data exports. Redistribution and citation expectations for those sources are summarized in [NOTICE.md](NOTICE.md) (with links to each provider’s terms).
+The MIT license covers this software. The derived JSON does not relicense World Bank, Our World in Data, or the other upstream datasets. Their terms still apply. Redistribution and citation notes are in [NOTICE.md](NOTICE.md).
 
 ## Development
 
@@ -72,4 +78,4 @@ Live URL: [https://ercancoruh.github.io/HowManyMe/](https://ercancoruh.github.io
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Third-party data terms and attribution are in [NOTICE.md](NOTICE.md); dataset sources are documented in [src/data/README.md](src/data/README.md).
+MIT — see [LICENSE](LICENSE). That license covers the software. Derived data files do not relicense their upstream sources. Third-party terms and attribution are in [NOTICE.md](NOTICE.md); dataset sources are documented in [src/data/README.md](src/data/README.md).

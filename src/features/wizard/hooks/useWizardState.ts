@@ -1,14 +1,25 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 
 import type { PopulationDataset } from "@/data/schema"
 import type { UserAnswers } from "@/features/estimator/estimate"
 import {
-  clearWizardPersisted,
-  datasetStamp,
+  applicableIndexes,
+  nextStepIndex,
+  withAnswer,
+  withoutHiddenAnswers,
+} from "@/features/wizard/applicable-steps"
+import {
   pushWizardHistory,
   replaceWizardHistory,
   resolveWizardInitialState,
-  saveWizardPersisted,
+  type WizardHistoryState,
 } from "@/features/wizard/persist"
 
 function clampStep(step: number, totalSteps: number): number {
@@ -16,99 +27,144 @@ function clampStep(step: number, totalSteps: number): number {
   return Math.min(Math.max(0, step), totalSteps - 1)
 }
 
+function historyState(
+  dataset: PopulationDataset,
+  stepIndex: number,
+  isComplete: boolean,
+  answers: UserAnswers
+): WizardHistoryState {
+  return { stepIndex, isComplete, answers, countryCode: dataset.countryCode }
+}
+
 export function useWizardState(dataset: PopulationDataset) {
   const totalSteps = dataset.attributes.length
-  const stamp = datasetStamp(dataset)
+  const attributeIds = useMemo(
+    () => dataset.attributes.map((attribute) => attribute.id),
+    [dataset.attributes]
+  )
 
   const [snapshot] = useState(() => resolveWizardInitialState(dataset))
   const [stepIndex, setStepIndex] = useState(snapshot.stepIndex)
   const [answers, setAnswers] = useState<UserAnswers>(snapshot.answers)
   const [isComplete, setIsComplete] = useState(snapshot.isComplete)
-
+  const answersRef = useRef(snapshot.answers)
   const historySeeded = useRef(false)
+
+  const remember = useCallback((nextAnswers: UserAnswers) => {
+    answersRef.current = nextAnswers
+    setAnswers(nextAnswers)
+  }, [])
 
   useLayoutEffect(() => {
     if (typeof window === "undefined" || historySeeded.current) return
     historySeeded.current = true
-    replaceWizardHistory({ stepIndex: snapshot.stepIndex, isComplete: snapshot.isComplete })
-  }, [snapshot.stepIndex, snapshot.isComplete])
+    replaceWizardHistory(
+      historyState(
+        dataset,
+        snapshot.stepIndex,
+        snapshot.isComplete,
+        snapshot.answers
+      ),
+      true
+    )
+  }, [dataset, snapshot.answers, snapshot.isComplete, snapshot.stepIndex])
 
   useEffect(() => {
     const onPop = (event: PopStateEvent) => {
-      const st = event.state as { stepIndex?: number; isComplete?: boolean } | null
-      if (!st || typeof st.stepIndex !== "number" || typeof st.isComplete !== "boolean") {
+      const state = event.state as Partial<WizardHistoryState> | null
+      if (
+        !state ||
+        typeof state.stepIndex !== "number" ||
+        typeof state.isComplete !== "boolean"
+      ) {
         return
       }
-      setStepIndex(clampStep(st.stepIndex, totalSteps))
-      setIsComplete(st.isComplete)
+      const restored = withoutHiddenAnswers(attributeIds, state.answers ?? {})
+      answersRef.current = restored
+      setAnswers(restored)
+      setStepIndex(clampStep(state.stepIndex, totalSteps))
+      setIsComplete(state.isComplete)
     }
     window.addEventListener("popstate", onPop)
     return () => window.removeEventListener("popstate", onPop)
-  }, [totalSteps])
+  }, [attributeIds, totalSteps])
 
-  useEffect(() => {
-    saveWizardPersisted({
-      v: 1,
-      datasetStamp: stamp,
-      stepIndex,
-      isComplete,
-      answers,
-    })
-  }, [stamp, stepIndex, isComplete, answers])
+  const applicable = useMemo(
+    () => applicableIndexes(attributeIds, answers),
+    [attributeIds, answers]
+  )
+  const position = applicable.indexOf(clampStep(stepIndex, totalSteps))
+  const stepNumber = position >= 0 ? position + 1 : 1
+  const stepCount = Math.max(applicable.length, 1)
 
   const currentAttribute = dataset.attributes[clampStep(stepIndex, totalSteps)]
 
   const progress = useMemo(() => {
-    if (totalSteps === 0) return 0
     if (isComplete) return 100
-    return ((stepIndex + 1) / totalSteps) * 100
-  }, [stepIndex, totalSteps, isComplete])
+    if (applicable.length === 0) return 0
+    return (stepNumber / applicable.length) * 100
+  }, [applicable.length, isComplete, stepNumber])
 
-  const selectValue = useCallback((attributeId: string, valueId: string) => {
-    setAnswers((prev) => ({
-      ...prev,
-      [attributeId]: valueId,
-    }))
-  }, [])
+  const selectValue = useCallback(
+    (attributeId: string, valueId: string) => {
+      remember(
+        withAnswer(attributeIds, answersRef.current, attributeId, valueId)
+      )
+    },
+    [attributeIds, remember]
+  )
 
   const skipCurrent = useCallback(() => {
-    const id = dataset.attributes[clampStep(stepIndex, totalSteps)]?.id
+    const id = attributeIds[clampStep(stepIndex, totalSteps)]
     if (!id) return
-    setAnswers((prev) => {
-      const next = { ...prev }
-      delete next[id]
-      return next
-    })
-  }, [dataset.attributes, stepIndex, totalSteps])
+    const next = { ...answersRef.current }
+    delete next[id]
+    remember(withoutHiddenAnswers(attributeIds, next))
+  }, [attributeIds, remember, stepIndex, totalSteps])
 
   const goNext = useCallback(() => {
     if (totalSteps === 0) return
-    if (stepIndex >= totalSteps - 1) {
+    const currentAnswers = answersRef.current
+    const next = nextStepIndex(attributeIds, currentAnswers, stepIndex)
+    if (next === null) {
       setIsComplete(true)
-      pushWizardHistory({ stepIndex: totalSteps - 1, isComplete: true })
+      pushWizardHistory(
+        historyState(
+          dataset,
+          clampStep(stepIndex, totalSteps),
+          true,
+          currentAnswers
+        )
+      )
       return
     }
-    const next = stepIndex + 1
     setStepIndex(next)
-    pushWizardHistory({ stepIndex: next, isComplete: false })
-  }, [stepIndex, totalSteps])
+    pushWizardHistory(historyState(dataset, next, false, currentAnswers))
+  }, [attributeIds, dataset, stepIndex, totalSteps])
+
+  const finish = useCallback(() => {
+    if (totalSteps === 0) return
+    const current = clampStep(stepIndex, totalSteps)
+    setIsComplete(true)
+    pushWizardHistory(historyState(dataset, current, true, answersRef.current))
+  }, [dataset, stepIndex, totalSteps])
 
   const goBack = useCallback(() => {
     if (typeof window === "undefined") return
     if (stepIndex <= 0 && !isComplete) return
     window.history.back()
-  }, [stepIndex, isComplete])
+  }, [isComplete, stepIndex])
 
   const restart = useCallback(() => {
-    setAnswers({})
+    remember({})
     setStepIndex(0)
     setIsComplete(false)
-    clearWizardPersisted()
-    replaceWizardHistory({ stepIndex: 0, isComplete: false })
-  }, [])
+  }, [remember])
 
   return {
     stepIndex,
+    stepNumber,
+    stepCount,
     totalSteps,
     currentAttribute,
     answers,
@@ -117,6 +173,7 @@ export function useWizardState(dataset: PopulationDataset) {
     selectValue,
     skipCurrent,
     goNext,
+    finish,
     goBack,
     restart,
   }

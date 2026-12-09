@@ -16,8 +16,8 @@
         "en": "Choose the 5-year age bracket that includes your current age.",
         "tr": "Yaşının dahil olduğu 5 yıllık aralığı seç."
       },
-      "source": "World Bank WDI SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS, SP.POP.65UP.TO.ZS (2024)",
-      "year": 2024,
+      "source": "World Bank WDI 5-year age groups, female plus male (2023 country series)",
+      "year": 2023,
       "optional": false,
       "values": [
         {
@@ -26,7 +26,7 @@
             "en": "0–4",
             "tr": "0–4 yaş"
           },
-          "p": 0.06941756542542332
+          "p": 0.06848240549079421
         },
         {
           "id": "age_5_9",
@@ -34,7 +34,7 @@
             "en": "5–9",
             "tr": "5–9 yaş"
           },
-          "p": 0.06941756542542332
+          "p": 0.07200566510513128
         },
         {
           "id": "age_10_14",
@@ -42,7 +42,7 @@
             "en": "10–14",
             "tr": "10–14 yaş"
           },
-          "p": 0.06941756542542332
+          "p": 0.06975487525874279
         },
         {
           "id": "age_15_19",
@@ -50,7 +50,7 @@
             "en": "15–19",
             "tr": "15–19 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.07070704869811527
         },
         {
           "id": "age_20_24",
@@ -58,7 +58,7 @@
             "en": "20–24",
             "tr": "20–24 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.07985837237171806
         },
         {
           "id": "age_25_29",
@@ -66,7 +66,7 @@
             "en": "25–29",
             "tr": "25–29 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.08902930602462142
         },
         {
           "id": "age_30_34",
@@ -74,7 +74,7 @@
             "en": "30–34",
             "tr": "30–34 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.09082906634709663
         },
         {
           "id": "age_35_39",
@@ -82,7 +82,7 @@
             "en": "35–39",
             "tr": "35–39 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.08814032029632858
         },
         {
           "id": "age_40_44",
@@ -90,7 +90,7 @@
             "en": "40–44",
             "tr": "40–44 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.08191088353851182
         },
         {
           "id": "age_45_49",
@@ -98,7 +98,7 @@
             "en": "45–49",
             "tr": "45–49 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.07238914914478702
         },
         {
           "id": "age_50_54",
@@ -106,7 +106,7 @@
             "en": "50–54",
             "tr": "50–54 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.06298071685368777
         },
         {
           "id": "age_55_59",
@@ -114,7 +114,7 @@
             "en": "55–59",
             "tr": "55–59 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.04927334132258416
         },
         {
           "id": "age_60_64",
@@ -122,7 +122,7 @@
             "en": "60–64",
             "tr": "60–64 yaş"
           },
-          "p": 0.07230688437861649
+          "p": 0.039527181610197186
         },
         {
           "id": "age_65_plus",
@@ -130,7 +130,7 @@
             "en": "65+",
             "tr": "65 ve üzeri"
           },
-          "p": 0.06867845993756498
+          "p": 0.06511166793768385
         }
       ]
     },
@@ -140,8 +140,8 @@
         "en": "Sex",
         "tr": "Cinsiyet"
       },
-      "source": "World Bank WDI SP.POP.TOTL.FE.ZS (2024) + fixed other-share prior",
-      "year": 2024,
+      "source": "World Bank WDI SP.POP.TOTL.FE.ZS (2025) + fixed other-share prior",
+      "year": 2025,
       "optional": true,
       "values": [
         {
@@ -150,7 +150,7 @@
             "en": "Female",
             "tr": "Kadın"
           },
-          "p": 0.4652595381244026
+          "p": 0.4656441575708185
         },
         {
           "id": "male",
@@ -158,7 +158,7 @@
             "en": "Male",
             "tr": "Erkek"
           },
-          "p": 0.5267404618755974
+          "p": 0.5263558424291815
         },
         {
           "id": "other",
@@ -166,7 +166,7 @@
             "en": "Other",
             "tr": "Diğer"
           },
-          "p": 0.008
+          "p": 0.008000000000000002
         }
       ]
     },
@@ -399,7 +399,7 @@
         "tr": "Boy aralığı"
       },
       "ui": "searchable_select",
-      "source": "Global Gaussian cm prior in 5 cm bands (mean ~165 cm, sd ~11.3; NCD-RisC-informed level, not age- or sex-conditioned)",
+      "source": "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: mean 164.7 cm, sd 11.35 (NCD-RisC-informed). Selecting sex shifts adults by −5.7 cm (female) or +6.3 cm (male), sd 7.",
       "year": 2024,
       "optional": true,
       "values": [
@@ -409,7 +409,7 @@
             "en": "Under 120 cm",
             "tr": "120 cm altı"
           },
-          "p": 0.000034129959369633145
+          "p": 0.09326242760358104
         },
         {
           "id": "height_120_124",
@@ -417,7 +417,7 @@
             "en": "120–124 cm",
             "tr": "120–124 cm"
           },
-          "p": 0.0001645768162983896
+          "p": 0.016755412933993637
         },
         {
           "id": "height_125_129",
@@ -425,7 +425,7 @@
             "en": "125–129 cm",
             "tr": "125–129 cm"
           },
-          "p": 0.0007646559174332435
+          "p": 0.015747173152739248
         },
         {
           "id": "height_130_134",
@@ -433,7 +433,7 @@
             "en": "130–134 cm",
             "tr": "130–134 cm"
           },
-          "p": 0.002934525073928773
+          "p": 0.014849844542988261
         },
         {
           "id": "height_135_139",
@@ -441,7 +441,7 @@
             "en": "135–139 cm",
             "tr": "135–139 cm"
           },
-          "p": 0.009302483115570748
+          "p": 0.018161644956354826
         },
         {
           "id": "height_140_144",
@@ -449,7 +449,7 @@
             "en": "140–144 cm",
             "tr": "140–144 cm"
           },
-          "p": 0.024359194684948793
+          "p": 0.02983684747580176
         },
         {
           "id": "height_145_149",
@@ -457,7 +457,7 @@
             "en": "145–149 cm",
             "tr": "145–149 cm"
           },
-          "p": 0.05269213804171885
+          "p": 0.052480569647861984
         },
         {
           "id": "height_150_154",
@@ -465,7 +465,7 @@
             "en": "150–154 cm",
             "tr": "150–154 cm"
           },
-          "p": 0.09416025565759267
+          "p": 0.08500595596942465
         },
         {
           "id": "height_155_159",
@@ -473,7 +473,7 @@
             "en": "155–159 cm",
             "tr": "155–159 cm"
           },
-          "p": 0.13901048046177167
+          "p": 0.11978424601575527
         },
         {
           "id": "height_160_164",
@@ -481,7 +481,7 @@
             "en": "160–164 cm",
             "tr": "160–164 cm"
           },
-          "p": 0.16954806738267686
+          "p": 0.1429629021063428
         },
         {
           "id": "height_165_169",
@@ -489,7 +489,7 @@
             "en": "165–169 cm",
             "tr": "165–169 cm"
           },
-          "p": 0.1708480745671357
+          "p": 0.14210676666843008
         },
         {
           "id": "height_170_174",
@@ -497,7 +497,7 @@
             "en": "170–174 cm",
             "tr": "170–174 cm"
           },
-          "p": 0.14223259776374575
+          "p": 0.11648787520809355
         },
         {
           "id": "height_175_179",
@@ -505,7 +505,7 @@
             "en": "175–179 cm",
             "tr": "175–179 cm"
           },
-          "p": 0.09782595358681268
+          "p": 0.07846201603286523
         },
         {
           "id": "height_180_184",
@@ -513,7 +513,7 @@
             "en": "180–184 cm",
             "tr": "180–184 cm"
           },
-          "p": 0.055586361247823235
+          "p": 0.04348090589520728
         },
         {
           "id": "height_185_189",
@@ -521,7 +521,7 @@
             "en": "185–189 cm",
             "tr": "185–189 cm"
           },
-          "p": 0.026092940529423236
+          "p": 0.01989920537256772
         },
         {
           "id": "height_190_194",
@@ -529,7 +529,7 @@
             "en": "190–194 cm",
             "tr": "190–194 cm"
           },
-          "p": 0.010118080186555911
+          "p": 0.007549624998803768
         },
         {
           "id": "height_195_199",
@@ -537,7 +537,7 @@
             "en": "195–199 cm",
             "tr": "195–199 cm"
           },
-          "p": 0.003240987256502237
+          "p": 0.0023795524395737225
         },
         {
           "id": "height_200_plus",
@@ -545,12 +545,15 @@
             "en": "200 cm or more",
             "tr": "200 cm ve üzeri"
           },
-          "p": 0.0010844977506916376
+          "p": 0.0007870289796151725
         }
       ],
       "description": {
-        "en": "Choose the 5 cm height bracket that best matches you (e.g. 170–174 cm).",
-        "tr": "Sana en uygun 5 cm'lik boy aralığını seç (ör. 170–174 cm)."
+        "en": "Choose the 5 cm height bracket that best matches you. Children use a growth curve, not the adult average. Selecting sex shifts the adult curve.",
+        "tr": "Sana en uygun 5 cm'lik boy aralığını seç. Çocuklar yetişkin ortalamasıyla değil, büyüme eğrisiyle hesaplanır. Cinsiyet seçmek yetişkin eğrisini kaydırır."
+      },
+      "conditioning": {
+        "kind": "height_curve"
       }
     },
     {
@@ -560,10 +563,10 @@
         "tr": "Eğitim düzeyi"
       },
       "description": {
-        "en": "Choose your highest completed education level.",
-        "tr": "Tamamladığın en yüksek eğitim düzeyini seç."
+        "en": "Choose your highest completed education level. Ages 25 and older use the country attainment mix. Younger ages include only levels that can be finished by then.",
+        "tr": "Tamamladığın en yüksek eğitim düzeyini seç. 25 yaş ve üzeri ülke dağılımını kullanır. Daha genç yaşlar yalnızca o yaşa kadar bitirilebilecek düzeyleri içerir."
       },
-      "source": "UNESCO UIS attainment via World Bank WDI (SE.PRM.CUAT.ZS, SE.SEC.CUAT.LO.ZS, SE.SEC.CUAT.UP.ZS, SE.TER.CUAT.BA.ZS, SE.TER.CUAT.MS.ZS) + ISCED bucket mapping",
+      "source": "UNESCO UIS attainment via World Bank WDI (SE.PRM.CUAT.ZS, SE.SEC.CUAT.LO.ZS, SE.SEC.CUAT.UP.ZS, SE.TER.CUAT.BA.ZS, SE.TER.CUAT.MS.ZS) + ISCED bucket mapping. The attainment mix is for ages 25 and older; younger ages keep only levels that can be completed by that age",
       "year": 2023,
       "optional": true,
       "values": [
@@ -573,7 +576,7 @@
             "en": "No formal education",
             "tr": "Örgün eğitim yok"
           },
-          "p": 0.08609059959084109
+          "p": 0.27480018346106194
         },
         {
           "id": "primary",
@@ -581,7 +584,7 @@
             "en": "Primary",
             "tr": "İlkokul"
           },
-          "p": 0.027038166321841972
+          "p": 0.04218292431397957
         },
         {
           "id": "lower_secondary",
@@ -589,7 +592,7 @@
             "en": "Lower secondary",
             "tr": "Ortaokul"
           },
-          "p": 0.20814631018225394
+          "p": 0.19639187851770917
         },
         {
           "id": "upper_secondary",
@@ -597,7 +600,7 @@
             "en": "Upper secondary",
             "tr": "Lise"
           },
-          "p": 0.40476298251711185
+          "p": 0.29282393770372755
         },
         {
           "id": "associate",
@@ -605,7 +608,7 @@
             "en": "Associate degree",
             "tr": "Ön lisans"
           },
-          "p": 0.08885041079643918
+          "p": 0.06427842534959874
         },
         {
           "id": "bachelor",
@@ -613,7 +616,7 @@
             "en": "Bachelor degree",
             "tr": "Lisans"
           },
-          "p": 0.13294245448098302
+          "p": 0.09617661369879407
         },
         {
           "id": "postgraduate",
@@ -621,9 +624,21 @@
             "en": "Postgraduate",
             "tr": "Yüksek lisans/doktora"
           },
-          "p": 0.052169076110529
+          "p": 0.033346036955129
         }
-      ]
+      ],
+      "conditioning": {
+        "kind": "attainment_25",
+        "adult": {
+          "no_formal": 0.08609059959084109,
+          "primary": 0.027038166321841972,
+          "lower_secondary": 0.20814631018225394,
+          "upper_secondary": 0.40476298251711185,
+          "associate": 0.08885041079643918,
+          "bachelor": 0.13294245448098302,
+          "postgraduate": 0.052169076110529
+        }
+      }
     },
     {
       "id": "marital_status",
@@ -631,8 +646,7 @@
         "en": "Marital status",
         "tr": "Medeni durum"
       },
-      "source": "UN demographic yearbook / DHS-style aggregates (rough global mix)",
-      "year": 2022,
+      "source": "Global age schedule, not a country census. Ages under 15 are never married; marriage, separation, and widowhood rise with age. The country's age structure weights the marginal.",
       "optional": true,
       "values": [
         {
@@ -641,7 +655,7 @@
             "en": "Never married",
             "tr": "Hiç evlenmemiş"
           },
-          "p": 0.36
+          "p": 0.42717736136834084
         },
         {
           "id": "married",
@@ -649,7 +663,7 @@
             "en": "Married",
             "tr": "Evli"
           },
-          "p": 0.46
+          "p": 0.4390665867741584
         },
         {
           "id": "separated_divorced",
@@ -657,7 +671,7 @@
             "en": "Separated/Divorced",
             "tr": "Ayrı/Boşanmış"
           },
-          "p": 0.12
+          "p": 0.07512105893888223
         },
         {
           "id": "widowed",
@@ -665,9 +679,16 @@
             "en": "Widowed",
             "tr": "Dul"
           },
-          "p": 0.06
+          "p": 0.05863499291861859
         }
-      ]
+      ],
+      "conditioning": {
+        "kind": "marital_schedule"
+      },
+      "description": {
+        "en": "Choose a marital status. Ages under 15 are never married. The schedule is global; only the age weights come from this country.",
+        "tr": "Bir medeni durum seç. 15 yaş altı hiç evlenmemiş sayılır. Takvim küreseldir; yalnızca yaş ağırlıkları bu ülkeye aittir."
+      }
     },
     {
       "id": "smoker_status",
@@ -676,11 +697,11 @@
         "tr": "Sigara kullanımı"
       },
       "description": {
-        "en": "Self-reported smoking habit.",
-        "tr": "Kişinin beyanına dayalı sigara alışkanlığı."
+        "en": "Self-reported smoking. The adult rate applies from age 15. Younger ages are counted as never smoked.",
+        "tr": "Beyana dayalı sigara kullanımı. Yetişkin oranı 15 yaşından itibaren uygulanır. Daha genç yaşlar hiç içmemiş sayılır."
       },
-      "source": "World Bank WDI SH.PRV.SMOK (2022) + calibrated split prior",
-      "year": 2022,
+      "source": "World Bank WDI SH.PRV.SMOK (2024) + calibrated split prior. Adult prevalence is applied from age 15; younger ages are never smoked",
+      "year": 2024,
       "optional": true,
       "sensitive": true,
       "values": [
@@ -690,7 +711,7 @@
             "en": "Current smoker",
             "tr": "Aktif içici"
           },
-          "p": 0.16399999999999998
+          "p": 0.11451477285107312
         },
         {
           "id": "former_smoker",
@@ -698,7 +719,7 @@
             "en": "Former smoker",
             "tr": "Eski içici"
           },
-          "p": 0.16375257731958764
+          "p": 0.13226395200609192
         },
         {
           "id": "never_smoked",
@@ -706,9 +727,18 @@
             "en": "Never smoked",
             "tr": "Hiç içmemiş"
           },
-          "p": 0.6722474226804125
+          "p": 0.753221275142835
         }
-      ]
+      ],
+      "conditioning": {
+        "kind": "adult_only",
+        "childValueId": "never_smoked",
+        "adult": {
+          "current_smoker": 0.145,
+          "former_smoker": 0.16747422680412372,
+          "never_smoked": 0.6875257731958763
+        }
+      }
     },
     {
       "id": "alcohol_status",
@@ -1017,5 +1047,5 @@
       ]
     }
   ],
-  "version": "5dbd12a0d7c1"
+  "version": "306050f4eb91"
 }

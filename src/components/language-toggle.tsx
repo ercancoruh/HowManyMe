@@ -21,7 +21,10 @@ export function LanguageToggle() {
       value={language}
       onValueChange={(value) => setLanguage(value as Language)}
     >
-      <SelectTrigger className="h-9 w-[140px] justify-between">
+      <SelectTrigger
+        className="h-9 w-[140px] justify-between"
+        aria-label={`${t.languageLabel}: ${languageLabels[language]}`}
+      >
         <SelectValue placeholder={t.languageLabel} />
       </SelectTrigger>
       <SelectContent>

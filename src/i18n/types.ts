@@ -20,18 +20,38 @@ export type Dictionary = {
   skipButton: string
   finishButton: string
   restartButton: string
+  restartConfirmTitle: string
+  restartConfirmBody: string
+  restartConfirmAction: string
+  restartCancel: string
+  shareButton: string
+  shareCopied: string
+  shareNote: string
   selectPrompt: string
   noSearchResult: string
   resultTitle: string
   resultDescription: string
   estimatedPeople: string
+  /** `{n}` is the rounded people-per-one-match figure. */
+  oneInLabel: string
+  /** `{country}` and `{year}` */
+  estimateScope: string
   confidenceLabel: string
   confidenceLow: string
   confidenceMedium: string
   confidenceHigh: string
   rangeLabel: string
+  rangeHint: string
   assumptionsTitle: string
+  /** `{country}`, `{year}`, `{alpha}` */
   assumptionsBody: string
+  countryStepTitle: string
+  countryStepBody: string
+  continueButton: string
+  loadingCountry: string
+  datasetLoadError: string
+  syntheticTraitNote: string
+  syntheticExcludedNote: string
   sourceLabel: string
   yearLabel: string
   choicesSoFarTitle: string
@@ -39,7 +59,7 @@ export type Dictionary = {
   progressPersistHint: string
   noAnswersYet: string
   liveEstimateTitle: string
-  /** Tahmin notu: hiç özellik seçilmediğinde */
+  /** Tahmin notu: hiç özellik seçilmediğinde. `{country}` */
   estimateNoteBaseline: string
   /** Tahmin notu: sonuç çok nadir olduğunda */
   estimateNoteExtremelyRare: string

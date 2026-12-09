@@ -2,11 +2,12 @@ import type { Dictionary } from "@/i18n/types"
 
 export const trDictionary: Dictionary = {
   appTitle: "HowManyMe",
-  documentTitle: "HowManyMe — Kaç kişi seninle aynı özelliklere sahip?",
+  documentTitle:
+    "HowManyMe — Bir ülkede kaç kişi seninle aynı özelliklere sahip?",
   metaDescription:
-    "Seçtiğin özelliklere göre dünyada sana benzeyen kişi sayısını tahmin et. Canlı güncellenen küresel nüfus modeli.",
+    "Seçtiğin ülke nüfusuna göre, işaretlediğin özellikleri paylaşan kişi sayısını tahmin eder.",
   appSubtitle:
-    "Seçtiğin özelliklere göre dünyada sana benzeyen kişi sayısını tahmin edelim.",
+    "Bir ülke seç; seçtiğin özellikleri o ülkede paylaşan kişi sayısını tahmin edelim.",
   languageLabel: "Dil",
   themeLabel: "Tema",
   themeLight: "Açık",
@@ -18,28 +19,49 @@ export const trDictionary: Dictionary = {
   skipButton: "Atla",
   finishButton: "Sonucu göster",
   restartButton: "Baştan başla",
+  restartConfirmTitle: "Baştan başlansın mı?",
+  restartConfirmBody: "Bu sekmedeki yanıtlar silinir.",
+  restartConfirmAction: "Baştan başla",
+  restartCancel: "Vazgeç",
+  shareButton: "Sonuç bağlantısını kopyala",
+  shareCopied: "Kopyalandı",
+  shareNote:
+    "Bağlantı yanıtlarını içerir. Adres çubuğunda durur ve sayfa isteği olarak gönderilmez.",
   selectPrompt: "Bir seçenek seç",
   noSearchResult: "Sonuç bulunamadı.",
   resultTitle: "Tahminimiz",
   resultDescription: "Bu yalnızca bir tahmindir.",
-  estimatedPeople: "Tahmini benzer kişi",
+  estimatedPeople: "Tahmini kişi",
+  oneInLabel: "Yaklaşık {n} kişiden 1",
+  estimateScope: "{country} · nüfus yılı {year}",
   confidenceLabel: "Güven",
   confidenceLow: "Düşük",
   confidenceMedium: "Orta",
   confidenceHigh: "Yüksek",
-  rangeLabel: "Olası aralık",
+  rangeLabel: "Duyarlılık bandı",
+  rangeHint:
+    "Seçilen her olasılık yaklaşık %15 genişletilip birleştirilir. Bu bir güven aralığı değildir.",
   assumptionsTitle: "Hesaplama yöntemi",
   assumptionsBody:
-    "Seçilen özellik olasılıkları çarpılır ve özellikler arası ilişki için dengeleme katsayısı uygulanır.",
+    "Seçilen olasılıklar çarpılır, sonra {alpha} kuvvetine yükseltilir. 1'den küçük bir üs, 1'den küçük olasılığı büyütür; birlikte görülen özellikleri dengelemek içindir. Taban, {country} nüfusudur (nüfus yılı {year}). Yaş seçilince sigara, eğitim, boy ve medeni hal o yaşa göre hesaplanır. Her ülkede aynı küresel tahmini kullanan özellikler sayıya katılmaz.",
+  countryStepTitle: "İlk soru: Ülke",
+  countryStepBody:
+    "Tahmin bu ülkenin nüfusunu kullanır. Sonraki sorular da o ülkenin olasılıklarını kullanır.",
+  continueButton: "Devam et",
+  loadingCountry: "Ülke verisi yükleniyor…",
+  datasetLoadError: "Bu ülkenin verisi yüklenemedi.",
+  syntheticTraitNote:
+    "Bu özellik her ülkede aynı küresel tahmini kullanır, bu yüzden sayıya dahil edilmez.",
+  syntheticExcludedNote: "Sayıya dahil değil:",
   sourceLabel: "Kaynak",
   yearLabel: "Veri yılı",
   choicesSoFarTitle: "Şu ana kadar verdiğin yanıtlar",
   skippedStepLabel: "Atlandı",
-  progressPersistHint: "Seçimler bu sekmede kaydedilir.",
+  progressPersistHint:
+    "Seçimler, ayrılana veya baştan başlayana kadar bu sekmede kalır.",
   noAnswersYet: "Henüz yanıt yok — seçtiklerin burada listelenir.",
   liveEstimateTitle: "Canlı tahmin",
-  estimateNoteBaseline:
-    "Hiç özellik seçilmedi. Küresel nüfus taban çizgisi gösteriliyor.",
+  estimateNoteBaseline: "Hiç özellik seçilmedi. {country} nüfusu gösteriliyor.",
   estimateNoteExtremelyRare:
-    "Sonuç çok nadir; ortalamada bir kişinin altında yorumlanıyor.",
+    "Beklenen sayı bir kişinin altında. Bu, modeldeki ortalama beklenen değerdir.",
 }

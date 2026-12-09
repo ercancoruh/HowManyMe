@@ -7,6 +7,11 @@ import { createHash } from "node:crypto"
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import {
+  populationMarginal,
+  type AttributeConditioning,
+} from "../src/data/conditioning.ts"
+import { turkishCountryName } from "../src/data/country-names-tr.ts"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = join(__dirname, "..")
@@ -17,6 +22,7 @@ const sourcesDir = join(root, "src", "data", "sources")
 const lockPath = join(sourcesDir, "sources.lock.json")
 const wbPath = join(sourcesDir, "world_bank_population_2023_snapshot.json")
 const owidPath = join(sourcesDir, "owid_world_broad_age_2023.csv")
+const age5yPath = join(sourcesDir, "wb_age_5y_2023.json")
 const owidReligiousAnyPath = join(sourcesDir, "owid_religious_composition.csv")
 const owidReligiousChristiansPath = join(sourcesDir, "owid_religion_christians.csv")
 const owidReligiousMuslimsPath = join(sourcesDir, "owid_religion_muslims.csv")
@@ -52,28 +58,13 @@ const WB_NAME_BY_APP_ID: Record<string, string> = {
   yemen: "yemen, rep.",
 }
 
-/** UN / CIA order-of-magnitude estimate when WB omits the area (Holy See). */
-const POPULATION_OVERRIDE: Record<string, number> = {
-  vatican_city: 762,
-}
-
-function erf(x: number): number {
-  const sign = x < 0 ? -1 : 1
-  const ax = Math.abs(x)
-  const a1 = 0.254829592
-  const a2 = -0.284496736
-  const a3 = 1.421413741
-  const a4 = -1.453152027
-  const a5 = 1.061405429
-  const p = 0.3275911
-  const t = 1 / (1 + p * ax)
-  const y =
-    1 - ((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * Math.exp(-ax * ax)
-  return sign * y
-}
-
-function normCdf(x: number): number {
-  return 0.5 * (1 + erf(x / Math.SQRT2))
+/**
+ * Holy See is absent from World Bank WDI. Keep the fixed population and do not
+ * borrow another territory's series. XK is Kosovo; using it attached Kosovo's
+ * age, sex, and device shares to a population of 762.
+ */
+const POPULATION_OVERRIDE: Record<string, { population: number; iso2: string; iso3: string }> = {
+  vatican_city: { population: 762, iso2: "", iso3: "VAT" },
 }
 
 type DatasetValue = { id: string; label: { en: string; tr: string }; p: number }
@@ -88,6 +79,7 @@ type DatasetAttribute = {
   source?: string
   year?: number
   weight?: number
+  conditioning?: AttributeConditioning
 }
 
 type CountryFacts = {
@@ -112,10 +104,11 @@ type MobileOsShare = {
   other: number
 }
 
-const WB_AGE_0_14 = "SP.POP.0014.TO.ZS"
-const WB_AGE_15_64 = "SP.POP.1564.TO.ZS"
-const WB_AGE_65_PLUS = "SP.POP.65UP.TO.ZS"
 const WB_FEMALE_PCT = "SP.POP.TOTL.FE.ZS"
+const AGE_SOURCE_COUNTRY =
+  "World Bank WDI 5-year age groups, female plus male (2023 country series)"
+const AGE_SOURCE_WORLD =
+  "World Bank WDI 5-year age groups, female plus male (2023 World row)"
 const WB_SMOKING_PREVALENCE = "SH.PRV.SMOK"
 const WB_ALCOHOL_PER_CAPITA = "SH.ALC.PCAP.LI"
 const WB_EDU_PRIMARY_PLUS = "SE.PRM.CUAT.ZS"
@@ -124,64 +117,139 @@ const WB_EDU_UPPER_SEC_PLUS = "SE.SEC.CUAT.UP.ZS"
 const WB_EDU_BACHELOR_PLUS = "SE.TER.CUAT.BA.ZS"
 const WB_EDU_MASTER_PLUS = "SE.TER.CUAT.MS.ZS"
 
-const HEIGHT_MU = 164.7
-const HEIGHT_SIGMA = 11.35
-
-/** 5 cm bands: below 120, 120–124, …, 195–199, 200+ (Gaussian global marginal). */
-function buildHeightBandValues5cm(): DatasetValue[] {
-  const mu = HEIGHT_MU
-  const sigma = HEIGHT_SIGMA
-  const rows: DatasetValue[] = []
-  const pUnder = normCdf((119.5 - mu) / sigma)
-  rows.push({
-    id: "under_120",
-    label: { en: "Under 120 cm", tr: "120 cm altı" },
-    p: pUnder,
-  })
-  for (let lo = 120; lo <= 195; lo += 5) {
-    const hi = lo + 4
-    const p =
-      normCdf((hi + 0.5 - mu) / sigma) - normCdf((lo - 0.5 - mu) / sigma)
-    rows.push({
-      id: `height_${lo}_${hi}`,
-      label: { en: `${lo}–${hi} cm`, tr: `${lo}–${hi} cm` },
-      p,
-    })
-  }
-  rows.push({
-    id: "height_200_plus",
-    label: { en: "200 cm or more", tr: "200 cm ve üzeri" },
-    p: 1 - normCdf((199.5 - mu) / sigma),
-  })
-  const s = rows.reduce((a, x) => a + x.p, 0)
-  return rows.map((x) => ({ ...x, p: x.p / s }))
+type AgeSnapshot = {
+  year: number
+  byIso2: Record<string, Record<string, number>>
 }
 
-/**
- * 5-year age bands from OWID broad groups (World, 2023): uniform within each UN broad band
- * where a band spans multiple 5-year bins.
- */
-function buildAgeBandValues5y(o: ReturnType<typeof parseOwidWorldRow>): DatasetValue[] {
-  const T = o.total
-  const rows: DatasetValue[] = []
-  const add = (id: string, en: string, tr: string, p: number) =>
-    rows.push({ id, label: { en, tr }, p })
+function loadAgeSnapshot(): AgeSnapshot {
+  return JSON.parse(readFileSync(age5yPath, "utf8")) as AgeSnapshot
+}
 
-  add("age_0_4", "0–4", "0–4 yaş", o.p0_4 / T)
-  add("age_5_9", "5–9", "5–9 yaş", ((o.p5_14 * 5) / 10) / T)
-  add("age_10_14", "10–14", "10–14 yaş", ((o.p5_14 * 5) / 10) / T)
-  add("age_15_19", "15–19", "15–19 yaş", ((o.p15_24 * 5) / 10) / T)
-  add("age_20_24", "20–24", "20–24 yaş", ((o.p15_24 * 5) / 10) / T)
-  const p25_64_slice = ((o.p25_64 * 5) / 40) / T
-  for (let lo = 25; lo <= 55; lo += 5) {
-    const hi = lo + 4
-    add(`age_${lo}_${hi}`, `${lo}–${hi}`, `${lo}–${hi} yaş`, p25_64_slice)
+function applyAgeCounts(values: DatasetValue[], counts: Record<string, number> | undefined): boolean {
+  if (!counts) return false
+  let total = 0
+  for (const value of values) {
+    const count = counts[value.id]
+    if (typeof count !== "number" || Number.isNaN(count) || count < 0) return false
+    total += count
   }
-  add("age_60_64", "60–64", "60–64 yaş", ((o.p25_64 * 5) / 40) / T)
-  add("age_65_plus", "65+", "65 ve üzeri", o.p65 / T)
+  if (total <= 0) return false
+  for (const value of values) {
+    value.p = (counts[value.id] ?? 0) / total
+  }
+  return true
+}
 
-  const sum = rows.reduce((a, r) => a + r.p, 0)
-  return rows.map((r) => ({ ...r, p: r.p / sum }))
+function assignMarginal(values: DatasetValue[], marginal: Record<string, number>): void {
+  for (const value of values) {
+    value.p = marginal[value.id] ?? 0
+  }
+  normalizeValuesList(values)
+}
+
+function withSentence(source: string | undefined, sentence: string): string {
+  const base = source?.trim() ?? ""
+  if (base.includes(sentence)) return base
+  return base.length > 0 ? `${base}. ${sentence}` : sentence
+}
+
+function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
+  const age = attrs.find((attribute) => attribute.id === "age_band")
+  if (!age) return
+  const shares = age.values.map((value) => ({ id: value.id, p: value.p }))
+
+  const smoker = attrs.find((attribute) => attribute.id === "smoker_status")
+  if (smoker) {
+    const adult = Object.fromEntries(smoker.values.map((value) => [value.id, value.p]))
+    const conditioning: AttributeConditioning = {
+      kind: "adult_only",
+      childValueId: "never_smoked",
+      adult,
+    }
+    smoker.conditioning = conditioning
+    assignMarginal(
+      smoker.values,
+      populationMarginal(
+        conditioning,
+        smoker.values.map((value) => value.id),
+        shares,
+      ),
+    )
+    smoker.source = withSentence(
+      smoker.source,
+      "Adult prevalence is applied from age 15; younger ages are never smoked",
+    )
+    smoker.description = {
+      en: "Self-reported smoking. The adult rate applies from age 15. Younger ages are counted as never smoked.",
+      tr: "Beyana dayalı sigara kullanımı. Yetişkin oranı 15 yaşından itibaren uygulanır. Daha genç yaşlar hiç içmemiş sayılır.",
+    }
+  }
+
+  const education = attrs.find((attribute) => attribute.id === "education_level")
+  if (education) {
+    const adult = Object.fromEntries(education.values.map((value) => [value.id, value.p]))
+    const conditioning: AttributeConditioning = { kind: "attainment_25", adult }
+    education.conditioning = conditioning
+    assignMarginal(
+      education.values,
+      populationMarginal(
+        conditioning,
+        education.values.map((value) => value.id),
+        shares,
+      ),
+    )
+    education.source = withSentence(
+      education.source,
+      "The attainment mix is for ages 25 and older; younger ages keep only levels that can be completed by that age",
+    )
+    education.description = {
+      en: "Choose your highest completed education level. Ages 25 and older use the country attainment mix. Younger ages include only levels that can be finished by then.",
+      tr: "Tamamladığın en yüksek eğitim düzeyini seç. 25 yaş ve üzeri ülke dağılımını kullanır. Daha genç yaşlar yalnızca o yaşa kadar bitirilebilecek düzeyleri içerir.",
+    }
+  }
+
+  const height = attrs.find((attribute) => attribute.id === "height_band")
+  if (height) {
+    const conditioning: AttributeConditioning = { kind: "height_curve" }
+    height.conditioning = conditioning
+    assignMarginal(
+      height.values,
+      populationMarginal(
+        conditioning,
+        height.values.map((value) => value.id),
+        shares,
+      ),
+    )
+    height.source =
+      "Age-specific height curve. Under 20: WHO growth-reference midpoints. Adults: mean 164.7 cm, sd 11.35 (NCD-RisC-informed). Selecting sex shifts adults by −5.7 cm (female) or +6.3 cm (male), sd 7."
+    height.year = 2024
+    height.description = {
+      en: "Choose the 5 cm height bracket that best matches you. Children use a growth curve, not the adult average. Selecting sex shifts the adult curve.",
+      tr: "Sana en uygun 5 cm'lik boy aralığını seç. Çocuklar yetişkin ortalamasıyla değil, büyüme eğrisiyle hesaplanır. Cinsiyet seçmek yetişkin eğrisini kaydırır.",
+    }
+  }
+
+  const marital = attrs.find((attribute) => attribute.id === "marital_status")
+  if (marital) {
+    const conditioning: AttributeConditioning = { kind: "marital_schedule" }
+    marital.conditioning = conditioning
+    assignMarginal(
+      marital.values,
+      populationMarginal(
+        conditioning,
+        marital.values.map((value) => value.id),
+        shares,
+      ),
+    )
+    marital.source =
+      "Global age schedule, not a country census. Ages under 15 are never married; marriage, separation, and widowhood rise with age. The country's age structure weights the marginal."
+    delete marital.year
+    marital.description = {
+      en: "Choose a marital status. Ages under 15 are never married. The schedule is global; only the age weights come from this country.",
+      tr: "Bir medeni durum seç. 15 yaş altı hiç evlenmemiş sayılır. Takvim küreseldir; yalnızca yaş ağırlıkları bu ülkeye aittir.",
+    }
+  }
 }
 
 function verifyLockHashes(): void {
@@ -246,8 +314,9 @@ function buildCountryFacts(
   )
   const facts = new Map<string, CountryFacts>()
   for (const v of countryValues) {
-    if (POPULATION_OVERRIDE[v.id] !== undefined) {
-      facts.set(v.id, { iso2: "xk", iso3: "XKX", population: POPULATION_OVERRIDE[v.id] })
+    const populationOverride = POPULATION_OVERRIDE[v.id]
+    if (populationOverride) {
+      facts.set(v.id, populationOverride)
       continue
     }
     const alias = WB_NAME_BY_APP_ID[v.id]
@@ -469,37 +538,6 @@ async function fetchWorldBankIndicatorLatest(indicator: string): Promise<Map<str
   return latestByIso2
 }
 
-function buildAgeBandValuesFromShares(args: {
-  age0_14: number
-  age15_64: number
-  age65plus: number
-}): DatasetValue[] {
-  const rows: DatasetValue[] = []
-  const add = (id: string, en: string, tr: string, p: number) =>
-    rows.push({ id, label: { en, tr }, p })
-
-  const share0_14 = args.age0_14 / 100
-  const share15_64 = args.age15_64 / 100
-  const share65plus = args.age65plus / 100
-
-  const p0_14Bin = share0_14 / 3
-  add("age_0_4", "0–4", "0–4 yaş", p0_14Bin)
-  add("age_5_9", "5–9", "5–9 yaş", p0_14Bin)
-  add("age_10_14", "10–14", "10–14 yaş", p0_14Bin)
-
-  const p15_64Bin = share15_64 / 10
-  add("age_15_19", "15–19", "15–19 yaş", p15_64Bin)
-  add("age_20_24", "20–24", "20–24 yaş", p15_64Bin)
-  for (let lo = 25; lo <= 55; lo += 5) {
-    const hi = lo + 4
-    add(`age_${lo}_${hi}`, `${lo}–${hi}`, `${lo}–${hi} yaş`, p15_64Bin)
-  }
-  add("age_60_64", "60–64", "60–64 yaş", p15_64Bin)
-  add("age_65_plus", "65+", "65 ve üzeri", share65plus)
-  normalizeValuesList(rows)
-  return rows
-}
-
 function parseCsvRow(line: string): string[] {
   const values: string[] = []
   let current = ""
@@ -708,7 +746,10 @@ function stableVersionHash(payload: unknown): string {
   return createHash("sha256").update(JSON.stringify(payload)).digest("hex").slice(0, 12)
 }
 
-async function buildCountryDatasets(raw: Record<string, unknown>): Promise<{
+async function buildCountryDatasets(
+  raw: Record<string, unknown>,
+  ageSnapshot: AgeSnapshot,
+): Promise<{
   index: {
     code: string
     label: { en: string; tr: string }
@@ -726,9 +767,6 @@ async function buildCountryDatasets(raw: Record<string, unknown>): Promise<{
   }
 
   const baseAttributes = allAttributes.filter((attribute) => attribute.id !== "country")
-  const wbAge0_14 = await fetchWorldBankIndicatorLatest(WB_AGE_0_14)
-  const wbAge15_64 = await fetchWorldBankIndicatorLatest(WB_AGE_15_64)
-  const wbAge65Plus = await fetchWorldBankIndicatorLatest(WB_AGE_65_PLUS)
   const wbFemale = await fetchWorldBankIndicatorLatest(WB_FEMALE_PCT)
   const wbSmoking = await fetchWorldBankIndicatorLatest(WB_SMOKING_PREVALENCE)
   const wbAlcohol = await fetchWorldBankIndicatorLatest(WB_ALCOHOL_PER_CAPITA)
@@ -773,9 +811,6 @@ async function buildCountryDatasets(raw: Record<string, unknown>): Promise<{
     const attrs = structuredClone(baseAttributes)
     let coverageScore = 0.35
 
-    const age0_14 = wbAge0_14.get(facts.iso2)
-    const age15_64 = wbAge15_64.get(facts.iso2)
-    const age65plus = wbAge65Plus.get(facts.iso2)
     const female = wbFemale.get(facts.iso2)
     const smoking = wbSmoking.get(facts.iso2)
     const alcohol = wbAlcohol.get(facts.iso2)
@@ -793,18 +828,13 @@ async function buildCountryDatasets(raw: Record<string, unknown>): Promise<{
     const eduMasterPlus = wbEduMasterPlus.get(facts.iso2)
 
     const ageAttr = attrs.find((attribute) => attribute.id === "age_band")
-    if (ageAttr && age0_14 && age15_64 && age65plus) {
-      ageAttr.values = buildAgeBandValuesFromShares({
-        age0_14: age0_14.value,
-        age15_64: age15_64.value,
-        age65plus: age65plus.value,
-      })
-      ageAttr.source = `World Bank WDI ${WB_AGE_0_14}, ${WB_AGE_15_64}, ${WB_AGE_65_PLUS} (${Math.min(
-        age0_14.year,
-        age15_64.year,
-        age65plus.year,
-      )})`
-      ageAttr.year = Math.min(age0_14.year, age15_64.year, age65plus.year)
+    const ageCounts = facts.iso2 ? ageSnapshot.byIso2[facts.iso2] : undefined
+    if (!ageCounts && facts.iso2) {
+      console.warn(`No 5-year age counts for ${country.id} (${facts.iso2}); using the world age structure`)
+    }
+    if (ageAttr && applyAgeCounts(ageAttr.values, ageCounts)) {
+      ageAttr.source = AGE_SOURCE_COUNTRY
+      ageAttr.year = ageSnapshot.year
       coverageScore += 0.15
     }
 
@@ -924,6 +954,8 @@ async function buildCountryDatasets(raw: Record<string, unknown>): Promise<{
       coverageScore += 0.1
     }
 
+    finalizeAgeConditioning(attrs)
+
     const payload = {
       countryCode: country.id,
       asOfYear: raw.asOfYear,
@@ -962,7 +994,7 @@ async function main(): Promise<void> {
   raw.asOfYear = 2023
 
   const countryAttr = attributes.find((a) => (a as { id: string }).id === "country") as {
-    values: { id: string; label: { en: string }; p: number }[]
+    values: { id: string; label: { en: string; tr: string }; p: number }[]
   }
   const countryFacts = buildCountryFacts(countryAttr.values)
   let popSum = 0
@@ -973,6 +1005,9 @@ async function main(): Promise<void> {
   }
   for (const v of countryAttr.values) {
     v.p = (countryFacts.get(v.id) as CountryFacts).population / popSum
+    const turkish = turkishCountryName(v.id)
+    if (!turkish) throw new Error(`Missing Turkish country name for ${v.id}`)
+    v.label.tr = turkish
   }
   const countryRec = countryAttr as Record<string, unknown>
   countryRec.source = "World Bank WDI SP.POP.TOTL (2023), mapped to app country list"
@@ -980,29 +1015,6 @@ async function main(): Promise<void> {
 
   for (const attr of attributes) {
     const a = attr as Record<string, unknown> & { id: string; values: { id: string; p: number }[] }
-    if (a.id === "age_band") {
-      a.values = buildAgeBandValues5y(ow) as unknown as { id: string; p: number }[]
-      a.source =
-        "Derived from Our World in Data broad age groups (World, 2023; UN WPP–based), split into 5-year bands with uniform distribution within each UN broad group"
-      a.year = 2023
-      a.description = {
-        en: "Choose the 5-year age bracket that includes your current age.",
-        tr: "Yaşının dahil olduğu 5 yıllık aralığı seç.",
-      }
-      assertSumNearOne(a.values as { p: number }[], "age_band")
-    }
-    if (a.id === "height_band") {
-      a.values = buildHeightBandValues5cm() as unknown as { id: string; p: number }[]
-      a.source =
-        "Global Gaussian cm prior in 5 cm bands (mean ~165 cm, sd ~11.3; NCD-RisC-informed level, not age- or sex-conditioned)"
-      a.year = 2024
-      a.description = {
-        en: "Choose the 5 cm height bracket that best matches you (e.g. 170–174 cm).",
-        tr: "Sana en uygun 5 cm'lik boy aralığını seç (ör. 170–174 cm).",
-      }
-      assertSumNearOne(a.values as { p: number }[], "height_band")
-    }
-
     const lit = literaturePatches()[a.id]
     if (lit) {
       if (lit.source) a.source = lit.source
@@ -1019,7 +1031,22 @@ async function main(): Promise<void> {
     }
   }
 
-  const { index, datasets } = await buildCountryDatasets(raw)
+  const ageSnapshot = loadAgeSnapshot()
+  const templateAttributes = raw.attributes as DatasetAttribute[]
+  const templateAge = templateAttributes.find((attribute) => attribute.id === "age_band")
+  if (!templateAge || !applyAgeCounts(templateAge.values, ageSnapshot.byIso2["1w"])) {
+    throw new Error("World 5-year age counts (iso2 1w) are missing from wb_age_5y_2023.json")
+  }
+  templateAge.source = AGE_SOURCE_WORLD
+  templateAge.year = ageSnapshot.year
+  templateAge.description = {
+    en: "Choose the 5-year age bracket that includes your current age.",
+    tr: "Yaşının dahil olduğu 5 yıllık aralığı seç.",
+  }
+  assertSumNearOne(templateAge.values, "age_band")
+
+  const { index, datasets } = await buildCountryDatasets(raw, ageSnapshot)
+  finalizeAgeConditioning(templateAttributes)
   rmSync(countriesDir, { recursive: true, force: true })
   mkdirSync(countriesDir, { recursive: true })
   writeFileSync(countriesIndexPath, JSON.stringify(index, null, 2) + "\n", "utf8")

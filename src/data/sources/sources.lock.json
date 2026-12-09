@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-04-15",
+  "generatedAt": "2026-12-09",
   "files": [
     {
       "path": "world_bank_population_2023_snapshot.json",
@@ -11,7 +11,13 @@
       "path": "owid_world_broad_age_2023.csv",
       "sha256": "542f3ad5a7d7305c16a2045830efdfe8f76dc541584ca9ff23c1c7963e016841",
       "url": "https://ourworldindata.org/grapher/population-by-broad-age-group.csv?v=1&csvType=full&useColumnShortNames=true",
-      "description": "OWID extract: World row 2023 (UN WPP-based broad age groups) for marginal age derivation."
+      "description": "OWID extract: World row 2023 (UN WPP-based broad age groups). Used for the template world population total."
+    },
+    {
+      "path": "wb_age_5y_2023.json",
+      "sha256": "4acabc1850e0db24715631c7d8d009afcb683e5cbb3c537d8626dd43925d6331",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.0004.FE?date=2023&format=json&per_page=20000",
+      "description": "World Bank WDI 5-year population counts for 2023, female plus male, summed in scripts/fetch-age-5y.mts. age_65_plus adds 65–69, 70–74, 75–79, and 80+."
     }
   ],
   "references": [
@@ -37,7 +43,7 @@
     },
     {
       "topic": "height",
-      "citation": "NCD-RisC / Lancet global height studies (adult means ~165–168 cm by sex); here a single global Gaussian prior on cm (illustrative marginal, not age-sex conditional).",
+      "citation": "NCD-RisC adult mean near 165 cm, with a WHO growth curve under age 20. Sex shifts the adult curve when sex is selected.",
       "url": "https://www.ncdrisc.org/"
     },
     {

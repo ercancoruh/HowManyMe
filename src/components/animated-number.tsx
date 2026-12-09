@@ -35,5 +35,5 @@ export function AnimatedNumber({ value, format, className }: AnimatedNumberProps
 
   const shown = reduced ? value : display
 
-  return <span className={className}>{format(Math.round(shown))}</span>
+  return <span className={className}>{format(shown)}</span>
 }

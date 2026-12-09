@@ -32,10 +32,19 @@ function getSystemTheme(): Theme {
   return "light"
 }
 
+const LEGACY_THEME_KEY = "theme"
+
 function readInitialTheme(storageKey: string): Theme {
   const stored = localStorage.getItem(storageKey)
   if (isStoredTheme(stored)) {
     return stored
+  }
+  if (storageKey !== LEGACY_THEME_KEY) {
+    const legacy = localStorage.getItem(LEGACY_THEME_KEY)
+    if (isStoredTheme(legacy)) {
+      localStorage.setItem(storageKey, legacy)
+      return legacy
+    }
   }
   // Legacy "system" or missing: resolve OS preference once and persist
   const initial = getSystemTheme()
@@ -83,7 +92,7 @@ function isEditableTarget(target: EventTarget | null) {
 
 export function ThemeProvider({
   children,
-  storageKey = "theme",
+  storageKey = "howmanyme.theme",
   disableTransitionOnChange = true,
   ...props
 }: ThemeProviderProps) {

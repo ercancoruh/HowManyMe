@@ -1,3 +1,4 @@
+import type { AttributeConditioning } from "@/data/conditioning"
 import type { Language, TranslationMap } from "@/i18n/types"
 
 export type DatasetValue = {
@@ -18,6 +19,7 @@ export type DatasetAttribute = {
   source?: string
   year?: number
   weight?: number
+  conditioning?: AttributeConditioning
 }
 
 export type PopulationDataset = {
@@ -53,7 +55,12 @@ function isLanguageMap(value: unknown): value is TranslationMap {
 }
 
 function assertProbability(value: unknown, context: string): number {
-  if (typeof value !== "number" || Number.isNaN(value) || value < 0 || value > 1) {
+  if (
+    typeof value !== "number" ||
+    Number.isNaN(value) ||
+    value < 0 ||
+    value > 1
+  ) {
     throw new Error(`${context} must be a probability between 0 and 1`)
   }
 
@@ -99,6 +106,54 @@ function parseValue(raw: unknown, index: number, attrId: string): DatasetValue {
   }
 }
 
+function parseProbabilityMap(
+  raw: unknown,
+  context: string
+): Record<string, number> {
+  if (!isObject(raw)) {
+    throw new Error(`${context} must be an object of probabilities`)
+  }
+  const entries = Object.entries(raw)
+  if (entries.length === 0) {
+    throw new Error(`${context} must not be empty`)
+  }
+  const parsed: Record<string, number> = {}
+  for (const [key, value] of entries) {
+    parsed[key] = assertProbability(value, `${context}.${key}`)
+  }
+  return parsed
+}
+
+function parseConditioning(
+  raw: unknown,
+  attributeId: string
+): AttributeConditioning | undefined {
+  if (raw === undefined) return undefined
+  const context = `attributes[${attributeId}].conditioning`
+  if (!isObject(raw) || typeof raw.kind !== "string") {
+    throw new Error(`${context} must be an object`)
+  }
+  if (raw.kind === "height_curve") return { kind: "height_curve" }
+  if (raw.kind === "marital_schedule") return { kind: "marital_schedule" }
+  if (raw.kind === "adult_only") {
+    if (typeof raw.childValueId !== "string" || raw.childValueId.length === 0) {
+      throw new Error(`${context}.childValueId must be a non-empty string`)
+    }
+    return {
+      kind: "adult_only",
+      childValueId: raw.childValueId,
+      adult: parseProbabilityMap(raw.adult, `${context}.adult`),
+    }
+  }
+  if (raw.kind === "attainment_25") {
+    return {
+      kind: "attainment_25",
+      adult: parseProbabilityMap(raw.adult, `${context}.adult`),
+    }
+  }
+  throw new Error(`${context}.kind is unknown`)
+}
+
 function parseAttribute(raw: unknown, index: number): DatasetAttribute {
   if (!isObject(raw)) {
     throw new Error(`attributes[${index}] must be an object`)
@@ -121,10 +176,7 @@ function parseAttribute(raw: unknown, index: number): DatasetAttribute {
   return {
     id: attributeId,
     label: raw.label,
-    ui:
-      raw.ui === "searchable_select" || raw.ui === "radio"
-        ? raw.ui
-        : "radio",
+    ui: raw.ui === "searchable_select" || raw.ui === "radio" ? raw.ui : "radio",
     description: isLanguageMap(raw.description) ? raw.description : undefined,
     values,
     optional: typeof raw.optional === "boolean" ? raw.optional : false,
@@ -132,6 +184,7 @@ function parseAttribute(raw: unknown, index: number): DatasetAttribute {
     source: typeof raw.source === "string" ? raw.source : undefined,
     year: typeof raw.year === "number" ? raw.year : undefined,
     weight: typeof raw.weight === "number" ? raw.weight : 1,
+    conditioning: parseConditioning(raw.conditioning, attributeId),
   }
 }
 
@@ -188,16 +241,27 @@ export function parseCountryCatalog(raw: unknown): CountryCatalogEntry[] {
       throw new Error(`Country catalog item[${index}] must be object`)
     }
     if (typeof item.code !== "string" || item.code.length === 0) {
-      throw new Error(`Country catalog item[${index}].code must be non-empty string`)
+      throw new Error(
+        `Country catalog item[${index}].code must be non-empty string`
+      )
     }
     if (!isLanguageMap(item.label)) {
-      throw new Error(`Country catalog item[${index}].label must contain en and tr`)
+      throw new Error(
+        `Country catalog item[${index}].label must contain en and tr`
+      )
     }
-    if (typeof item.datasetVersion !== "string" || item.datasetVersion.length === 0) {
-      throw new Error(`Country catalog item[${index}].datasetVersion must be non-empty string`)
+    if (
+      typeof item.datasetVersion !== "string" ||
+      item.datasetVersion.length === 0
+    ) {
+      throw new Error(
+        `Country catalog item[${index}].datasetVersion must be non-empty string`
+      )
     }
     if (typeof item.datasetAsOfYear !== "number") {
-      throw new Error(`Country catalog item[${index}].datasetAsOfYear must be number`)
+      throw new Error(
+        `Country catalog item[${index}].datasetAsOfYear must be number`
+      )
     }
 
     return {
@@ -206,8 +270,11 @@ export function parseCountryCatalog(raw: unknown): CountryCatalogEntry[] {
       datasetVersion: item.datasetVersion,
       datasetAsOfYear: item.datasetAsOfYear,
       sourceCoverageScore:
-        typeof item.sourceCoverageScore === "number" ? item.sourceCoverageScore : undefined,
-      lastUpdated: typeof item.lastUpdated === "string" ? item.lastUpdated : undefined,
+        typeof item.sourceCoverageScore === "number"
+          ? item.sourceCoverageScore
+          : undefined,
+      lastUpdated:
+        typeof item.lastUpdated === "string" ? item.lastUpdated : undefined,
     }
   })
 }

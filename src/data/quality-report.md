@@ -1,6 +1,6 @@
 # Data Quality Report
 
-- Generated at: 2026-05-28T12:43:38.400Z
+- Generated at: 2026-12-09T09:05:45.979Z
 - Total countries: 195
 - Countries with sourceCoverageScore < 0.90: 5
 

@@ -27,7 +27,8 @@ const dictionaries: Record<Language, Dictionary> = {
 const LanguageContext = createContext<LanguageProviderValue | undefined>(
   undefined
 )
-const LANGUAGE_STORAGE_KEY = "language"
+const LANGUAGE_STORAGE_KEY = "howmanyme.language"
+const LEGACY_LANGUAGE_KEY = "language"
 
 function isLanguage(value: string | null): value is Language {
   return value === "en" || value === "tr"
@@ -48,6 +49,11 @@ function readInitialLanguage(): Language {
   const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY)
   if (isLanguage(savedLanguage)) {
     return savedLanguage
+  }
+  const legacy = localStorage.getItem(LEGACY_LANGUAGE_KEY)
+  if (isLanguage(legacy)) {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, legacy)
+    return legacy
   }
   const initial = getPreferredLanguage()
   localStorage.setItem(LANGUAGE_STORAGE_KEY, initial)
@@ -106,7 +112,9 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   )
 
   return (
-    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
   )
 }
 

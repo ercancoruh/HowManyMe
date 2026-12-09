@@ -16,7 +16,10 @@ export function ThemeToggle() {
 
   return (
     <Select value={theme} onValueChange={(value) => setTheme(value as Theme)}>
-      <SelectTrigger className="h-9 w-[140px] justify-between">
+      <SelectTrigger
+        className="h-9 w-[140px] justify-between"
+        aria-label={`${t.themeLabel}: ${theme === "dark" ? t.themeDark : t.themeLight}`}
+      >
         <SelectValue placeholder={t.themeLabel} />
       </SelectTrigger>
       <SelectContent>
