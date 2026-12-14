@@ -26,8 +26,8 @@ const reportMdPath = join(root, "src", "data", "quality-report.md")
 const SOURCE_RULES: Record<string, RegExp[]> = {
   age_band: [/World Bank WDI/i, /5-year/i, /country series/i],
   sex: [/World Bank WDI/i],
-  smoker_status: [/World Bank WDI/i],
-  alcohol_status: [/World Bank WDI/i],
+  smoker_status: [/WHO GHO/i],
+  alcohol_status: [/WHO GHO/i],
   religion: [/Pew/i, /OWID/i],
   mobile_os: [/StatCounter/i, /country-level/i],
   education_level: [/UNESCO/i, /World Bank WDI/i],

@@ -1,0 +1,674 @@
+{
+  "indicator": "M_Est_smk_curr_std",
+  "maxYear": 2026,
+  "countries": {
+    "AFG": {
+      "year": 2025,
+      "value": 8.2
+    },
+    "ALB": {
+      "year": 2025,
+      "value": 21.1
+    },
+    "AND": {
+      "year": 2025,
+      "value": 35.6
+    },
+    "ARE": {
+      "year": 2025,
+      "value": 8.8
+    },
+    "ARG": {
+      "year": 2025,
+      "value": 23.2
+    },
+    "ARM": {
+      "year": 2025,
+      "value": 25.8
+    },
+    "AUS": {
+      "year": 2025,
+      "value": 11.2
+    },
+    "AUT": {
+      "year": 2025,
+      "value": 23.1
+    },
+    "AZE": {
+      "year": 2025,
+      "value": 18.2
+    },
+    "BDI": {
+      "year": 2025,
+      "value": 8
+    },
+    "BEL": {
+      "year": 2025,
+      "value": 23.4
+    },
+    "BEN": {
+      "year": 2025,
+      "value": 4.9
+    },
+    "BFA": {
+      "year": 2025,
+      "value": 7.6
+    },
+    "BGD": {
+      "year": 2025,
+      "value": 16.2
+    },
+    "BGR": {
+      "year": 2025,
+      "value": 38.8
+    },
+    "BHR": {
+      "year": 2025,
+      "value": 15.2
+    },
+    "BHS": {
+      "year": 2025,
+      "value": 13.8
+    },
+    "BIH": {
+      "year": 2025,
+      "value": 36.8
+    },
+    "BLR": {
+      "year": 2025,
+      "value": 24.4
+    },
+    "BLZ": {
+      "year": 2025,
+      "value": 8.4
+    },
+    "BOL": {
+      "year": 2025,
+      "value": 12
+    },
+    "BRA": {
+      "year": 2025,
+      "value": 11.5
+    },
+    "BRN": {
+      "year": 2025,
+      "value": 14.3
+    },
+    "BTN": {
+      "year": 2025,
+      "value": 7.2
+    },
+    "BWA": {
+      "year": 2025,
+      "value": 14.4
+    },
+    "CAN": {
+      "year": 2025,
+      "value": 10.7
+    },
+    "CHE": {
+      "year": 2025,
+      "value": 22.9
+    },
+    "CHL": {
+      "year": 2025,
+      "value": 26
+    },
+    "CHN": {
+      "year": 2025,
+      "value": 22.7
+    },
+    "CIV": {
+      "year": 2025,
+      "value": 6.9
+    },
+    "CMR": {
+      "year": 2025,
+      "value": 5
+    },
+    "COD": {
+      "year": 2025,
+      "value": 9.7
+    },
+    "COG": {
+      "year": 2025,
+      "value": 15.9
+    },
+    "COK": {
+      "year": 2025,
+      "value": 28
+    },
+    "COL": {
+      "year": 2025,
+      "value": 7.8
+    },
+    "COM": {
+      "year": 2025,
+      "value": 6.5
+    },
+    "CPV": {
+      "year": 2025,
+      "value": 7.2
+    },
+    "CRI": {
+      "year": 2025,
+      "value": 7.6
+    },
+    "CUB": {
+      "year": 2025,
+      "value": 15.6
+    },
+    "CYP": {
+      "year": 2025,
+      "value": 32.3
+    },
+    "CZE": {
+      "year": 2025,
+      "value": 28.1
+    },
+    "DEU": {
+      "year": 2025,
+      "value": 21.5
+    },
+    "DNK": {
+      "year": 2025,
+      "value": 15.2
+    },
+    "DZA": {
+      "year": 2025,
+      "value": 17.4
+    },
+    "ECU": {
+      "year": 2025,
+      "value": 10
+    },
+    "EGY": {
+      "year": 2025,
+      "value": 25.4
+    },
+    "ESP": {
+      "year": 2025,
+      "value": 27.3
+    },
+    "EST": {
+      "year": 2025,
+      "value": 23.5
+    },
+    "ETH": {
+      "year": 2025,
+      "value": 3.5
+    },
+    "FIN": {
+      "year": 2025,
+      "value": 16.2
+    },
+    "FJI": {
+      "year": 2025,
+      "value": 25.4
+    },
+    "FRA": {
+      "year": 2025,
+      "value": 33.6
+    },
+    "GAB": {
+      "year": 2025,
+      "value": 10.9
+    },
+    "GBR": {
+      "year": 2025,
+      "value": 12.3
+    },
+    "GEO": {
+      "year": 2025,
+      "value": 30.9
+    },
+    "GHA": {
+      "year": 2025,
+      "value": 2.4
+    },
+    "GMB": {
+      "year": 2025,
+      "value": 10.4
+    },
+    "GNB": {
+      "year": 2025,
+      "value": 7.8
+    },
+    "GRC": {
+      "year": 2025,
+      "value": 29.7
+    },
+    "GTM": {
+      "year": 2025,
+      "value": 11.2
+    },
+    "GUY": {
+      "year": 2025,
+      "value": 11.2
+    },
+    "HND": {
+      "year": 2025,
+      "value": 12.1
+    },
+    "HRV": {
+      "year": 2025,
+      "value": 34.5
+    },
+    "HTI": {
+      "year": 2025,
+      "value": 7.9
+    },
+    "HUN": {
+      "year": 2025,
+      "value": 30.6
+    },
+    "IDN": {
+      "year": 2025,
+      "value": 30.2
+    },
+    "IND": {
+      "year": 2025,
+      "value": 8.9
+    },
+    "IRL": {
+      "year": 2025,
+      "value": 17.7
+    },
+    "IRN": {
+      "year": 2025,
+      "value": 7.8
+    },
+    "IRQ": {
+      "year": 2025,
+      "value": 19.9
+    },
+    "ISL": {
+      "year": 2025,
+      "value": 8.7
+    },
+    "ISR": {
+      "year": 2025,
+      "value": 20.9
+    },
+    "ITA": {
+      "year": 2025,
+      "value": 22.3
+    },
+    "JAM": {
+      "year": 2025,
+      "value": 11.2
+    },
+    "JOR": {
+      "year": 2025,
+      "value": 34
+    },
+    "JPN": {
+      "year": 2025,
+      "value": 17.1
+    },
+    "KAZ": {
+      "year": 2025,
+      "value": 19.9
+    },
+    "KEN": {
+      "year": 2025,
+      "value": 7.1
+    },
+    "KGZ": {
+      "year": 2025,
+      "value": 17.7
+    },
+    "KHM": {
+      "year": 2025,
+      "value": 14.8
+    },
+    "KIR": {
+      "year": 2025,
+      "value": 36.8
+    },
+    "KOR": {
+      "year": 2025,
+      "value": 18.1
+    },
+    "KWT": {
+      "year": 2025,
+      "value": 19.2
+    },
+    "LAO": {
+      "year": 2025,
+      "value": 23.1
+    },
+    "LBN": {
+      "year": 2025,
+      "value": 47.4
+    },
+    "LBR": {
+      "year": 2025,
+      "value": 4.8
+    },
+    "LBY": {
+      "year": 2025,
+      "value": 22.4
+    },
+    "LCA": {
+      "year": 2025,
+      "value": 13.7
+    },
+    "LKA": {
+      "year": 2025,
+      "value": 13.2
+    },
+    "LSO": {
+      "year": 2025,
+      "value": 23.2
+    },
+    "LTU": {
+      "year": 2025,
+      "value": 28.1
+    },
+    "LUX": {
+      "year": 2025,
+      "value": 24.3
+    },
+    "LVA": {
+      "year": 2025,
+      "value": 30.4
+    },
+    "MAR": {
+      "year": 2025,
+      "value": 12.3
+    },
+    "MDA": {
+      "year": 2025,
+      "value": 29.1
+    },
+    "MDG": {
+      "year": 2025,
+      "value": 16
+    },
+    "MDV": {
+      "year": 2025,
+      "value": 22.2
+    },
+    "MEX": {
+      "year": 2025,
+      "value": 15.6
+    },
+    "MHL": {
+      "year": 2025,
+      "value": 23.3
+    },
+    "MKD": {
+      "year": 2025,
+      "value": 39.5
+    },
+    "MLI": {
+      "year": 2025,
+      "value": 6
+    },
+    "MLT": {
+      "year": 2025,
+      "value": 24.3
+    },
+    "MMR": {
+      "year": 2025,
+      "value": 24.3
+    },
+    "MNE": {
+      "year": 2025,
+      "value": 37.3
+    },
+    "MNG": {
+      "year": 2025,
+      "value": 28
+    },
+    "MOZ": {
+      "year": 2025,
+      "value": 8.1
+    },
+    "MRT": {
+      "year": 2025,
+      "value": 8.8
+    },
+    "MUS": {
+      "year": 2025,
+      "value": 17.3
+    },
+    "MWI": {
+      "year": 2025,
+      "value": 7.7
+    },
+    "MYS": {
+      "year": 2025,
+      "value": 16.6
+    },
+    "NER": {
+      "year": 2025,
+      "value": 6
+    },
+    "NGA": {
+      "year": 2025,
+      "value": 2.9
+    },
+    "NLD": {
+      "year": 2025,
+      "value": 20
+    },
+    "NOR": {
+      "year": 2025,
+      "value": 12.3
+    },
+    "NPL": {
+      "year": 2025,
+      "value": 15.9
+    },
+    "NRU": {
+      "year": 2025,
+      "value": 32.8
+    },
+    "NZL": {
+      "year": 2025,
+      "value": 8.9
+    },
+    "OMN": {
+      "year": 2025,
+      "value": 7.9
+    },
+    "PAK": {
+      "year": 2025,
+      "value": 12.5
+    },
+    "PAN": {
+      "year": 2025,
+      "value": 4.3
+    },
+    "PER": {
+      "year": 2025,
+      "value": 11.9
+    },
+    "PHL": {
+      "year": 2025,
+      "value": 19.5
+    },
+    "PLW": {
+      "year": 2025,
+      "value": 17.6
+    },
+    "PNG": {
+      "year": 2025,
+      "value": 39
+    },
+    "POL": {
+      "year": 2025,
+      "value": 21.2
+    },
+    "PRK": {
+      "year": 2025,
+      "value": 15.2
+    },
+    "PRT": {
+      "year": 2025,
+      "value": 28.9
+    },
+    "PRY": {
+      "year": 2025,
+      "value": 6
+    },
+    "PSE": {
+      "year": 2025,
+      "value": 33.7
+    },
+    "QAT": {
+      "year": 2025,
+      "value": 11.9
+    },
+    "ROU": {
+      "year": 2025,
+      "value": 28.3
+    },
+    "RUS": {
+      "year": 2025,
+      "value": 24.5
+    },
+    "RWA": {
+      "year": 2025,
+      "value": 7.8
+    },
+    "SAU": {
+      "year": 2025,
+      "value": 13.4
+    },
+    "SEN": {
+      "year": 2025,
+      "value": 5.2
+    },
+    "SGP": {
+      "year": 2025,
+      "value": 13.7
+    },
+    "SLB": {
+      "year": 2025,
+      "value": 38.3
+    },
+    "SLE": {
+      "year": 2025,
+      "value": 10.7
+    },
+    "SLV": {
+      "year": 2025,
+      "value": 7.9
+    },
+    "SRB": {
+      "year": 2025,
+      "value": 39.6
+    },
+    "STP": {
+      "year": 2025,
+      "value": 5.7
+    },
+    "SVK": {
+      "year": 2025,
+      "value": 29.3
+    },
+    "SVN": {
+      "year": 2025,
+      "value": 20.8
+    },
+    "SWE": {
+      "year": 2025,
+      "value": 9.8
+    },
+    "SWZ": {
+      "year": 2025,
+      "value": 9.4
+    },
+    "SYC": {
+      "year": 2025,
+      "value": 16.9
+    },
+    "TCD": {
+      "year": 2025,
+      "value": 7.3
+    },
+    "TGO": {
+      "year": 2025,
+      "value": 4.9
+    },
+    "THA": {
+      "year": 2025,
+      "value": 17.4
+    },
+    "TKM": {
+      "year": 2025,
+      "value": 4.8
+    },
+    "TLS": {
+      "year": 2025,
+      "value": 43.4
+    },
+    "TON": {
+      "year": 2025,
+      "value": 32.1
+    },
+    "TUN": {
+      "year": 2025,
+      "value": 23.7
+    },
+    "TUR": {
+      "year": 2025,
+      "value": 31.1
+    },
+    "TUV": {
+      "year": 2025,
+      "value": 32.9
+    },
+    "TZA": {
+      "year": 2025,
+      "value": 5.8
+    },
+    "UGA": {
+      "year": 2025,
+      "value": 5.8
+    },
+    "UKR": {
+      "year": 2025,
+      "value": 22.5
+    },
+    "URY": {
+      "year": 2025,
+      "value": 18.8
+    },
+    "USA": {
+      "year": 2025,
+      "value": 14.1
+    },
+    "UZB": {
+      "year": 2025,
+      "value": 9.9
+    },
+    "VNM": {
+      "year": 2025,
+      "value": 20.3
+    },
+    "VUT": {
+      "year": 2025,
+      "value": 24.8
+    },
+    "WSM": {
+      "year": 2025,
+      "value": 22.6
+    },
+    "ZAF": {
+      "year": 2025,
+      "value": 23.6
+    },
+    "ZMB": {
+      "year": 2025,
+      "value": 12.4
+    },
+    "ZWE": {
+      "year": 2025,
+      "value": 9.6
+    }
+  }
+}

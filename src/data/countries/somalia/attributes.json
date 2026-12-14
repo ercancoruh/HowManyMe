@@ -453,7 +453,7 @@
         "en": "Recorded liters per adult are zero, so this is counted as never, including under 15.",
         "tr": "Yetişkin başına kayıtlı litre sıfır. 15 yaş altı dahil, hiç içmez sayılır."
       },
-      "source": "World Bank WDI SH.ALC.PCAP.LI (2020): recorded liters per adult are zero, so adults are counted as never. Under 15 is counted as never",
+      "source": "WHO GHO SA_0000001411 (2020), past-12-month abstainers, age-standardized, both sexes. World Bank WDI SH.ALC.PCAP.LI (2020) recorded liters per adult are zero, so adults are counted as never. Under 15 is counted as never",
       "year": 2020,
       "optional": true,
       "sensitive": true,
@@ -573,5 +573,5 @@
       ]
     }
   ],
-  "version": "f71d8f1b1d7d"
+  "version": "7bb6445d83d8"
 }

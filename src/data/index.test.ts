@@ -184,4 +184,33 @@ describe("country datasets", () => {
         ?.values.some((value) => value.id === "other")
     ).toBe(false)
   })
+
+  it("uses WHO abstainers for alcohol and smoking prevalence for tobacco smoking", async () => {
+    const turkiye = await loadDatasetForCountry("turkiye")
+    const india = await loadDatasetForCountry("india")
+    const saudi = await loadDatasetForCountry("saudi_arabia")
+    const turkeyAlcohol = turkiye.attributes.find(
+      (attribute) => attribute.id === "alcohol_status"
+    )
+    const indiaSmoking = india.attributes.find(
+      (attribute) => attribute.id === "smoker_status"
+    )
+    const saudiAlcohol = saudi.attributes.find(
+      (attribute) => attribute.id === "alcohol_status"
+    )
+    expect(turkeyAlcohol?.conditioning?.kind).toBe("adult_only")
+    if (turkeyAlcohol?.conditioning?.kind === "adult_only") {
+      expect(turkeyAlcohol.conditioning.adult.never).toBeCloseTo(0.8968, 3)
+    }
+    expect(turkeyAlcohol?.source ?? "").toContain("SA_0000001411")
+    expect(indiaSmoking?.conditioning?.kind).toBe("adult_only")
+    if (indiaSmoking?.conditioning?.kind === "adult_only") {
+      expect(indiaSmoking.conditioning.adult.current_smoker).toBeCloseTo(
+        0.089,
+        3
+      )
+    }
+    expect(indiaSmoking?.label.tr).toBe("Sigara")
+    expect(saudiAlcohol?.values.map((value) => value.id)).toEqual(["never"])
+  })
 })

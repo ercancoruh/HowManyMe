@@ -36,6 +36,18 @@
       "sha256": "869b3117da7d7e2354eecbc286ef6f59f434e68877a0a21083e8387a0f2656b9",
       "url": "https://ourworldindata.org/grapher/mean-height-women.csv?v=1&csvType=full&useColumnShortNames=true",
       "description": "NCD-RisC mean female height by country and birth year, via Our World in Data. The build uses the latest birth year for each ISO3 code."
+    },
+    {
+      "path": "who_alcohol_abstainers_12m.json",
+      "sha256": "8af42b4ca36751d1e35e0f20ccce6415e5dea8998325d4ad8b0302eb0983b95c",
+      "url": "https://ghoapi.azureedge.net/api/SA_0000001411?$filter=SpatialDimType%20eq%20%27COUNTRY%27%20and%20Dim1%20eq%20%27SEX_BTSX%27",
+      "description": "WHO GHO SA_0000001411, past-12-month alcohol abstainers, age-standardized, both sexes. Latest year at or before 2026 for each ISO3 code."
+    },
+    {
+      "path": "who_smoking_current.json",
+      "sha256": "0b470d9e37e87daed569fdbc0f2fa81c84e4ee6775e3ee7ef61031cdbed2f3fd",
+      "url": "https://ghoapi.azureedge.net/api/M_Est_smk_curr_std?$filter=SpatialDimType%20eq%20%27COUNTRY%27%20and%20Dim1%20eq%20%27SEX_BTSX%27",
+      "description": "WHO GHO M_Est_smk_curr_std, age-standardized current tobacco smoking, both sexes. Latest year at or before 2026 for each ISO3 code. Smokeless tobacco is not included."
     }
   ],
   "references": [
@@ -51,7 +63,7 @@
     },
     {
       "topic": "smoking_alcohol",
-      "citation": "WHO Global Health Observatory (tobacco; alcohol patterns).",
+      "citation": "WHO Global Health Observatory. Alcohol never-share: SA_0000001411, past-12-month abstainers, age-standardized, both sexes, latest year through 2026. Smoking: M_Est_smk_curr_std, age-standardized current tobacco smoking, both sexes, latest year through 2026. Drinking frequency among non-abstainers still comes from liters per adult.",
       "url": "https://www.who.int/data/gho"
     },
     {

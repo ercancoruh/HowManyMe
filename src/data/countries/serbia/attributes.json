@@ -455,25 +455,25 @@
     {
       "id": "smoker_status",
       "label": {
-        "en": "Tobacco use",
-        "tr": "Tütün kullanımı"
+        "en": "Smoking",
+        "tr": "Sigara"
       },
       "description": {
-        "en": "Current tobacco use, smoked or smokeless, from age 15. Former versus never is not a country survey. Younger ages are counted as never smoked.",
-        "tr": "15 yaşından itibaren tütün kullanımı, dumansız tütün dahil. Bırakan ile hiç kullanmamış ayrımı ülke anketi değildir. Daha genç yaşlar hiç içmemiş sayılır."
+        "en": "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former versus never is not a country survey. Younger ages are counted as never smoked.",
+        "tr": "15 yaşından itibaren sigara kullanımı. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrımı ülke anketi değildir. Daha genç yaşlar hiç içmemiş sayılır."
       },
-      "source": "World Bank WDI SH.PRV.SMOK (2024), current tobacco use. The adult figure is current tobacco use from age 15, including smokeless tobacco. Former versus never, among people who are not current users, follows one global ratio. Younger ages are never smoked",
-      "year": 2024,
+      "source": "WHO GHO M_Est_smk_curr_std (2025), age-standardized current tobacco smoking, both sexes. The adult figure is age-standardized current tobacco smoking from age 15. Former versus never, among people who are not current smokers, follows one global ratio. Younger ages are never smoked",
+      "year": 2025,
       "optional": true,
       "sensitive": true,
       "values": [
         {
           "id": "current_smoker",
           "label": {
-            "en": "Uses tobacco now",
-            "tr": "Şu an tütün kullanıyor"
+            "en": "Smokes now",
+            "tr": "Şu an sigara içiyor"
           },
-          "p": 0.34002929542648974
+          "p": 0.33917279846067994
         },
         {
           "id": "former_smoker",
@@ -481,24 +481,24 @@
             "en": "Used to",
             "tr": "Bıraktı"
           },
-          "p": 0.10116377048745209
+          "p": 0.1013315379343633
         },
         {
           "id": "never_smoked",
           "label": {
-            "en": "Never",
-            "tr": "Hiç kullanmamış"
+            "en": "Never smoked",
+            "tr": "Hiç içmemiş"
           },
-          "p": 0.5588069340860582
+          "p": 0.5594956636049568
         }
       ],
       "conditioning": {
         "kind": "adult_only",
         "childValueId": "never_smoked",
         "adult": {
-          "current_smoker": 0.397,
-          "former_smoker": 0.11811340206185567,
-          "never_smoked": 0.4848865979381443
+          "current_smoker": 0.396,
+          "former_smoker": 0.11830927835051545,
+          "never_smoked": 0.4856907216494845
         }
       }
     },
@@ -509,11 +509,11 @@
         "tr": "Alkol kullanımı"
       },
       "description": {
-        "en": "How often you drink. Under 15 is counted as never. Only the country's liters per adult are measured; the frequency split is a formula.",
-        "tr": "Ne sıklıkla içki içtiğin. 15 yaş altı hiç içmez sayılır. Ölçülen, yetişkin başına litredir; sıklık ayrımı bir formüldür."
+        "en": "How often you drink. Never is the share with no alcohol in the past 12 months. Rarely, monthly, and weekly divide the rest by a formula from liters per adult. Under 15 is counted as never.",
+        "tr": "Ne sıklıkla içki içtiğin. Hiç, son 12 ayda alkol kullanmayanların payıdır. Nadiren, aylık ve haftalık, kalan payı yetişkin başına litreden bölen bir formüldür. 15 yaş altı hiç içmez sayılır."
       },
-      "source": "World Bank WDI SH.ALC.PCAP.LI (2019). Liters per adult are measured; rarely, monthly, and weekly are a formula. Under 15 is counted as never. The split of adult drinkers into rarely, monthly, and weekly is a formula from liters per person, not a frequency survey",
-      "year": 2019,
+      "source": "WHO GHO SA_0000001411 (2016), past-12-month abstainers, age-standardized, both sexes. World Bank WDI SH.ALC.PCAP.LI (2019) supplies liters per adult; rarely, monthly, and weekly are a formula that splits only the drinking share. Under 15 is counted as never",
+      "year": 2016,
       "optional": true,
       "sensitive": true,
       "values": [
@@ -523,7 +523,7 @@
             "en": "Never",
             "tr": "Hiç"
           },
-          "p": 0.42590721375700874
+          "p": 0.4861018205141213
         },
         {
           "id": "rarely",
@@ -531,7 +531,7 @@
             "en": "Rarely",
             "tr": "Nadiren"
           },
-          "p": 0.15684172437909016
+          "p": 0.14039660235640944
         },
         {
           "id": "monthly",
@@ -539,7 +539,7 @@
             "en": "Monthly",
             "tr": "Aylık"
           },
-          "p": 0.1631284121081341
+          "p": 0.1460241201660209
         },
         {
           "id": "weekly_or_more",
@@ -547,17 +547,17 @@
             "en": "Weekly or more",
             "tr": "Haftalık veya daha sık"
           },
-          "p": 0.254122649755767
+          "p": 0.2274774569634484
         }
       ],
       "conditioning": {
         "kind": "adult_only",
         "childValueId": "never",
         "adult": {
-          "never": 0.32972,
-          "rarely": 0.18312,
-          "monthly": 0.19046000000000002,
-          "weekly_or_more": 0.29669999999999996
+          "never": 0.4,
+          "rarely": 0.16391955600644506,
+          "monthly": 0.17048994450080565,
+          "weekly_or_more": 0.26559049949274927
         }
       }
     },
@@ -675,5 +675,5 @@
       ]
     }
   ],
-  "version": "a9f5cf6dcee5"
+  "version": "137f39eda982"
 }
