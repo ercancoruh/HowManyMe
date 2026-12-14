@@ -399,7 +399,7 @@
         "en": "Marital status",
         "tr": "Medeni durum"
       },
-      "source": "Global age schedule, not a country census. Ages under 15 are never married; marriage, separation, and widowhood rise with age. The country's age structure weights the marginal.",
+      "source": "United Nations, DESA Population Division, World Marriage Data 2019, marital status by age and sex (1999). Ages under 15 are counted as never married. Consensual unions are not included in married",
       "optional": true,
       "values": [
         {
@@ -408,7 +408,7 @@
             "en": "Never married",
             "tr": "Hiç evlenmemiş"
           },
-          "p": 0.6058469051913686
+          "p": 0.569431802997727
         },
         {
           "id": "married",
@@ -416,7 +416,7 @@
             "en": "Married",
             "tr": "Evli"
           },
-          "p": 0.3102862621421723
+          "p": 0.38988026693140965
         },
         {
           "id": "separated_divorced",
@@ -424,7 +424,7 @@
             "en": "Separated/Divorced",
             "tr": "Ayrı/Boşanmış"
           },
-          "p": 0.049948650064187416
+          "p": 0.008371005740012623
         },
         {
           "id": "widowed",
@@ -432,16 +432,221 @@
             "en": "Widowed",
             "tr": "Dul"
           },
-          "p": 0.03391818260227175
+          "p": 0.03231692433085084
         }
       ],
       "conditioning": {
-        "kind": "marital_schedule"
+        "kind": "marital_schedule",
+        "byAge": {
+          "age_15_19": {
+            "never_married": 0.923906,
+            "married": 0.07205,
+            "separated_divorced": 0.002823,
+            "widowed": 0.001221
+          },
+          "age_20_24": {
+            "never_married": 0.606326,
+            "married": 0.379867,
+            "separated_divorced": 0.008272,
+            "widowed": 0.005534
+          },
+          "age_25_29": {
+            "never_married": 0.286664,
+            "married": 0.69237,
+            "separated_divorced": 0.013205,
+            "widowed": 0.007762
+          },
+          "age_30_34": {
+            "never_married": 0.122462,
+            "married": 0.846595,
+            "separated_divorced": 0.01768,
+            "widowed": 0.013263
+          },
+          "age_35_39": {
+            "never_married": 0.07166,
+            "married": 0.889853,
+            "separated_divorced": 0.017796,
+            "widowed": 0.020692
+          },
+          "age_40_44": {
+            "never_married": 0.052871,
+            "married": 0.891001,
+            "separated_divorced": 0.020285,
+            "widowed": 0.035844
+          },
+          "age_45_49": {
+            "never_married": 0.044165,
+            "married": 0.88034,
+            "separated_divorced": 0.018908,
+            "widowed": 0.056588
+          },
+          "age_50_54": {
+            "never_married": 0.045904,
+            "married": 0.849541,
+            "separated_divorced": 0.018651,
+            "widowed": 0.085903
+          },
+          "age_55_59": {
+            "never_married": 0.048529,
+            "married": 0.801247,
+            "separated_divorced": 0.016241,
+            "widowed": 0.133982
+          },
+          "age_60_64": {
+            "never_married": 0.043219,
+            "married": 0.742522,
+            "separated_divorced": 0.016547,
+            "widowed": 0.197711
+          },
+          "age_65_plus": {
+            "never_married": 0.044187,
+            "married": 0.576875,
+            "separated_divorced": 0.013481,
+            "widowed": 0.365458
+          }
+        },
+        "female": {
+          "age_15_19": {
+            "never_married": 0.869787,
+            "married": 0.122912,
+            "separated_divorced": 0.005201,
+            "widowed": 0.0021
+          },
+          "age_20_24": {
+            "never_married": 0.4486,
+            "married": 0.5272,
+            "separated_divorced": 0.0139,
+            "widowed": 0.0103
+          },
+          "age_25_29": {
+            "never_married": 0.1942,
+            "married": 0.7717,
+            "separated_divorced": 0.0203,
+            "widowed": 0.0138
+          },
+          "age_30_34": {
+            "never_married": 0.093009,
+            "married": 0.857786,
+            "separated_divorced": 0.025903,
+            "widowed": 0.023302
+          },
+          "age_35_39": {
+            "never_married": 0.062006,
+            "married": 0.876388,
+            "separated_divorced": 0.026203,
+            "widowed": 0.035404
+          },
+          "age_40_44": {
+            "never_married": 0.0493,
+            "married": 0.8608,
+            "separated_divorced": 0.0286,
+            "widowed": 0.0613
+          },
+          "age_45_49": {
+            "never_married": 0.0423,
+            "married": 0.8403,
+            "separated_divorced": 0.023,
+            "widowed": 0.0944
+          },
+          "age_50_54": {
+            "never_married": 0.0415,
+            "married": 0.7884,
+            "separated_divorced": 0.0229,
+            "widowed": 0.1472
+          },
+          "age_55_59": {
+            "never_married": 0.047,
+            "married": 0.7154,
+            "separated_divorced": 0.0193,
+            "widowed": 0.2183
+          },
+          "age_60_64": {
+            "never_married": 0.0425,
+            "married": 0.6275,
+            "separated_divorced": 0.0166,
+            "widowed": 0.3134
+          },
+          "age_65_plus": {
+            "never_married": 0.036973,
+            "married": 0.41715,
+            "separated_divorced": 0.010264,
+            "widowed": 0.535614
+          }
+        },
+        "male": {
+          "age_15_19": {
+            "never_married": 0.9745,
+            "married": 0.0245,
+            "separated_divorced": 0.0006,
+            "widowed": 0.0004
+          },
+          "age_20_24": {
+            "never_married": 0.7597,
+            "married": 0.2366,
+            "separated_divorced": 0.0028,
+            "widowed": 0.0009
+          },
+          "age_25_29": {
+            "never_married": 0.377962,
+            "married": 0.614039,
+            "separated_divorced": 0.006199,
+            "widowed": 0.0018
+          },
+          "age_30_34": {
+            "never_married": 0.1514,
+            "married": 0.8356,
+            "separated_divorced": 0.0096,
+            "widowed": 0.0034
+          },
+          "age_35_39": {
+            "never_married": 0.0813,
+            "married": 0.9033,
+            "separated_divorced": 0.0094,
+            "widowed": 0.006
+          },
+          "age_40_44": {
+            "never_married": 0.0563,
+            "married": 0.92,
+            "separated_divorced": 0.0123,
+            "widowed": 0.0114
+          },
+          "age_45_49": {
+            "never_married": 0.0459,
+            "married": 0.9176,
+            "separated_divorced": 0.0151,
+            "widowed": 0.0214
+          },
+          "age_50_54": {
+            "never_married": 0.05,
+            "married": 0.9064,
+            "separated_divorced": 0.0147,
+            "widowed": 0.0289
+          },
+          "age_55_59": {
+            "never_married": 0.05,
+            "married": 0.8838,
+            "separated_divorced": 0.0133,
+            "widowed": 0.0529
+          },
+          "age_60_64": {
+            "never_married": 0.043896,
+            "married": 0.850715,
+            "separated_divorced": 0.016498,
+            "widowed": 0.088891
+          },
+          "age_65_plus": {
+            "never_married": 0.05163,
+            "married": 0.74169,
+            "separated_divorced": 0.0168,
+            "widowed": 0.18988
+          }
+        }
       },
       "description": {
-        "en": "Choose a marital status. Ages under 15 are never married. The schedule is global; only the age weights come from this country.",
-        "tr": "Bir medeni durum seç. 15 yaş altı hiç evlenmemiş sayılır. Takvim küreseldir; yalnızca yaş ağırlıkları bu ülkeye aittir."
-      }
+        "en": "Marital status in this country, by age and sex. Ages under 15 are never married. Consensual unions are not counted as married.",
+        "tr": "Bu ülkenin yaşa ve cinsiyete göre medeni durumu. 15 yaş altı hiç evlenmemiş sayılır. Birlikte yaşama evli sayılmaz."
+      },
+      "year": 1999
     },
     {
       "id": "smoker_status",
@@ -658,5 +863,5 @@
       ]
     }
   ],
-  "version": "d1b50813cff5"
+  "version": "b61d06103db4"
 }

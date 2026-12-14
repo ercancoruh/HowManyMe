@@ -42,7 +42,7 @@ export const enDictionary: Dictionary = {
     "Each selected probability is widened by about 15% on either side, then compounded. This is not a confidence interval.",
   assumptionsTitle: "How this is calculated",
   assumptionsBody:
-    "Selected probabilities are multiplied, then raised to {alpha}. An exponent below 1 makes a probability below 1 larger, which offsets traits that tend to occur together. The baseline is the population of {country} (population year {year}). When age is selected, smoking, education, height, alcohol, and marital status use that age. A phone operating system is a share of devices and is left out of the count.",
+    "Selected probabilities are multiplied, then raised to {alpha}. An exponent below 1 makes a probability below 1 larger, which offsets traits that tend to occur together. The baseline is the population of {country} (population year {year}). When age is selected, smoking, education, height, and alcohol use that age. Marital status uses that age, and sex when this country has a schedule. A phone operating system is a share of devices and is left out of the count.",
   countryStepTitle: "First question: Country",
   countryStepBody:
     "The estimate uses this country's population. Later questions use that country's probabilities.",

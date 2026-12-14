@@ -124,6 +124,53 @@ function parseProbabilityMap(
   return parsed
 }
 
+const MARITAL_VALUE_IDS = [
+  "never_married",
+  "married",
+  "separated_divorced",
+  "widowed",
+] as const
+
+const MARITAL_AGE_IDS = [
+  "age_15_19",
+  "age_20_24",
+  "age_25_29",
+  "age_30_34",
+  "age_35_39",
+  "age_40_44",
+  "age_45_49",
+  "age_50_54",
+  "age_55_59",
+  "age_60_64",
+  "age_65_plus",
+] as const
+
+function parseMaritalSchedule(
+  raw: unknown,
+  context: string
+): Record<string, Record<string, number>> | undefined {
+  if (raw === undefined) return undefined
+  if (!isObject(raw)) {
+    throw new Error(`${context} must be an object of age rows`)
+  }
+  const parsed: Record<string, Record<string, number>> = {}
+  for (const ageId of MARITAL_AGE_IDS) {
+    const row = raw[ageId]
+    if (!isObject(row)) {
+      throw new Error(`${context}.${ageId} must be an object`)
+    }
+    const probabilities: Record<string, number> = {}
+    for (const valueId of MARITAL_VALUE_IDS) {
+      probabilities[valueId] = assertProbability(
+        row[valueId],
+        `${context}.${ageId}.${valueId}`
+      )
+    }
+    parsed[ageId] = probabilities
+  }
+  return parsed
+}
+
 function parseConditioning(
   raw: unknown,
   attributeId: string
@@ -139,7 +186,12 @@ function parseConditioning(
     const maleMean = typeof raw.maleMean === "number" ? raw.maleMean : undefined
     return { kind: "height_curve", femaleMean, maleMean }
   }
-  if (raw.kind === "marital_schedule") return { kind: "marital_schedule" }
+  if (raw.kind === "marital_schedule") {
+    const byAge = parseMaritalSchedule(raw.byAge, `${context}.byAge`)
+    const female = parseMaritalSchedule(raw.female, `${context}.female`)
+    const male = parseMaritalSchedule(raw.male, `${context}.male`)
+    return { kind: "marital_schedule", byAge, female, male }
+  }
   if (raw.kind === "adult_only") {
     if (typeof raw.childValueId !== "string" || raw.childValueId.length === 0) {
       throw new Error(`${context}.childValueId must be a non-empty string`)

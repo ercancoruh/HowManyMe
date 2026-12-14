@@ -49,7 +49,7 @@ Committed inputs live under `src/data/sources/` (see `sources.lock.json` for URL
 - **`smoker_status`**: WHO GHO age-standardized current tobacco smoking, both sexes, from age 15. Countries without that series are not asked. Former versus never, among people who are not current smokers, is one global ratio. Younger ages are never smoked.
 - **`alcohol_status`**: Never is the WHO past-12-month abstainer share. Liters per adult split only the drinking share, and that split is a formula. Recorded liters of zero are counted as never. Countries without an abstainer series are not asked.
 - **`education_level`**: World Bank attainment is the 25+ mix. Younger ages keep only levels that can be completed by that age, renormalized from the country's 25+ mix.
-- **`marital_status`**: a global age schedule, not a country census. Ages under 15 are never married. The country's age structure weights the stored share, so this trait is included in the count.
+- **`marital_status`**: United Nations World Marriage Data 2019, by age and sex, only when never-married, married, widowed, and divorced or separated already sum to about 100. Consensual unions are not folded into married. Ages under 15 are never married. Countries without that series are not asked.
 - **Other traits**: Country series and short citations are applied in `scripts/build-attributes.mts`. Blood type, eye color, hair color, and diet come from `measured_traits.json` where a source was opened. Pet ownership has no open exclusive distribution, so the question is omitted. Education uses one UIS year and does not invent a missing rung. Adult height uses the NCD-RisC country mean from the OWID CSVs.
 
 Regenerate datasets after editing sources or the script:

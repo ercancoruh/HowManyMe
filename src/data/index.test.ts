@@ -33,6 +33,9 @@ describe("country datasets", () => {
     expect(sex?.values.find((value) => value.id === "female")?.p).toBeCloseTo(
       0.4962
     )
+    expect(
+      vatican.attributes.some((attribute) => attribute.id === "marital_status")
+    ).toBe(false)
   })
 
   it("returns fallback dataset for unknown country code", async () => {
@@ -70,6 +73,21 @@ describe("country datasets", () => {
     expect(education?.conditioning?.kind).toBe("attainment_25")
     expect(height?.conditioning?.kind).toBe("height_curve")
     expect(marital?.conditioning?.kind).toBe("marital_schedule")
+    expect(marital?.year).toBe(2014)
+    expect(marital?.source ?? "").toContain("World Marriage Data")
+    if (marital?.conditioning?.kind === "marital_schedule") {
+      expect(marital.conditioning.female?.age_30_34?.married).toBeCloseTo(
+        0.872887,
+        5
+      )
+      expect(marital.conditioning.male?.age_30_34?.married).toBeCloseTo(
+        0.7946,
+        4
+      )
+      const both = marital.conditioning.byAge?.age_30_34?.married ?? 0
+      expect(both).toBeGreaterThan(0.7946)
+      expect(both).toBeLessThan(0.872887)
+    }
 
     const shares =
       age?.values.map((value) => ({ id: value.id, p: value.p })) ?? []
@@ -212,5 +230,9 @@ describe("country datasets", () => {
     }
     expect(indiaSmoking?.label.tr).toBe("Sigara")
     expect(saudiAlcohol?.values.map((value) => value.id)).toEqual(["never"])
+    const brazil = await loadDatasetForCountry("brazil")
+    expect(
+      brazil.attributes.some((attribute) => attribute.id === "marital_status")
+    ).toBe(false)
   })
 })

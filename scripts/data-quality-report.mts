@@ -31,6 +31,7 @@ const SOURCE_RULES: Record<string, RegExp[]> = {
   religion: [/Pew/i, /OWID/i],
   mobile_os: [/StatCounter/i, /country-level/i],
   education_level: [/UNESCO/i, /World Bank WDI/i],
+  marital_status: [/World Marriage Data/i],
 }
 
 const TRAITS = [

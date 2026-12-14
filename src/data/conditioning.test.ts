@@ -118,6 +118,74 @@ describe("age conditioning", () => {
       )
     ).toBeCloseTo(0.68)
 
+    const countrySchedule: AttributeConditioning = {
+      kind: "marital_schedule",
+      byAge: {
+        age_30_34: {
+          never_married: 0.2,
+          married: 0.8,
+          separated_divorced: 0,
+          widowed: 0,
+        },
+      },
+      female: {
+        age_30_34: {
+          never_married: 0.12,
+          married: 0.88,
+          separated_divorced: 0,
+          widowed: 0,
+        },
+      },
+      male: {
+        age_30_34: {
+          never_married: 0.28,
+          married: 0.72,
+          separated_divorced: 0,
+          widowed: 0,
+        },
+      },
+    }
+    expect(
+      conditionalValueProbability(
+        countrySchedule,
+        "married",
+        { age_band: "age_5_9", sex: "female" },
+        undefined
+      )
+    ).toBe(0)
+    expect(
+      conditionalValueProbability(
+        countrySchedule,
+        "married",
+        { age_band: "age_30_34", sex: "female" },
+        undefined
+      )
+    ).toBeCloseTo(0.88)
+    expect(
+      conditionalValueProbability(
+        countrySchedule,
+        "married",
+        { age_band: "age_30_34", sex: "male" },
+        undefined
+      )
+    ).toBeCloseTo(0.72)
+    expect(
+      conditionalValueProbability(
+        countrySchedule,
+        "married",
+        { age_band: "age_30_34" },
+        undefined
+      )
+    ).toBeCloseTo(0.8)
+    expect(
+      conditionalValueProbability(
+        countrySchedule,
+        "married",
+        { age_band: "age_40_44", sex: "female" },
+        undefined
+      )
+    ).toBeUndefined()
+
     const under120 = conditionalValueProbability(
       height,
       "under_120",

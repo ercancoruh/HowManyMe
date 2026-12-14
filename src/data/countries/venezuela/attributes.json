@@ -412,56 +412,6 @@
       }
     },
     {
-      "id": "marital_status",
-      "label": {
-        "en": "Marital status",
-        "tr": "Medeni durum"
-      },
-      "source": "Global age schedule, not a country census. Ages under 15 are never married; marriage, separation, and widowhood rise with age. The country's age structure weights the marginal.",
-      "optional": true,
-      "values": [
-        {
-          "id": "never_married",
-          "label": {
-            "en": "Never married",
-            "tr": "Hiç evlenmemiş"
-          },
-          "p": 0.48025690180634845
-        },
-        {
-          "id": "married",
-          "label": {
-            "en": "Married",
-            "tr": "Evli"
-          },
-          "p": 0.38420425611214815
-        },
-        {
-          "id": "separated_divorced",
-          "label": {
-            "en": "Separated/Divorced",
-            "tr": "Ayrı/Boşanmış"
-          },
-          "p": 0.06735916431067164
-        },
-        {
-          "id": "widowed",
-          "label": {
-            "en": "Widowed",
-            "tr": "Dul"
-          },
-          "p": 0.06817967777083178
-        }
-      ],
-      "conditioning": {
-        "kind": "marital_schedule"
-      },
-      "description": {
-        "en": "Choose a marital status. Ages under 15 are never married. The schedule is global; only the age weights come from this country.",
-        "tr": "Bir medeni durum seç. 15 yaş altı hiç evlenmemiş sayılır. Takvim küreseldir; yalnızca yaş ağırlıkları bu ülkeye aittir."
-      }
-    },
-    {
       "id": "alcohol_status",
       "label": {
         "en": "Alcohol use",
@@ -626,5 +576,5 @@
       ]
     }
   ],
-  "version": "58ca271ef546"
+  "version": "573083f53903"
 }

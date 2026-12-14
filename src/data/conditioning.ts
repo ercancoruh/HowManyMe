@@ -6,7 +6,13 @@ export type AttributeConditioning =
     }
   | { kind: "attainment_25"; adult: Record<string, number> }
   | { kind: "height_curve"; femaleMean?: number; maleMean?: number }
-  | { kind: "marital_schedule" }
+  | {
+      kind: "marital_schedule"
+      /** Both-sex schedule. Present only for a country with a complete census or survey. */
+      byAge?: Record<string, Record<string, number>>
+      female?: Record<string, Record<string, number>>
+      male?: Record<string, Record<string, number>>
+    }
 
 export type AgeShare = { id: string; p: number }
 
@@ -297,8 +303,16 @@ export function conditionalValueProbability(
 
   if (conditioning.kind === "marital_schedule") {
     const ageId = answers.age_band
-    if (!ageId) return undefined
-    const row = MARITAL_BY_AGE[ageId]
+    if (!ageId || !isKnownAge(ageId)) return undefined
+    if (CHILD_AGES.has(ageId)) return valueId === "never_married" ? 1 : 0
+    const hasCountry = Boolean(
+      conditioning.byAge || conditioning.female || conditioning.male
+    )
+    let row: Record<string, number> | undefined
+    if (answers.sex === "female") row = conditioning.female?.[ageId]
+    else if (answers.sex === "male") row = conditioning.male?.[ageId]
+    if (!row) row = conditioning.byAge?.[ageId]
+    if (!row && !hasCountry) row = MARITAL_BY_AGE[ageId]
     if (!row) return undefined
     return shareOf(row, valueId)
   }

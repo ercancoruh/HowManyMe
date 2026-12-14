@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-14",
   "files": [
     {
       "path": "world_bank_population_2023_snapshot.json",
@@ -48,6 +48,12 @@
       "sha256": "0b470d9e37e87daed569fdbc0f2fa81c84e4ee6775e3ee7ef61031cdbed2f3fd",
       "url": "https://ghoapi.azureedge.net/api/M_Est_smk_curr_std?$filter=SpatialDimType%20eq%20%27COUNTRY%27%20and%20Dim1%20eq%20%27SEX_BTSX%27",
       "description": "WHO GHO M_Est_smk_curr_std, age-standardized current tobacco smoking, both sexes. Latest year at or before 2026 for each ISO3 code. Smokeless tobacco is not included."
+    },
+    {
+      "path": "un_marital_by_age.json",
+      "sha256": "d2948b77eb374eb3d113cb378bf73d708e9ae919576c7a351f0493c58904152b",
+      "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2019_wmd_marital_status.xlsx",
+      "description": "United Nations DESA Population Division, World Marriage Data 2019, sheet MARITAL_STATUS_BY_AGE. Latest standard five-year schedule through 2018 for each ISO3 code, both sexes required. Consensual unions are not added to married. 65+ is weighted with World Bank 2023 age-sex population."
     }
   ],
   "references": [
@@ -70,6 +76,11 @@
       "topic": "education",
       "citation": "UNESCO UIS / World Bank education attainment aggregates (ISCED-oriented, global rough mix).",
       "url": "https://uis.unesco.org/"
+    },
+    {
+      "topic": "marital_status",
+      "citation": "United Nations, Department of Economic and Social Affairs, Population Division (2019). World Marriage Data 2019. Marital status by age and sex. A country is included only when never married, married, widowed, and divorced or separated already sum to about 100.",
+      "url": "https://www.un.org/development/desa/pd/data/world-marriage-data"
     },
     {
       "topic": "height",

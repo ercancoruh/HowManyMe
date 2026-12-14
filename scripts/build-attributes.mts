@@ -28,6 +28,7 @@ const heightMenPath = join(sourcesDir, "owid_height_men.csv")
 const heightWomenPath = join(sourcesDir, "owid_height_women.csv")
 const whoAlcoholPath = join(sourcesDir, "who_alcohol_abstainers_12m.json")
 const whoSmokingPath = join(sourcesDir, "who_smoking_current.json")
+const maritalPath = join(sourcesDir, "un_marital_by_age.json")
 const owidReligiousAnyPath = join(sourcesDir, "owid_religious_composition.csv")
 const owidReligiousChristiansPath = join(sourcesDir, "owid_religion_christians.csv")
 const owidReligiousMuslimsPath = join(sourcesDir, "owid_religion_muslims.csv")
@@ -279,7 +280,14 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
 
   const marital = attrs.find((attribute) => attribute.id === "marital_status")
   if (marital) {
-    const conditioning: AttributeConditioning = { kind: "marital_schedule" }
+    const previous = marital.conditioning
+    const byAge = previous?.kind === "marital_schedule" ? previous.byAge : undefined
+    const female = previous?.kind === "marital_schedule" ? previous.female : undefined
+    const male = previous?.kind === "marital_schedule" ? previous.male : undefined
+    const hasCountry = Boolean(byAge && female && male)
+    const conditioning: AttributeConditioning = hasCountry
+      ? { kind: "marital_schedule", byAge, female, male }
+      : { kind: "marital_schedule" }
     marital.conditioning = conditioning
     assignMarginal(
       marital.values,
@@ -289,12 +297,23 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
         shares,
       ),
     )
-    marital.source =
-      "Global age schedule, not a country census. Ages under 15 are never married; marriage, separation, and widowhood rise with age. The country's age structure weights the marginal."
-    delete marital.year
-    marital.description = {
-      en: "Choose a marital status. Ages under 15 are never married. The schedule is global; only the age weights come from this country.",
-      tr: "Bir medeni durum seç. 15 yaş altı hiç evlenmemiş sayılır. Takvim küreseldir; yalnızca yaş ağırlıkları bu ülkeye aittir.",
+    if (hasCountry) {
+      marital.source = withSentence(
+        marital.source,
+        "Ages under 15 are counted as never married. Consensual unions are not included in married",
+      )
+      marital.description = {
+        en: "Marital status in this country, by age and sex. Ages under 15 are never married. Consensual unions are not counted as married.",
+        tr: "Bu ülkenin yaşa ve cinsiyete göre medeni durumu. 15 yaş altı hiç evlenmemiş sayılır. Birlikte yaşama evli sayılmaz.",
+      }
+    } else {
+      marital.source =
+        "Global age schedule, not a country census. Ages under 15 are never married; marriage, separation, and widowhood rise with age. The country's age structure weights the marginal."
+      delete marital.year
+      marital.description = {
+        en: "Choose a marital status. Ages under 15 are never married. The schedule is global; only the age weights come from this country.",
+        tr: "Bir medeni durum seç. 15 yaş altı hiç evlenmemiş sayılır. Takvim küreseldir; yalnızca yaş ağırlıkları bu ülkeye aittir.",
+      }
     }
   }
 }
@@ -457,8 +476,9 @@ function literaturePatches(): Record<
       ],
     },
     marital_status: {
-      source: "UN demographic yearbook / DHS-style aggregates (rough global mix)",
-      year: 2022,
+      source:
+        "Label list only. A country file includes marital status only when un_marital_by_age.json has a complete four-way schedule. These shares are not a world estimate.",
+      year: 2019,
       values: [
         { id: "never_married", p: 0.36 },
         { id: "married", p: 0.46 },
@@ -876,6 +896,20 @@ function applyAlcoholFromAbstainers(
   return next
 }
 
+type MaritalCountry = {
+  year: number
+  byAge: Record<string, Record<string, number>>
+  female: Record<string, Record<string, number>>
+  male: Record<string, Record<string, number>>
+}
+
+function loadMaritalSchedules(): Map<string, MaritalCountry> {
+  const raw = JSON.parse(readFileSync(maritalPath, "utf8")) as {
+    countries: Record<string, MaritalCountry>
+  }
+  return new Map(Object.entries(raw.countries))
+}
+
 function loadWhoCountryLatest(filePath: string): Map<string, { year: number; value: number }> {
   const raw = JSON.parse(readFileSync(filePath, "utf8")) as {
     countries: Record<string, { year: number; value: number }>
@@ -965,6 +999,7 @@ async function buildCountryDatasets(
   const wbAlcohol = await fetchWorldBankIndicatorLatest(WB_ALCOHOL_PER_CAPITA)
   const whoAbstainers = loadWhoCountryLatest(whoAlcoholPath)
   const whoSmoking = loadWhoCountryLatest(whoSmokingPath)
+  const maritalSchedules = loadMaritalSchedules()
   const eduSeries = {
     primary: await fetchWorldBankIndicatorSeries(WB_EDU_PRIMARY_PLUS),
     lower: await fetchWorldBankIndicatorSeries(WB_EDU_LOWER_SEC_PLUS),
@@ -1177,6 +1212,22 @@ async function buildCountryDatasets(
     if (heightAttr && men && women) {
       heightAttr.conditioning = { kind: "height_curve", femaleMean: women.value, maleMean: men.value }
       heightAttr.year = Math.min(men.year, women.year)
+    }
+
+    const maritalSchedule = maritalSchedules.get(facts.iso3)
+    const maritalAttr = attrs.find((attribute) => attribute.id === "marital_status")
+    if (maritalAttr && maritalSchedule) {
+      maritalAttr.conditioning = {
+        kind: "marital_schedule",
+        byAge: maritalSchedule.byAge,
+        female: maritalSchedule.female,
+        male: maritalSchedule.male,
+      }
+      maritalAttr.year = maritalSchedule.year
+      maritalAttr.source = `United Nations, DESA Population Division, World Marriage Data 2019, marital status by age and sex (${maritalSchedule.year}).`
+      coverageScore += 0.1
+    } else {
+      removeAttribute(attrs, "marital_status")
     }
 
     for (const traitId of ["blood_type", "eye_color", "hair_color", "diet_type", "pet_ownership"]) {
