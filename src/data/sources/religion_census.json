@@ -1,0 +1,15 @@
+{
+  "source": "National censuses with a published religious-affiliation distribution. People who did not answer are left out of the denominator. This file fills countries that have no Pew series.",
+  "countries": {
+    "liechtenstein": {
+      "year": 2020,
+      "source": "Amt für Statistik Liechtenstein, Volkszählung 2020 (Bevölkerungsstruktur 2020, CC BY 4.0). Counts among residents: Roman Catholic 27,179, Protestant 3,155, and Christian Orthodox 578 are Christian; Islam 2,356; other religions 483; no affiliation 3,751. No answer (1,553 of 39,055) is left out.",
+      "counts": {
+        "christianity": 30912,
+        "islam": 2356,
+        "unaffiliated": 3751,
+        "other_religion": 483
+      }
+    }
+  }
+}

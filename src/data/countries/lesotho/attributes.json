@@ -408,7 +408,7 @@
             "en": "Never married",
             "tr": "Hiç evlenmemiş"
           },
-          "p": 0.5764743186765364
+          "p": 0.5764743186765363
         },
         {
           "id": "married",
@@ -416,7 +416,7 @@
             "en": "Married",
             "tr": "Evli"
           },
-          "p": 0.3153697651817917
+          "p": 0.31536976518179166
         },
         {
           "id": "separated_divorced",
@@ -424,7 +424,7 @@
             "en": "Separated/Divorced",
             "tr": "Ayrı/Boşanmış"
           },
-          "p": 0.03526792790873021
+          "p": 0.0352679279087302
         },
         {
           "id": "widowed",
@@ -432,7 +432,7 @@
             "en": "Widowed",
             "tr": "Dul"
           },
-          "p": 0.07288798823294176
+          "p": 0.07288798823294175
         }
       ],
       "conditioning": {
@@ -853,5 +853,5 @@
       ]
     }
   ],
-  "version": "4dcba9b8fed6"
+  "version": "efe0b037e3f0"
 }

@@ -30,6 +30,7 @@ const whoAlcoholPath = join(sourcesDir, "who_alcohol_abstainers_12m.json")
 const whoFormerPath = join(sourcesDir, "who_alcohol_former.json")
 const whoSmokingPath = join(sourcesDir, "who_smoking_current.json")
 const maritalPath = join(sourcesDir, "un_marital_by_age.json")
+const religionCensusPath = join(sourcesDir, "religion_census.json")
 const owidReligiousAnyPath = join(sourcesDir, "owid_religious_composition.csv")
 const owidReligiousChristiansPath = join(sourcesDir, "owid_religion_christians.csv")
 const owidReligiousMuslimsPath = join(sourcesDir, "owid_religion_muslims.csv")
@@ -303,15 +304,25 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
         shares,
       ),
     )
+    marital.values = dropZeroValues(marital.values)
+    normalizeValuesList(marital.values)
     if (hasCountry) {
+      const separatesUnion = marital.values.some((value) => value.id === "consensual_union")
       marital.source = withSentence(
         marital.source,
-        "Ages under 15 are counted as never married. Consensual unions are not included in married",
+        separatesUnion
+          ? "Ages under 15 are counted as never married. Living together is a separate answer and is not included in married"
+          : "Ages under 15 are counted as never married. Consensual unions are not included in married",
       )
-      marital.description = {
-        en: "Marital status in this country, by age and sex. Ages under 15 are never married. Consensual unions are not counted as married.",
-        tr: "Bu ülkenin yaşa ve cinsiyete göre medeni durumu. 15 yaş altı hiç evlenmemiş sayılır. Birlikte yaşama evli sayılmaz.",
-      }
+      marital.description = separatesUnion
+        ? {
+            en: "Marital status in this country, by age and sex. Ages under 15 are never married. Living together is separate from married.",
+            tr: "Bu ülkenin yaşa ve cinsiyete göre medeni durumu. 15 yaş altı hiç evlenmemiş sayılır. Birlikte yaşama evlilikten ayrıdır.",
+          }
+        : {
+            en: "Marital status in this country, by age and sex. Ages under 15 are never married. Consensual unions are not counted as married.",
+            tr: "Bu ülkenin yaşa ve cinsiyete göre medeni durumu. 15 yaş altı hiç evlenmemiş sayılır. Birlikte yaşama evli sayılmaz.",
+          }
     } else {
       marital.source =
         "Global age schedule, not a country census. Ages under 15 are never married; marriage, separation, and widowhood rise with age. The country's age structure weights the marginal."
@@ -881,6 +892,25 @@ type MaritalCountry = {
   male: Record<string, Record<string, number>>
 }
 
+function scheduleUsesConsensual(schedule: MaritalCountry): boolean {
+  return [schedule.byAge, schedule.female, schedule.male].some((block) =>
+    Object.values(block).some((row) => (row.consensual_union ?? 0) > 0),
+  )
+}
+
+type ReligionCensusCountry = {
+  year: number
+  source: string
+  counts: Record<string, number>
+}
+
+function loadReligionCensus(): Map<string, ReligionCensusCountry> {
+  const raw = JSON.parse(readFileSync(religionCensusPath, "utf8")) as {
+    countries: Record<string, ReligionCensusCountry>
+  }
+  return new Map(Object.entries(raw.countries))
+}
+
 function loadMaritalSchedules(): Map<string, MaritalCountry> {
   const raw = JSON.parse(readFileSync(maritalPath, "utf8")) as {
     countries: Record<string, MaritalCountry>
@@ -978,6 +1008,7 @@ async function buildCountryDatasets(
   const whoFormer = loadWhoCountryLatest(whoFormerPath)
   const whoSmoking = loadWhoCountryLatest(whoSmokingPath)
   const maritalSchedules = loadMaritalSchedules()
+  const religionCensus = loadReligionCensus()
   const eduSeries = {
     primary: await fetchWorldBankIndicatorSeries(WB_EDU_PRIMARY_PLUS),
     lower: await fetchWorldBankIndicatorSeries(WB_EDU_LOWER_SEC_PLUS),
@@ -1137,6 +1168,22 @@ async function buildCountryDatasets(
         judaism.year,
       )
       coverageScore += 0.15
+    } else if (religionAttr && religionCensus.has(country.id)) {
+      const census = religionCensus.get(country.id) as ReligionCensusCountry
+      const total = Object.values(census.counts).reduce((sum, count) => sum + count, 0)
+      if (total <= 0) throw new Error(`Religion census for ${country.id} has no counts`)
+      for (const value of religionAttr.values) {
+        value.p = (census.counts[value.id] ?? 0) / total
+      }
+      religionAttr.values = dropZeroValues(religionAttr.values)
+      normalizeValuesList(religionAttr.values)
+      religionAttr.source = census.source
+      religionAttr.year = census.year
+      religionAttr.description = {
+        en: "Religious affiliation in this census. People who did not answer are left out. Faiths the census did not publish separately stay in other religions.",
+        tr: "Bu sayımdaki din aidiyeti. Yanıt vermeyenler dışarıda. Sayımın ayrı yayımlamadığı inançlar diğer dinlerde kalır.",
+      }
+      coverageScore += 0.15
     } else {
       removeAttribute(attrs, "religion")
     }
@@ -1194,6 +1241,17 @@ async function buildCountryDatasets(
     const maritalSchedule = maritalSchedules.get(facts.iso3)
     const maritalAttr = attrs.find((attribute) => attribute.id === "marital_status")
     if (maritalAttr && maritalSchedule) {
+      if (
+        scheduleUsesConsensual(maritalSchedule) &&
+        !maritalAttr.values.some((value) => value.id === "consensual_union")
+      ) {
+        const marriedIndex = maritalAttr.values.findIndex((value) => value.id === "married")
+        maritalAttr.values.splice(Math.max(0, marriedIndex + 1), 0, {
+          id: "consensual_union",
+          label: { en: "Living together", tr: "Birlikte yaşıyor" },
+          p: 0,
+        })
+      }
       maritalAttr.conditioning = {
         kind: "marital_schedule",
         byAge: maritalSchedule.byAge,

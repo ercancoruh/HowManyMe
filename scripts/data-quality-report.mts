@@ -28,7 +28,7 @@ const SOURCE_RULES: Record<string, RegExp[]> = {
   sex: [/World Bank WDI/i],
   smoker_status: [/WHO GHO/i],
   alcohol_status: [/WHO GHO/i],
-  religion: [/Pew/i, /OWID/i],
+  religion: [/Pew|Volkszählung/i],
   mobile_os: [/StatCounter/i, /country-level/i],
   education_level: [/UNESCO/i, /World Bank WDI/i],
   marital_status: [/World Marriage Data/i],

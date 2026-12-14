@@ -254,8 +254,35 @@ describe("country datasets", () => {
       "never",
     ])
     const brazil = await loadDatasetForCountry("brazil")
+    const brazilMarital = brazil.attributes.find(
+      (attribute) => attribute.id === "marital_status"
+    )
+    expect(brazilMarital?.year).toBe(2010)
+    expect(brazilMarital?.values.map((value) => value.id)).toContain(
+      "consensual_union"
+    )
     expect(
-      brazil.attributes.some((attribute) => attribute.id === "marital_status")
-    ).toBe(false)
+      brazilMarital?.values.find((value) => value.id === "consensual_union")
+        ?.label.tr
+    ).toBe("Birlikte yaşıyor")
+    if (brazilMarital?.conditioning?.kind === "marital_schedule") {
+      expect(brazilMarital.conditioning.female?.age_30_34?.married).toBeCloseTo(
+        0.4004,
+        4
+      )
+      expect(
+        brazilMarital.conditioning.female?.age_30_34?.consensual_union
+      ).toBeCloseTo(0.3035, 4)
+    }
+    const liechtenstein = await loadDatasetForCountry("liechtenstein")
+    const liechtensteinReligion = liechtenstein.attributes.find(
+      (attribute) => attribute.id === "religion"
+    )
+    expect(liechtensteinReligion?.year).toBe(2020)
+    expect(liechtensteinReligion?.source ?? "").toContain("Volkszählung 2020")
+    expect(
+      liechtensteinReligion?.values.find((value) => value.id === "christianity")
+        ?.p
+    ).toBeCloseTo(30912 / 37502, 4)
   })
 })

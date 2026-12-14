@@ -4,9 +4,12 @@ Reads the official workbook from a local path (downloaded separately; it is not
 committed) and writes src/data/sources/un_marital_by_age.json.
 
 A country is included only when the latest year has both sexes, standard
-five-year ages from 15–19 through 60–64, a 65+ group, and a four-way marital
-distribution that already sums near 100. Consensual unions are not added to
-married. Missing pieces are not filled from another country or from a world mix.
+five-year ages from 15–19 through 60–64, a 65+ group, and a marital
+distribution that already sums near 100. Legal marriage stays "Married" only.
+"Consensual union" or "Living together" is its own answer when the source
+published exactly one of those labels. Combined labels such as "Married or in
+consensual union" are skipped, because they cannot be split. Missing pieces
+are not filled from another country or from a world mix.
 
 65+ and the both-sex row are weighted with World Bank 2023 population counts.
 """
@@ -142,7 +145,33 @@ def load_weights(iso3_to_iso2: dict[str, str]) -> dict[str, dict[str, tuple[floa
     return weights
 
 
+SHARE_KEYS = ("never_married", "married", "consensual_union", "separated_divorced", "widowed")
+KNOWN_STATUSES = {
+    "Never married",
+    "Single",
+    "Married",
+    "Widowed",
+    "Divorced",
+    "Separated",
+    "Divorced or Separated",
+    "Consensual union",
+    "Living together",
+    "Not living together",
+}
+UNION_STATUSES = ("Consensual union", "Living together")
+COMBINED_STATUSES = (
+    "Married or Living together",
+    "Married or in consensual union",
+    "Currently not married",
+)
+
+
 def shares_from_statuses(pairs: dict[str, float]) -> dict[str, float] | None:
+    if any(status in pairs for status in COMBINED_STATUSES):
+        return None
+    unknown = [status for status in pairs if status not in KNOWN_STATUSES and not status.startswith("__")]
+    if unknown:
+        return None
     if "Never married" in pairs:
         never = pairs["Never married"]
     elif "Single" in pairs:
@@ -151,13 +180,17 @@ def shares_from_statuses(pairs: dict[str, float]) -> dict[str, float] | None:
         return None
     if "Married" not in pairs or "Widowed" not in pairs:
         return None
-    if "Divorced" in pairs or "Separated" in pairs:
-        separated = pairs.get("Divorced", 0) + pairs.get("Separated", 0)
+    union_labels = [status for status in UNION_STATUSES if status in pairs]
+    if len(union_labels) > 1:
+        return None
+    consensual = pairs[union_labels[0]] if union_labels else 0
+    if "Divorced" in pairs or "Separated" in pairs or "Not living together" in pairs:
+        separated = pairs.get("Divorced", 0) + pairs.get("Separated", 0) + pairs.get("Not living together", 0)
     elif "Divorced or Separated" in pairs:
         separated = pairs["Divorced or Separated"]
     else:
         separated = 0
-    total = never + pairs["Married"] + pairs["Widowed"] + separated
+    total = never + pairs["Married"] + pairs["Widowed"] + separated + consensual
     near_percent = 95 <= total <= 105
     near_fraction = 0.95 <= total <= 1.05
     if not near_percent and not near_fraction:
@@ -165,6 +198,7 @@ def shares_from_statuses(pairs: dict[str, float]) -> dict[str, float] | None:
     return {
         "never_married": round(never / total, 6),
         "married": round(pairs["Married"] / total, 6),
+        "consensual_union": round(consensual / total, 6),
         "separated_divorced": round(separated / total, 6),
         "widowed": round(pairs["Widowed"] / total, 6),
     }
@@ -195,7 +229,7 @@ def combine(parts: dict[str, dict[str, float]], weights: list[tuple[str, float]]
     total_weight = sum(weight for _name, weight in weights)
     if total_weight <= 0:
         return None
-    combined = {key: 0.0 for key in ("never_married", "married", "separated_divorced", "widowed")}
+    combined = {key: 0.0 for key in SHARE_KEYS}
     for name, weight in weights:
         for key in combined:
             combined[key] += parts[name][key] * weight
@@ -347,14 +381,32 @@ def main() -> None:
             }
             break
 
+    for country in countries.values():
+        blocks = (country["byAge"], country["female"], country["male"])
+        used = any(row.get("consensual_union", 0) > 0 for block in blocks for row in block.values())
+        if used:
+            continue
+        for block in blocks:
+            for row in block.values():
+                row.pop("consensual_union", None)
+
     OUT.write_text(json.dumps({"source": "UN DESA Population Division, World Marriage Data 2019", "countries": countries}, indent=2) + "\n", encoding="utf-8")
     turkey = countries.get("TUR", {})
     print("countries", len(countries))
     print("union flags", sorted(union_flags))
     print("TUR", turkey.get("year"), turkey.get("female", {}).get("age_30_34"), turkey.get("male", {}).get("age_30_34"))
-    for code in ("USA", "IND", "DEU", "SWE", "BRA", "COL", "MEX"):
+    gap = (
+        "AND", "ARG", "BHS", "BLR", "BOL", "BIH", "BRA", "COL", "CRI", "CUB", "DJI", "DOM",
+        "ECU", "SLV", "HND", "KAZ", "MEX", "FSM", "MNG", "NRU", "NIC", "PLW", "PAN", "PRY",
+        "PER", "RUS", "SOM", "TKM", "UKR", "URY", "UZB", "VUT", "VAT", "VEN",
+    )
+    for code in ("USA", "IND", "DEU", "SWE", "BRA", "COL", "MEX", "TUR"):
         row = countries.get(code)
-        print(code, None if not row else (row["year"], row["female"]["age_30_34"]["married"]))
+        female = None if not row else row["female"]["age_30_34"]
+        print(code, None if not row else (row["year"], female.get("married"), female.get("consensual_union")))
+    print("gap now included", [code for code in gap if code in countries])
+    print("gap still missing", [code for code in gap if code not in countries])
+    print("with living together", sum(1 for row in countries.values() if any(age.get("consensual_union", 0) > 0 for age in row["byAge"].values())))
 
 
 if __name__ == "__main__":

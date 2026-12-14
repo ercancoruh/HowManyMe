@@ -166,6 +166,12 @@ function parseMaritalSchedule(
         `${context}.${ageId}.${valueId}`
       )
     }
+    if ("consensual_union" in row) {
+      probabilities.consensual_union = assertProbability(
+        row.consensual_union,
+        `${context}.${ageId}.consensual_union`
+      )
+    }
     parsed[ageId] = probabilities
   }
   return parsed

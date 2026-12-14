@@ -60,7 +60,7 @@
       "en": "Antigua and Barbuda",
       "tr": "Antigua ve Barbuda"
     },
-    "datasetVersion": "73f7b373a21c",
+    "datasetVersion": "adb5b5e90fcc",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -71,7 +71,7 @@
       "en": "Argentina",
       "tr": "Arjantin"
     },
-    "datasetVersion": "3ecd84007cea",
+    "datasetVersion": "9683241e79a4",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -82,7 +82,7 @@
       "en": "Armenia",
       "tr": "Ermenistan"
     },
-    "datasetVersion": "c36ec5d57ffc",
+    "datasetVersion": "9f65bc21752e",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -104,7 +104,7 @@
       "en": "Austria",
       "tr": "Avusturya"
     },
-    "datasetVersion": "67830c444f31",
+    "datasetVersion": "041238c9dc26",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -126,7 +126,7 @@
       "en": "Bahamas",
       "tr": "Bahamalar"
     },
-    "datasetVersion": "c0f5b484f773",
+    "datasetVersion": "8a6f92e5de63",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -214,7 +214,7 @@
       "en": "Bhutan",
       "tr": "Butan"
     },
-    "datasetVersion": "b46c4320a021",
+    "datasetVersion": "2ed42eab4e34",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -225,7 +225,7 @@
       "en": "Bolivia",
       "tr": "Bolivya"
     },
-    "datasetVersion": "ac291cc620da",
+    "datasetVersion": "a9df8d3b9650",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -247,7 +247,7 @@
       "en": "Botswana",
       "tr": "Botsvana"
     },
-    "datasetVersion": "e96010c2031c",
+    "datasetVersion": "b3693bd18a53",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -258,7 +258,7 @@
       "en": "Brazil",
       "tr": "Brezilya"
     },
-    "datasetVersion": "fe377331bfc4",
+    "datasetVersion": "9ca388c3aa22",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -313,7 +313,7 @@
       "en": "Cabo Verde",
       "tr": "Yeşil Burun Adaları"
     },
-    "datasetVersion": "83f164d7b4cf",
+    "datasetVersion": "665e669ad636",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -346,7 +346,7 @@
       "en": "Canada",
       "tr": "Kanada"
     },
-    "datasetVersion": "69c4620e53fa",
+    "datasetVersion": "06ba4b63b40e",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -357,7 +357,7 @@
       "en": "Central African Republic",
       "tr": "Orta Afrika Cumhuriyeti"
     },
-    "datasetVersion": "db0fcc473011",
+    "datasetVersion": "65626206108e",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -368,7 +368,7 @@
       "en": "Chad",
       "tr": "Çad"
     },
-    "datasetVersion": "f8c4bc58c4f0",
+    "datasetVersion": "d42b33e52214",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -379,7 +379,7 @@
       "en": "Chile",
       "tr": "Şili"
     },
-    "datasetVersion": "0983966dc919",
+    "datasetVersion": "3b10f3b89d6b",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -401,7 +401,7 @@
       "en": "Colombia",
       "tr": "Kolombiya"
     },
-    "datasetVersion": "7b8886c96fff",
+    "datasetVersion": "b8b9ab1aa095",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -423,7 +423,7 @@
       "en": "Congo",
       "tr": "Kongo"
     },
-    "datasetVersion": "30468a07c22e",
+    "datasetVersion": "a26c4b596fc8",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -434,7 +434,7 @@
       "en": "Costa Rica",
       "tr": "Kosta Rika"
     },
-    "datasetVersion": "b78259c87ac6",
+    "datasetVersion": "ef3c2a8c7ab3",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -445,7 +445,7 @@
       "en": "Cote d'Ivoire",
       "tr": "Fildişi Sahili"
     },
-    "datasetVersion": "d57dbca10136",
+    "datasetVersion": "850edf60854e",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -467,7 +467,7 @@
       "en": "Cuba",
       "tr": "Küba"
     },
-    "datasetVersion": "e2637a4cd3c1",
+    "datasetVersion": "03054af4ebb0",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -478,7 +478,7 @@
       "en": "Cyprus",
       "tr": "Kıbrıs"
     },
-    "datasetVersion": "54b7245648f0",
+    "datasetVersion": "886206e3e494",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -511,7 +511,7 @@
       "en": "Denmark",
       "tr": "Danimarka"
     },
-    "datasetVersion": "5b144c7e1862",
+    "datasetVersion": "0e7945efbbdd",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -544,7 +544,7 @@
       "en": "Dominican Republic",
       "tr": "Dominik Cumhuriyeti"
     },
-    "datasetVersion": "9bcf761bc410",
+    "datasetVersion": "d41658eb6e03",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -555,7 +555,7 @@
       "en": "Ecuador",
       "tr": "Ekvador"
     },
-    "datasetVersion": "39561190c41b",
+    "datasetVersion": "1c6d0d086a03",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -566,7 +566,7 @@
       "en": "Egypt",
       "tr": "Mısır"
     },
-    "datasetVersion": "0f83462146e4",
+    "datasetVersion": "850aa3145c37",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -577,7 +577,7 @@
       "en": "El Salvador",
       "tr": "El Salvador"
     },
-    "datasetVersion": "a30c61bc825c",
+    "datasetVersion": "a501c5f875c6",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -599,7 +599,7 @@
       "en": "Eritrea",
       "tr": "Eritre"
     },
-    "datasetVersion": "ab4b161e5254",
+    "datasetVersion": "6256d0745205",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -621,7 +621,7 @@
       "en": "Eswatini",
       "tr": "Esvatini"
     },
-    "datasetVersion": "3285ba92c3f6",
+    "datasetVersion": "5b960ef2fa04",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -654,7 +654,7 @@
       "en": "Finland",
       "tr": "Finlandiya"
     },
-    "datasetVersion": "6d095090b910",
+    "datasetVersion": "8b28b4c510a5",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -665,7 +665,7 @@
       "en": "France",
       "tr": "Fransa"
     },
-    "datasetVersion": "509bb238e49f",
+    "datasetVersion": "fa120d05a965",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -709,7 +709,7 @@
       "en": "Germany",
       "tr": "Almanya"
     },
-    "datasetVersion": "ce77fd7088f7",
+    "datasetVersion": "fb4b8b6c3b25",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -720,7 +720,7 @@
       "en": "Ghana",
       "tr": "Gana"
     },
-    "datasetVersion": "0d3434d5b25d",
+    "datasetVersion": "e3ff091618b1",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -731,7 +731,7 @@
       "en": "Greece",
       "tr": "Yunanistan"
     },
-    "datasetVersion": "9f7fb2e89389",
+    "datasetVersion": "a2d12e14b222",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -753,7 +753,7 @@
       "en": "Guatemala",
       "tr": "Guatemala"
     },
-    "datasetVersion": "219b7371f8a8",
+    "datasetVersion": "15b46ab8e37d",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -764,7 +764,7 @@
       "en": "Guinea",
       "tr": "Gine"
     },
-    "datasetVersion": "ec5a10ff95dd",
+    "datasetVersion": "851164ba6251",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -808,7 +808,7 @@
       "en": "Honduras",
       "tr": "Honduras"
     },
-    "datasetVersion": "b78ad7d44e6a",
+    "datasetVersion": "5f70a107bb16",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -819,7 +819,7 @@
       "en": "Hungary",
       "tr": "Macaristan"
     },
-    "datasetVersion": "e6d5d669e786",
+    "datasetVersion": "26f9466640e5",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -830,7 +830,7 @@
       "en": "Iceland",
       "tr": "İzlanda"
     },
-    "datasetVersion": "ffaf4e30fd20",
+    "datasetVersion": "0337c59c6e40",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -841,7 +841,7 @@
       "en": "India",
       "tr": "Hindistan"
     },
-    "datasetVersion": "404f7151ec04",
+    "datasetVersion": "58a88ba80222",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -852,7 +852,7 @@
       "en": "Indonesia",
       "tr": "Endonezya"
     },
-    "datasetVersion": "ab1e95b11734",
+    "datasetVersion": "8e8c24345388",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -907,7 +907,7 @@
       "en": "Italy",
       "tr": "İtalya"
     },
-    "datasetVersion": "b133ad51c12f",
+    "datasetVersion": "6af0868dde29",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -973,7 +973,7 @@
       "en": "Kiribati",
       "tr": "Kiribati"
     },
-    "datasetVersion": "2dc9a99e8449",
+    "datasetVersion": "ce4fbe137c09",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1006,7 +1006,7 @@
       "en": "Laos",
       "tr": "Laos"
     },
-    "datasetVersion": "cb2aac875622",
+    "datasetVersion": "2e7ced53f6d4",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1017,7 +1017,7 @@
       "en": "Latvia",
       "tr": "Letonya"
     },
-    "datasetVersion": "df4253a015a2",
+    "datasetVersion": "b0ccd2622336",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1039,7 +1039,7 @@
       "en": "Lesotho",
       "tr": "Lesotho"
     },
-    "datasetVersion": "4dcba9b8fed6",
+    "datasetVersion": "efe0b037e3f0",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1050,7 +1050,7 @@
       "en": "Liberia",
       "tr": "Liberya"
     },
-    "datasetVersion": "55cf4691106c",
+    "datasetVersion": "2d13967308ff",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1072,9 +1072,9 @@
       "en": "Liechtenstein",
       "tr": "Lihtenştayn"
     },
-    "datasetVersion": "b0329cb5c3df",
+    "datasetVersion": "76464f309bbe",
     "datasetAsOfYear": 2023,
-    "sourceCoverageScore": 0.9,
+    "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
   },
   {
@@ -1094,7 +1094,7 @@
       "en": "Luxembourg",
       "tr": "Lüksemburg"
     },
-    "datasetVersion": "5d46fc782acf",
+    "datasetVersion": "dab0a4b372d1",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1138,7 +1138,7 @@
       "en": "Maldives",
       "tr": "Maldivler"
     },
-    "datasetVersion": "92168a6f3db4",
+    "datasetVersion": "30ab514c8210",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1193,7 +1193,7 @@
       "en": "Mauritius",
       "tr": "Mauritius"
     },
-    "datasetVersion": "fb74059a6ab0",
+    "datasetVersion": "613563bb6ab4",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1204,7 +1204,7 @@
       "en": "Mexico",
       "tr": "Meksika"
     },
-    "datasetVersion": "16af87921f0d",
+    "datasetVersion": "fe90748227e0",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1248,7 +1248,7 @@
       "en": "Mongolia",
       "tr": "Moğolistan"
     },
-    "datasetVersion": "a7dfd0fd31aa",
+    "datasetVersion": "801e70493047",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1281,7 +1281,7 @@
       "en": "Mozambique",
       "tr": "Mozambik"
     },
-    "datasetVersion": "c302733df865",
+    "datasetVersion": "420e84f4e919",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1325,7 +1325,7 @@
       "en": "Nepal",
       "tr": "Nepal"
     },
-    "datasetVersion": "95c2cbb1b79b",
+    "datasetVersion": "2e11c616db37",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1336,7 +1336,7 @@
       "en": "Netherlands",
       "tr": "Hollanda"
     },
-    "datasetVersion": "a14361405d12",
+    "datasetVersion": "43943cd28130",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1358,7 +1358,7 @@
       "en": "Nicaragua",
       "tr": "Nikaragua"
     },
-    "datasetVersion": "f33d874e9573",
+    "datasetVersion": "dcd79bd85482",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1369,7 +1369,7 @@
       "en": "Niger",
       "tr": "Nijer"
     },
-    "datasetVersion": "f8c6d87c36d4",
+    "datasetVersion": "a28428882edd",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1413,7 +1413,7 @@
       "en": "Norway",
       "tr": "Norveç"
     },
-    "datasetVersion": "544ec831b630",
+    "datasetVersion": "2ad76b4d1ca3",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1424,7 +1424,7 @@
       "en": "Oman",
       "tr": "Umman"
     },
-    "datasetVersion": "a267bd274c0c",
+    "datasetVersion": "537aea0daa64",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1468,7 +1468,7 @@
       "en": "Panama",
       "tr": "Panama"
     },
-    "datasetVersion": "0d21a2417267",
+    "datasetVersion": "d2b441a78ce2",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1490,7 +1490,7 @@
       "en": "Paraguay",
       "tr": "Paraguay"
     },
-    "datasetVersion": "5cfd9b61198c",
+    "datasetVersion": "4fbda02967e3",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1501,7 +1501,7 @@
       "en": "Peru",
       "tr": "Peru"
     },
-    "datasetVersion": "b3f1e8fa25c2",
+    "datasetVersion": "04c4c40c4393",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1523,7 +1523,7 @@
       "en": "Poland",
       "tr": "Polonya"
     },
-    "datasetVersion": "f99c6b06ad6e",
+    "datasetVersion": "434c0fb3e392",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1556,7 +1556,7 @@
       "en": "Romania",
       "tr": "Romanya"
     },
-    "datasetVersion": "10f1e7d1e7b2",
+    "datasetVersion": "7e19d4c0adf0",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1567,7 +1567,7 @@
       "en": "Russia",
       "tr": "Rusya"
     },
-    "datasetVersion": "8f4263d2c773",
+    "datasetVersion": "fdb4bacdd11f",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1578,7 +1578,7 @@
       "en": "Rwanda",
       "tr": "Ruanda"
     },
-    "datasetVersion": "5423db49df04",
+    "datasetVersion": "af191ae20211",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1611,7 +1611,7 @@
       "en": "Saint Vincent and the Grenadines",
       "tr": "Saint Vincent ve Grenadinler"
     },
-    "datasetVersion": "35f267416181",
+    "datasetVersion": "34691d15f31f",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1655,7 +1655,7 @@
       "en": "Saudi Arabia",
       "tr": "Suudi Arabistan"
     },
-    "datasetVersion": "7a9d383ddce7",
+    "datasetVersion": "99bbdb311434",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1677,7 +1677,7 @@
       "en": "Serbia",
       "tr": "Sırbistan"
     },
-    "datasetVersion": "15553fa8b917",
+    "datasetVersion": "3334a732d4b1",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1688,7 +1688,7 @@
       "en": "Seychelles",
       "tr": "Seyşeller"
     },
-    "datasetVersion": "b4d2bdd9a2a0",
+    "datasetVersion": "54e02deaa0a0",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1699,7 +1699,7 @@
       "en": "Sierra Leone",
       "tr": "Sierra Leone"
     },
-    "datasetVersion": "fc9ebccc8941",
+    "datasetVersion": "cb20c126cc9e",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1710,7 +1710,7 @@
       "en": "Singapore",
       "tr": "Singapur"
     },
-    "datasetVersion": "c4ce11a6965a",
+    "datasetVersion": "c2a551a1b3e7",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1721,7 +1721,7 @@
       "en": "Slovakia",
       "tr": "Slovakya"
     },
-    "datasetVersion": "288b2018e815",
+    "datasetVersion": "de8f151f05fd",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1732,7 +1732,7 @@
       "en": "Slovenia",
       "tr": "Slovenya"
     },
-    "datasetVersion": "77013b5e25ab",
+    "datasetVersion": "b6904a4deefb",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1743,7 +1743,7 @@
       "en": "Solomon Islands",
       "tr": "Solomon Adaları"
     },
-    "datasetVersion": "505c9ba01579",
+    "datasetVersion": "037756926dd2",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1787,7 +1787,7 @@
       "en": "South Sudan",
       "tr": "Güney Sudan"
     },
-    "datasetVersion": "182f570d85d4",
+    "datasetVersion": "2dc0ca56e885",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1798,7 +1798,7 @@
       "en": "Spain",
       "tr": "İspanya"
     },
-    "datasetVersion": "d6b84c75deda",
+    "datasetVersion": "0cb984966fb0",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1820,7 +1820,7 @@
       "en": "Sudan",
       "tr": "Sudan"
     },
-    "datasetVersion": "9072c3654654",
+    "datasetVersion": "fcecbca0f1dc",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1842,7 +1842,7 @@
       "en": "Sweden",
       "tr": "İsveç"
     },
-    "datasetVersion": "8b40b464f2dc",
+    "datasetVersion": "ce433a2b2a53",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1853,7 +1853,7 @@
       "en": "Switzerland",
       "tr": "İsviçre"
     },
-    "datasetVersion": "4fb66edf06d8",
+    "datasetVersion": "0828c7c7dbb8",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1886,7 +1886,7 @@
       "en": "Tanzania",
       "tr": "Tanzanya"
     },
-    "datasetVersion": "c8b948ae6f95",
+    "datasetVersion": "2da3c82f18ac",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1897,7 +1897,7 @@
       "en": "Thailand",
       "tr": "Tayland"
     },
-    "datasetVersion": "2b30a351cc2c",
+    "datasetVersion": "0d8d6a0d845f",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1919,7 +1919,7 @@
       "en": "Togo",
       "tr": "Togo"
     },
-    "datasetVersion": "32f9106c384d",
+    "datasetVersion": "d34bd316a256",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -1952,7 +1952,7 @@
       "en": "Tunisia",
       "tr": "Tunus"
     },
-    "datasetVersion": "32d8fc271629",
+    "datasetVersion": "4e9e00e50e41",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -2029,7 +2029,7 @@
       "en": "United Kingdom",
       "tr": "Birleşik Krallık"
     },
-    "datasetVersion": "551135b7aa14",
+    "datasetVersion": "7c23f31c7616",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -2051,7 +2051,7 @@
       "en": "Uruguay",
       "tr": "Uruguay"
     },
-    "datasetVersion": "6291618ed829",
+    "datasetVersion": "959a4f065c5c",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -2095,7 +2095,7 @@
       "en": "Venezuela",
       "tr": "Venezuela"
     },
-    "datasetVersion": "965ae4a37c9b",
+    "datasetVersion": "b778df8a37d9",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"
@@ -2128,7 +2128,7 @@
       "en": "Zambia",
       "tr": "Zambiya"
     },
-    "datasetVersion": "3ce9c7e7b74e",
+    "datasetVersion": "e7ebe9792b64",
     "datasetAsOfYear": 2023,
     "sourceCoverageScore": 1,
     "lastUpdated": "2026-12-14"

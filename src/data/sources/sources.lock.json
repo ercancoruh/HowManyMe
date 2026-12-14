@@ -57,9 +57,15 @@
     },
     {
       "path": "un_marital_by_age.json",
-      "sha256": "d2948b77eb374eb3d113cb378bf73d708e9ae919576c7a351f0493c58904152b",
+      "sha256": "2d80c0b0c16c0869b2156d3926ae48c729fd3ee2266571e6278cdaea73ed311b",
       "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2019_wmd_marital_status.xlsx",
-      "description": "United Nations DESA Population Division, World Marriage Data 2019, sheet MARITAL_STATUS_BY_AGE. Latest standard five-year schedule through 2018 for each ISO3 code, both sexes required. Consensual unions are not added to married. 65+ is weighted with World Bank 2023 age-sex population."
+      "description": "United Nations DESA Population Division, World Marriage Data 2019, sheet MARITAL_STATUS_BY_AGE. Latest standard five-year schedule through 2018 for each ISO3 code, both sexes required. Living together is kept separate from married when the source published it. 65+ is weighted with World Bank 2023 age-sex population."
+    },
+    {
+      "path": "religion_census.json",
+      "sha256": "99afb270706df638bbe61c8abb542949c3a16e886b5c72d0753a985256ac85af",
+      "url": "https://www.statistikportal.li/de/publikation/bevoelkerungsstruktur-2020/2020/01/v-1/p11876",
+      "description": "National census religious affiliation used where Pew has no series. Liechtenstein 2020 counts leave non-response out of the denominator."
     }
   ],
   "references": [
@@ -85,7 +91,7 @@
     },
     {
       "topic": "marital_status",
-      "citation": "United Nations, Department of Economic and Social Affairs, Population Division (2019). World Marriage Data 2019. Marital status by age and sex. A country is included only when never married, married, widowed, and divorced or separated already sum to about 100.",
+      "citation": "United Nations, Department of Economic and Social Affairs, Population Division (2019). World Marriage Data 2019. Marital status by age and sex. A country is included only when the published statuses already sum to about 100. Living together stays separate from married.",
       "url": "https://www.un.org/development/desa/pd/data/world-marriage-data"
     },
     {
