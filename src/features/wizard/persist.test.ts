@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import type { PopulationDataset } from "@/data/schema"
 import {
   WIZARD_STORAGE_KEY,
+  answersForResultLink,
   answersForShare,
   decodeShareAnswers,
   encodeShareAnswers,
@@ -87,16 +88,27 @@ describe("share links", () => {
     })
   })
 
-  it("leaves sensitive answers out of a copied link", () => {
+  it("keeps every scored answer in a result link", () => {
+    const shared = answersForResultLink(dataset, {
+      age_band: "age_30_34",
+      blood_type: "ab_neg",
+    })
+    expect(shared).toEqual({
+      age_band: "age_30_34",
+      blood_type: "ab_neg",
+    })
+    expect(encodeShareAnswers(shared)).toContain("blood_type")
+  })
+
+  it("leaves sensitive answers out of a history entry", () => {
     const shared = answersForShare(dataset, {
       age_band: "age_30_34",
       blood_type: "ab_neg",
     })
     expect(shared).toEqual({ age_band: "age_30_34" })
-    expect(encodeShareAnswers(shared)).not.toContain("blood_type")
   })
 
-  it("drops a valid sensitive answer when a link is opened", () => {
+  it("restores a valid sensitive answer when a link is opened", () => {
     const encoded = encodeShareAnswers({
       age_band: "age_30_34",
       blood_type: "ab_neg",
@@ -111,10 +123,14 @@ describe("share links", () => {
     })
     expect(resolveWizardInitialState(dataset).answers).toEqual({
       age_band: "age_30_34",
+      blood_type: "ab_neg",
     })
     expect(
-      shareHashMismatches(`#hm=${encoded}`, { age_band: "age_30_34" })
-    ).toBe(true)
+      shareHashMismatches(`#hm=${encoded}`, {
+        age_band: "age_30_34",
+        blood_type: "ab_neg",
+      })
+    ).toBe(false)
   })
 
   it("keeps sensitive answers in this page and strips them from history entries", () => {

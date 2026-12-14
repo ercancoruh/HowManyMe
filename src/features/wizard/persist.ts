@@ -62,7 +62,7 @@ export function forgetWizardStorage(): void {
   }
 }
 
-/** Sensitive traits stay out of a copied result link. */
+/** Browser history omits sensitive traits. A copied result link does not. */
 export function answersForShare(
   dataset: PopulationDataset,
   answers: UserAnswers
@@ -136,14 +136,22 @@ function knownValueAnswers(
   return known
 }
 
-function answersForDataset(
+/** Every scored answer, so opening the link shows the same count. */
+export function answersForResultLink(
   dataset: PopulationDataset,
   answers: UserAnswers
 ): UserAnswers {
   return withoutUnscoredAnswers(
     dataset.attributes,
-    answersForShare(dataset, knownValueAnswers(dataset, answers))
+    knownValueAnswers(dataset, answers)
   )
+}
+
+function answersForDataset(
+  dataset: PopulationDataset,
+  answers: UserAnswers
+): UserAnswers {
+  return answersForResultLink(dataset, answers)
 }
 
 function readLocation(): {
@@ -289,7 +297,7 @@ export function publishShareUrl(
   url.search = ""
   url.searchParams.set("country", dataset.countryCode)
   url.searchParams.set("view", "result")
-  url.hash = `hm=${encodeShareAnswers(answersForShare(dataset, answers))}`
+  url.hash = `hm=${encodeShareAnswers(answersForResultLink(dataset, answers))}`
   const state = window.history.state as WizardHistoryState | null
   const sealed = sealHistoryAnswers(dataset, answers)
   window.history.replaceState(

@@ -23,12 +23,15 @@ export const trDictionary: Dictionary = {
   restartConfirmBody: "Bu sekmedeki yanıtlar silinir.",
   restartConfirmAction: "Baştan başla",
   restartCancel: "Vazgeç",
-  shareButton: "Sonuç bağlantısını kopyala",
+  shareButton: "Sonucu paylaş",
   shareCopied: "Kopyalandı",
   shareNote:
-    "Bağlantı hassas yanıtları içermez. Adres çubuğunda durur ve sayfa isteği olarak gönderilmez.",
-  shareOmitsSensitive:
-    "Bağlantıda yok: {traits}. Bu sayfayı yenilersen bu yanıtlar düşer.",
+    "Bağlantı bu sonucu açar. Adres çubuğunda durur ve sayfa isteği olarak gönderilmez.",
+  shareDialogTitle: "Sonucu paylaş",
+  shareDialogBody:
+    "Kart bu sonucu gösterir. Bağlantı açılınca aynı sayı gelir.",
+  shareDownload: "İndir",
+  shareCopyLink: "Bağlantıyı kopyala",
   selectPrompt: "Bir seçenek seç",
   noSearchResult: "Sonuç bulunamadı.",
   resultTitle: "Tahminimiz",

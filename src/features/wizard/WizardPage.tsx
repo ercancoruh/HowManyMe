@@ -33,6 +33,7 @@ import {
 } from "@/features/estimator/estimate-notes"
 import { estimateHowManyLikeMe } from "@/features/estimator/estimate"
 import { EstimateCard } from "@/features/results/EstimateCard"
+import { ShareResultDialog } from "@/features/results/ShareResultDialog"
 import { offeredAttributeValues } from "@/features/wizard/applicable-steps"
 import { useWizardState } from "@/features/wizard/hooks/useWizardState"
 import {
@@ -273,6 +274,7 @@ function CountryWizardFlow(props: {
   const reduced = useReducedMotion()
   const wizard = useWizardState(props.dataset)
   const [restartOpen, setRestartOpen] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
   const [shareCopied, setShareCopied] = useState(false)
   const currentAnswer = wizard.answers[wizard.currentAttribute.id] ?? ""
   const offeredValues = offeredAttributeValues(
@@ -300,20 +302,6 @@ function CountryWizardFlow(props: {
     wizard.restart()
     props.onResetToCountryStep()
   }
-
-  const omittedSensitiveLabels = props.dataset.attributes
-    .filter(
-      (attribute) =>
-        attribute.sensitive === true &&
-        typeof wizard.answers[attribute.id] === "string"
-    )
-    .map((attribute) => attribute.label[language])
-  const shareOmitsSensitive =
-    omittedSensitiveLabels.length > 0
-      ? fillTemplate(t.shareOmitsSensitive, {
-          traits: omittedSensitiveLabels.join(", "),
-        })
-      : null
 
   const copyShareLink = () => {
     const url = publishShareUrl(props.dataset, wizard.answers)
@@ -435,8 +423,14 @@ function CountryWizardFlow(props: {
                     <Button variant="outline" onClick={wizard.goBack}>
                       {t.backButton}
                     </Button>
-                    <Button variant="outline" onClick={copyShareLink}>
-                      {shareCopied ? t.shareCopied : t.shareButton}
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setShareCopied(false)
+                        setShareOpen(true)
+                      }}
+                    >
+                      {t.shareButton}
                     </Button>
                     <Button onClick={() => setRestartOpen(true)}>
                       {t.restartButton}
@@ -445,15 +439,20 @@ function CountryWizardFlow(props: {
                   <p className="mt-2 text-xs text-pretty text-muted-foreground">
                     {t.shareNote}
                   </p>
-                  {shareOmitsSensitive ? (
-                    <p className="mt-1 text-xs text-pretty text-muted-foreground">
-                      {shareOmitsSensitive}
-                    </p>
-                  ) : null}
                 </div>
               </div>
             </div>
           }
+        />
+        <ShareResultDialog
+          open={shareOpen}
+          onOpenChange={setShareOpen}
+          dataset={props.dataset}
+          answers={wizard.answers}
+          result={estimate}
+          countryName={countryName}
+          copied={shareCopied}
+          onCopyLink={copyShareLink}
         />
         {restartDialog}
       </>

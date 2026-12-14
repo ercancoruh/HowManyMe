@@ -8,7 +8,7 @@ that country's population.
 
 - No backend and no database.
 - Answers stay in this tab until you leave or start over. They are not written to site storage.
-- Copying a result link puts the answers that are not marked sensitive into the address hash. Blood type, smoking, alcohol, and religion stay out of the link. The hash is not sent as a page request.
+- Copying a result link puts every answer that went into the count into the address hash, so opening it shows the same number. The hash is not sent as a page request.
 - Country-conditioned static JSON datasets power all calculations.
 
 ## Formula

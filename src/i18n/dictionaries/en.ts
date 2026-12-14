@@ -22,12 +22,14 @@ export const enDictionary: Dictionary = {
   restartConfirmBody: "This clears the answers in this tab.",
   restartConfirmAction: "Start over",
   restartCancel: "Cancel",
-  shareButton: "Copy result link",
+  shareButton: "Share result",
   shareCopied: "Copied",
   shareNote:
-    "The link leaves out sensitive answers. It stays in the address bar and is not sent as a page request.",
-  shareOmitsSensitive:
-    "Not in the link: {traits}. Refreshing this page drops those answers.",
+    "The link opens this result. It stays in the address bar and is not sent as a page request.",
+  shareDialogTitle: "Share result",
+  shareDialogBody: "The card shows this result. The link opens the same count.",
+  shareDownload: "Download",
+  shareCopyLink: "Copy link",
   selectPrompt: "Choose one option",
   noSearchResult: "No results found.",
   resultTitle: "Our estimate",
