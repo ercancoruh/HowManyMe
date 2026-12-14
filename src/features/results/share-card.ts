@@ -89,7 +89,15 @@ function ellipsis(
   return `${next}…`
 }
 
-/** Draws the square result card in the current theme colors. */
+function withAlpha(color: string, alpha: number): string {
+  const match = color.match(
+    /rgba?\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)/
+  )
+  if (!match) return color
+  return `rgba(${match[1]}, ${match[2]}, ${match[3]}, ${alpha})`
+}
+
+/** Draws a square card in the site's type, surface, and theme colors. */
 export function paintShareCard(
   canvas: HTMLCanvasElement,
   model: ShareCardModel
@@ -100,104 +108,109 @@ export function paintShareCard(
   const context = canvas.getContext("2d")
   if (!context) return
 
-  const card = cssColor("--background")
+  const card = cssColor("--card")
   const foreground = cssColor("--foreground")
   const muted = cssColor("--muted-foreground")
   const primary = cssColor("--primary")
+  const primaryFg = cssColor("--primary-foreground")
   const border = cssColor("--border")
-  const pad = 84
+  const pad = 72
+  const inner = size - pad * 2
 
   context.clearRect(0, 0, size, size)
-  context.save()
-  roundedRect(context, 0, 0, size, size, 72)
-  context.clip()
   context.fillStyle = card
   context.fillRect(0, 0, size, size)
 
-  context.globalAlpha = 0.22
-  context.fillStyle = primary
-  context.beginPath()
-  context.arc(size * 0.96, size * 0.04, 300, 0, Math.PI * 2)
-  context.fill()
-  context.globalAlpha = 0.12
-  context.beginPath()
-  context.arc(size * 0.02, size * 0.98, 240, 0, Math.PI * 2)
-  context.fill()
-  context.globalAlpha = 1
+  const wash = context.createLinearGradient(0, 0, size, size * 0.72)
+  wash.addColorStop(0, withAlpha(primary, 0.16))
+  wash.addColorStop(0.42, withAlpha(primary, 0))
+  context.fillStyle = wash
+  context.fillRect(0, 0, size, size)
 
-  context.fillStyle = primary
-  context.fillRect(0, 0, size, 18)
+  const countSize = fitCountSize(context, model.count, inner)
+  const rowHeight = rowSize(model.rows.length)
+  const rowFont = model.rows.length > 6 ? 28 : 32
+  const pillHeight = model.oneIn ? 64 : 0
+  const stack =
+    102 +
+    72 +
+    44 +
+    countSize +
+    (pillHeight > 0 ? 28 + pillHeight : 0) +
+    (model.rows.length > 0 ? 56 + model.rows.length * rowHeight : 0) +
+    48
+  let y = Math.max(pad, (size - stack) / 2)
 
-  context.fillStyle = primary
-  context.font = '650 42px "DM Sans Variable", sans-serif'
   context.textBaseline = "top"
   context.textAlign = "left"
-  context.fillText("HowManyMe", pad, 64)
+  context.fillStyle = foreground
+  context.font = '650 44px "DM Sans Variable", sans-serif'
+  context.fillText("HowManyMe", pad, y)
+  y += 56
 
   context.fillStyle = muted
   context.font = '500 30px "DM Sans Variable", sans-serif'
-  context.fillText(ellipsis(context, model.scope, size - pad * 2), pad, 128)
+  context.fillText(ellipsis(context, model.scope, inner), pad, y)
+  y += 72
 
   context.fillStyle = muted
-  context.font = '600 26px "DM Sans Variable", sans-serif'
-  context.fillText(model.countLabel, pad, 250)
+  context.font = '600 28px "DM Sans Variable", sans-serif'
+  context.fillText(model.countLabel, pad, y)
+  y += 44
 
-  context.fillStyle = primary
-  context.font = '600 118px "Geist Mono Variable", monospace'
-  const countSize = fitCountSize(context, model.count, size - pad * 2)
-  context.font = `600 ${countSize}px "Geist Mono Variable", monospace`
-  context.fillText(model.count, pad, 300)
+  context.fillStyle = foreground
+  context.font = `600 ${countSize}px "Geist Mono Variable", ui-monospace, monospace`
+  context.fillText(model.count, pad, y)
+  y += countSize + 28
 
-  let cursor = 300 + countSize + 28
   if (model.oneIn) {
-    context.fillStyle = foreground
-    context.font = '600 36px "DM Sans Variable", sans-serif'
-    context.fillText(
-      ellipsis(context, model.oneIn, size - pad * 2),
-      pad,
-      cursor
-    )
-    cursor += 64
+    context.font = '650 32px "DM Sans Variable", sans-serif'
+    const label = ellipsis(context, model.oneIn, inner - 56)
+    const textWidth = context.measureText(label).width
+    context.fillStyle = primary
+    roundedRect(context, pad, y, textWidth + 56, pillHeight, 32)
+    context.fill()
+    context.fillStyle = primaryFg
+    context.fillText(label, pad + 28, y + 16)
+    y += pillHeight + 48
   }
 
-  context.strokeStyle = border
-  context.lineWidth = 2
-  context.beginPath()
-  context.moveTo(pad, cursor)
-  context.lineTo(size - pad, cursor)
-  context.stroke()
-  cursor += 48
-
-  const rowHeight = model.rows.length > 7 ? 52 : 64
-  const rowFont = model.rows.length > 7 ? 26 : 30
-  for (const row of model.rows) {
-    if (cursor > size - 140) break
-    context.font = `500 ${rowFont}px "DM Sans Variable", sans-serif`
-    context.fillStyle = muted
-    context.textAlign = "left"
-    const question = ellipsis(context, row.question, (size - pad * 2) * 0.46)
-    context.fillText(question, pad, cursor)
-    context.font = `650 ${rowFont}px "DM Sans Variable", sans-serif`
-    context.fillStyle = foreground
-    context.textAlign = "right"
-    const answer = ellipsis(context, row.answer, (size - pad * 2) * 0.5)
-    context.fillText(answer, size - pad, cursor)
-    cursor += rowHeight
+  if (model.rows.length > 0) {
+    context.strokeStyle = border
+    context.lineWidth = 2
+    context.beginPath()
+    context.moveTo(pad, y)
+    context.lineTo(size - pad, y)
+    context.stroke()
+    y += 28
+    for (const row of model.rows) {
+      context.textAlign = "left"
+      context.fillStyle = muted
+      context.font = `500 ${rowFont}px "DM Sans Variable", sans-serif`
+      context.fillText(ellipsis(context, row.question, inner * 0.48), pad, y)
+      context.textAlign = "right"
+      context.fillStyle = foreground
+      context.font = `650 ${rowFont}px "DM Sans Variable", sans-serif`
+      context.fillText(
+        ellipsis(context, row.answer, inner * 0.48),
+        size - pad,
+        y
+      )
+      y += rowHeight
+    }
+    y += 20
   }
 
   context.textAlign = "left"
   context.fillStyle = muted
   context.font = '500 26px "DM Sans Variable", sans-serif'
-  context.fillText(
-    ellipsis(context, model.footnote, size - pad * 2),
-    pad,
-    size - 84
-  )
-  context.strokeStyle = primary
-  context.lineWidth = 10
-  roundedRect(context, 12, 12, size - 24, size - 24, 60)
-  context.stroke()
-  context.restore()
+  context.fillText(ellipsis(context, model.footnote, inner), pad, y)
+}
+
+function rowSize(count: number): number {
+  if (count > 7) return 48
+  if (count > 4) return 58
+  return 72
 }
 
 function fitCountSize(

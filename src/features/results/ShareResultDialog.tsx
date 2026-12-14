@@ -131,7 +131,7 @@ export function ShareResultDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>{t.shareDialogTitle}</DialogTitle>
           <DialogDescription>{t.shareDialogBody}</DialogDescription>
@@ -145,7 +145,7 @@ export function ShareResultDialog({
           height={1080}
           role="img"
           aria-label={summary}
-          className="aspect-square w-full rounded-3xl ring-1 ring-primary/40"
+          className="block aspect-square w-full rounded-2xl border border-border/80"
         />
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" className="flex-1" onClick={download}>
