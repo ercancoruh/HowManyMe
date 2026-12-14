@@ -166,12 +166,9 @@ describe("country datasets", () => {
     const adultAge = estimateHowManyLikeMe(turkiye, { age_band: "age_30_34" })
     expect(withBlood.expectedCount).toBeLessThan(adultAge.expectedCount)
     expect(withBlood.excludedAttributeIds).not.toContain("blood_type")
-    const withPhone = estimateHowManyLikeMe(turkiye, {
-      age_band: "age_30_34",
-      mobile_os: "android",
-    })
-    expect(withPhone.excludedAttributeIds).toContain("mobile_os")
-    expect(withPhone.expectedCount).toBeCloseTo(adultAge.expectedCount)
+    expect(
+      turkiye.attributes.some((attribute) => attribute.id === "mobile_os")
+    ).toBe(false)
   })
 
   it("asks cited trait series and skips countries that have none", async () => {

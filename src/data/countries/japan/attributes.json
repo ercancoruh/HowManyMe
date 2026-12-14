@@ -897,47 +897,7 @@
           "p": 0.5745617000000001
         }
       ]
-    },
-    {
-      "id": "mobile_os",
-      "label": {
-        "en": "Mobile OS",
-        "tr": "Telefon işletim sistemi"
-      },
-      "description": {
-        "en": "Reflects installed smartphone OS share, not people; many individuals own multiple devices.",
-        "tr": "Yüklü akıllı telefon işletim sistemi payını yansıtır, kişi sayısını değil; çoklu cihaz yaygındır."
-      },
-      "source": "StatCounter GlobalStats mobile OS market share (2024 country-level)",
-      "year": 2024,
-      "optional": true,
-      "values": [
-        {
-          "id": "android",
-          "label": {
-            "en": "Android",
-            "tr": "Android"
-          },
-          "p": 0.38963896389638963
-        },
-        {
-          "id": "ios",
-          "label": {
-            "en": "iOS",
-            "tr": "iOS"
-          },
-          "p": 0.6080608060806081
-        },
-        {
-          "id": "other_mobile_os",
-          "label": {
-            "en": "Other",
-            "tr": "Diğer"
-          },
-          "p": 0.0023002300230023
-        }
-      ]
     }
   ],
-  "version": "ac0339428e10"
+  "version": "c386133df638"
 }

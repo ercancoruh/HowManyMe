@@ -24,7 +24,7 @@ Each attribute can include:
 - `optional`: if users can safely skip the question.
 - `sensitive`: if trait can be privacy-sensitive in some regions.
 
-`src/data/questions.manifest.json` lists `syntheticAttributeIds`. Right now that is only `mobile_os`: a device share, shown in the wizard and left out of the people count. Blood type, eye color, hair color, and diet are asked only where `src/data/sources/measured_traits.json` has a cited series, and those answers are multiplied in.
+Blood type, eye color, hair color, and diet are asked only where `src/data/sources/measured_traits.json` has a cited series, and those answers are multiplied in. Phone operating system is not asked.
 
 ## Update policy
 
@@ -43,7 +43,7 @@ World Bank and Our World in Data materials are processed under their respective 
 
 Committed inputs live under `src/data/sources/` (see `sources.lock.json` for URLs and SHA-256 checksums).
 
-- **Country shares and `worldPopulation`**: World Bank WDI `SP.POP.TOTL` (2023 snapshot). Vatican City uses a fixed population of 762. It has no World Bank country code. `XK` is Kosovo and must not be used for the Holy See; age, sex, and phone share stay on the global prior.
+- **Country shares and `worldPopulation`**: World Bank WDI `SP.POP.TOTL` (2023 snapshot). Vatican City uses a fixed population of 762. It has no World Bank country code. `XK` is Kosovo and must not be used for the Holy See; age and sex stay on the global prior.
 - **`age_band`**: 5-year counts for 2023, female plus male, from `src/data/sources/wb_age_5y_2023.json` (`scripts/fetch-age-5y.mts`). `65+` adds 65–69, 70–74, 75–79, and 80+. Countries missing from that file, including Vatican City, keep the World row. Refresh the file, then update its SHA-256 in `sources.lock.json`, before rebuilding.
 - **`height_band`**: 5 cm bins. Ages under 20 use a WHO growth-reference curve. Adults use mean 164.7 cm and sd 11.35. A selected sex shifts adults by −5.7 cm (female) or +6.3 cm (male), with sd 7. The stored share is the age-weighted mixture (`src/data/conditioning.ts`).
 - **`smoker_status`**: WHO GHO age-standardized current tobacco smoking, both sexes, from age 15. The other answer is everyone else. Former and never are not separated. Countries without that series are not asked. Younger ages are counted as not smoking.

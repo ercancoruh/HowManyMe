@@ -13,8 +13,7 @@
     "alcohol_status",
     "religion",
     "diet_type",
-    "pet_ownership",
-    "mobile_os"
+    "pet_ownership"
   ],
-  "syntheticAttributeIds": ["mobile_os"]
+  "syntheticAttributeIds": []
 }

@@ -106,12 +106,6 @@ type Iso3SeriesPoint = {
   year: number
 }
 
-type MobileOsShare = {
-  android: number
-  ios: number
-  other: number
-}
-
 const WB_FEMALE_PCT = "SP.POP.TOTL.FE.ZS"
 const AGE_SOURCE_COUNTRY =
   "World Bank WDI 5-year age groups, female plus male (2023 country series)"
@@ -561,19 +555,6 @@ function literaturePatches(): Record<
         { id: "other_pet", p: 0.02 },
       ],
     },
-    mobile_os: {
-      source: "StatCounter GlobalStats mobile OS (device share, Jan–Dec 2024 average, rounded)",
-      year: 2024,
-      description: {
-        en: "Reflects installed smartphone OS share, not people; many individuals own multiple devices.",
-        tr: "Yüklü akıllı telefon işletim sistemi payını yansıtır, kişi sayısını değil; çoklu cihaz yaygındır.",
-      },
-      values: [
-        { id: "android", p: 0.714 },
-        { id: "ios", p: 0.272 },
-        { id: "other_mobile_os", p: 0.014 },
-      ],
-    },
   }
 }
 
@@ -783,73 +764,6 @@ function parseOwidReligionLatestByIso3(csvPath: string): Map<string, Iso3SeriesP
   return latest
 }
 
-async function fetchStatcounterCountryMobileOsShare(iso2: string): Promise<MobileOsShare | null> {
-  const url =
-    `http://gs.statcounter.com/chart.php?device_hidden=mobile&statType_hidden=os` +
-    `&region_hidden=${iso2.toUpperCase()}&multi-device=true&csv=1&granularity=yearly&fromYear=2024&toYear=2024`
-  const response = await fetch(url)
-  if (!response.ok) {
-    return null
-  }
-  const text = await response.text()
-  const lines = text.trim().split(/\r?\n/)
-  if (lines.length < 2) {
-    return null
-  }
-  let android = 0
-  let ios = 0
-  let other = 0
-  for (let i = 1; i < lines.length; i += 1) {
-    const row = parseCsvRow(lines[i] ?? "")
-    const name = (row[0] ?? "").trim().toLowerCase()
-    const value = Number.parseFloat(row[1] ?? "")
-    if (Number.isNaN(value)) {
-      continue
-    }
-    const p = Math.max(0, value / 100)
-    if (name === "android") {
-      android += p
-    } else if (name === "ios") {
-      ios += p
-    } else {
-      other += p
-    }
-  }
-  const sum = android + ios + other
-  if (sum <= 0) {
-    return null
-  }
-  return {
-    android: android / sum,
-    ios: ios / sum,
-    other: other / sum,
-  }
-}
-
-async function fetchStatcounterMobileOsByIso2(
-  iso2Codes: string[],
-): Promise<Map<string, MobileOsShare>> {
-  const out = new Map<string, MobileOsShare>()
-  const workerCount = 12
-  let cursor = 0
-
-  async function worker(): Promise<void> {
-    while (cursor < iso2Codes.length) {
-      const idx = cursor
-      cursor += 1
-      const iso2 = iso2Codes[idx] ?? ""
-      if (!iso2) continue
-      const share = await fetchStatcounterCountryMobileOsShare(iso2)
-      if (share) {
-        out.set(iso2, share)
-      }
-    }
-  }
-
-  await Promise.all(Array.from({ length: workerCount }, () => worker()))
-  return out
-}
-
 function applyCurrentSmoking(values: DatasetValue[], currentPct: number): DatasetValue[] {
   const current = Math.max(0, Math.min(1, currentPct / 100))
   const next = values
@@ -1027,15 +941,6 @@ async function buildCountryDatasets(
   const relBuddhism = parseOwidReligionLatestByIso3(owidReligiousBuddhistsPath)
   const relJudaism = parseOwidReligionLatestByIso3(owidReligiousJewsPath)
   const countryFacts = buildCountryFacts(countryAttr.values as { id: string; label: { en: string } }[])
-  const statcounterMobileOs = await fetchStatcounterMobileOsByIso2(
-    Array.from(
-      new Set(
-        Array.from(countryFacts.values())
-          .map((facts) => facts.iso2.toLowerCase())
-          .filter((iso2) => iso2.length === 2),
-      ),
-    ),
-  )
 
   const datasets: Record<string, Record<string, unknown>> = {}
   const index: {
@@ -1066,7 +971,6 @@ async function buildCountryDatasets(
     const hinduism = relHinduism.get(facts.iso3)
     const buddhism = relBuddhism.get(facts.iso3)
     const judaism = relJudaism.get(facts.iso3)
-    const mobileOs = statcounterMobileOs.get(facts.iso2.toLowerCase())
     const educationYear = facts.iso2 ? bestEducationYear(eduSeries, facts.iso2) : null
 
     const ageAttr = attrs.find((attribute) => attribute.id === "age_band")
@@ -1186,19 +1090,6 @@ async function buildCountryDatasets(
       coverageScore += 0.15
     } else {
       removeAttribute(attrs, "religion")
-    }
-
-    const mobileAttr = attrs.find((attribute) => attribute.id === "mobile_os")
-    if (mobileAttr && mobileOs) {
-      for (const value of mobileAttr.values) {
-        if (value.id === "android") value.p = mobileOs.android
-        if (value.id === "ios") value.p = mobileOs.ios
-        if (value.id === "other_mobile_os") value.p = mobileOs.other
-      }
-      normalizeValuesList(mobileAttr.values)
-      mobileAttr.source = "StatCounter GlobalStats mobile OS market share (2024 country-level)"
-      mobileAttr.year = 2024
-      coverageScore += 0.1
     }
 
     const educationAttr = attrs.find((attribute) => attribute.id === "education_level")

@@ -1,28 +1,12 @@
 {
   "summary": {
-    "generatedAt": "2026-12-09T09:05:45.979Z",
+    "generatedAt": "2026-12-14T09:18:49.302Z",
     "totalCountries": 195,
-    "countriesBelowCoverage09": 5,
+    "countriesBelowCoverage09": 1,
     "lowCoverageCountries": [
       {
         "code": "vatican_city",
         "sourceCoverageScore": 0.35
-      },
-      {
-        "code": "monaco",
-        "sourceCoverageScore": 0.7
-      },
-      {
-        "code": "liechtenstein",
-        "sourceCoverageScore": 0.8
-      },
-      {
-        "code": "saint_kitts_and_nevis",
-        "sourceCoverageScore": 0.8
-      },
-      {
-        "code": "san_marino",
-        "sourceCoverageScore": 0.8
       }
     ],
     "traitCoverage": {
@@ -39,69 +23,63 @@
         "realSourceRate": 0.9949
       },
       "smoker_status": {
-        "total": 195,
+        "total": 166,
         "realSource": 166,
-        "fallbackOrSynthetic": 29,
-        "realSourceRate": 0.8513
+        "fallbackOrSynthetic": 0,
+        "realSourceRate": 1
       },
       "alcohol_status": {
-        "total": 195,
-        "realSource": 187,
-        "fallbackOrSynthetic": 8,
-        "realSourceRate": 0.959
+        "total": 192,
+        "realSource": 192,
+        "fallbackOrSynthetic": 0,
+        "realSourceRate": 1
       },
       "religion": {
-        "total": 195,
-        "realSource": 183,
-        "fallbackOrSynthetic": 12,
-        "realSourceRate": 0.9385
-      },
-      "mobile_os": {
-        "total": 195,
-        "realSource": 194,
-        "fallbackOrSynthetic": 1,
-        "realSourceRate": 0.9949
+        "total": 184,
+        "realSource": 184,
+        "fallbackOrSynthetic": 0,
+        "realSourceRate": 1
       },
       "education_level": {
-        "total": 195,
-        "realSource": 186,
-        "fallbackOrSynthetic": 9,
-        "realSourceRate": 0.9538
+        "total": 190,
+        "realSource": 190,
+        "fallbackOrSynthetic": 0,
+        "realSourceRate": 1
       },
       "marital_status": {
-        "total": 195,
-        "realSource": 0,
-        "fallbackOrSynthetic": 195,
-        "realSourceRate": 0
+        "total": 181,
+        "realSource": 181,
+        "fallbackOrSynthetic": 0,
+        "realSourceRate": 1
       },
       "eye_color": {
-        "total": 195,
+        "total": 4,
         "realSource": 0,
-        "fallbackOrSynthetic": 195,
+        "fallbackOrSynthetic": 4,
         "realSourceRate": 0
       },
       "hair_color": {
-        "total": 195,
+        "total": 1,
         "realSource": 0,
-        "fallbackOrSynthetic": 195,
+        "fallbackOrSynthetic": 1,
         "realSourceRate": 0
       },
       "diet_type": {
-        "total": 195,
+        "total": 1,
         "realSource": 0,
-        "fallbackOrSynthetic": 195,
+        "fallbackOrSynthetic": 1,
         "realSourceRate": 0
       },
       "pet_ownership": {
-        "total": 195,
+        "total": 0,
         "realSource": 0,
-        "fallbackOrSynthetic": 195,
+        "fallbackOrSynthetic": 0,
         "realSourceRate": 0
       },
       "blood_type": {
-        "total": 195,
+        "total": 9,
         "realSource": 0,
-        "fallbackOrSynthetic": 195,
+        "fallbackOrSynthetic": 9,
         "realSourceRate": 0
       },
       "height_band": {
@@ -122,16 +100,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -144,16 +116,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -166,38 +132,24 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "andorra",
-      "sourceCoverageScore": 1,
+      "sourceCoverageScore": 0.9,
       "realSourceTraits": [
         "age_band",
         "sex",
         "smoker_status",
         "alcohol_status",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -209,17 +161,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -230,18 +175,10 @@
         "age_band",
         "sex",
         "alcohol_status",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -254,16 +191,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -276,16 +207,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -298,16 +223,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -320,16 +239,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -342,16 +255,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -364,16 +271,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -386,16 +287,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -408,16 +303,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -429,17 +318,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -452,16 +334,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -474,16 +349,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -496,16 +365,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -518,16 +381,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -540,16 +397,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -562,16 +413,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -584,16 +429,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -606,16 +444,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -628,16 +460,11 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
         "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -650,16 +477,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -672,16 +493,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -694,16 +509,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -716,16 +525,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -738,16 +541,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -760,16 +557,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -782,16 +573,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -804,16 +589,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -825,17 +604,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -848,16 +620,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -870,16 +636,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -892,16 +652,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -914,16 +668,11 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
         "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -936,16 +685,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -958,16 +701,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -980,16 +717,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1002,16 +733,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1024,16 +749,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1046,16 +765,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1068,16 +781,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1090,16 +797,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1112,16 +813,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1134,38 +829,26 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
         "eye_color",
         "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "djibouti",
-      "sourceCoverageScore": 1,
+      "sourceCoverageScore": 0.95,
       "realSourceTraits": [
         "age_band",
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1176,18 +859,10 @@
         "age_band",
         "sex",
         "alcohol_status",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1199,17 +874,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1222,16 +890,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1244,16 +906,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1266,16 +922,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1287,17 +937,9 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os"
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1309,17 +951,9 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os"
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1332,16 +966,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1354,16 +982,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1376,16 +998,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1398,16 +1014,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1420,16 +1030,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1442,15 +1046,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
@@ -1464,16 +1063,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os"
+        "marital_status"
       ],
       "fallbackTraits": [
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1486,16 +1078,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1508,16 +1094,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1530,15 +1110,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
@@ -1552,16 +1127,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1574,16 +1143,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1595,17 +1158,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1618,16 +1174,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1639,17 +1189,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1662,16 +1205,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1684,16 +1221,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1706,16 +1237,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1728,16 +1253,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1750,16 +1269,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1772,16 +1285,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1794,16 +1301,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1816,16 +1317,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1838,16 +1333,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1860,16 +1349,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1882,16 +1365,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1904,16 +1381,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1926,15 +1397,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
@@ -1948,16 +1414,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -1970,15 +1430,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
@@ -1992,16 +1447,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2014,16 +1463,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2036,16 +1478,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2058,16 +1494,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2080,16 +1510,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2102,16 +1526,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2124,16 +1542,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2146,16 +1558,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2168,16 +1574,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2190,16 +1590,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2212,16 +1606,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2234,38 +1622,24 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "liechtenstein",
-      "sourceCoverageScore": 0.8,
+      "sourceCoverageScore": 0.95,
       "realSourceTraits": [
         "age_band",
         "sex",
-        "mobile_os",
-        "education_level"
+        "religion",
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "alcohol_status",
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2278,16 +1652,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2300,16 +1668,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2322,16 +1684,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2344,16 +1700,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2366,16 +1716,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2388,16 +1732,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2410,16 +1748,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2432,38 +1764,25 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "marshall_islands",
-      "sourceCoverageScore": 0.9,
+      "sourceCoverageScore": 1,
       "realSourceTraits": [
         "age_band",
         "sex",
         "smoker_status",
-        "mobile_os",
-        "education_level"
+        "alcohol_status",
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "alcohol_status",
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2476,16 +1795,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2498,16 +1811,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2520,38 +1827,25 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
     },
     {
       "code": "micronesia",
-      "sourceCoverageScore": 1,
+      "sourceCoverageScore": 0.95,
       "realSourceTraits": [
         "age_band",
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2564,38 +1858,24 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "monaco",
-      "sourceCoverageScore": 0.7,
+      "sourceCoverageScore": 0.9,
       "realSourceTraits": [
         "age_band",
         "sex",
-        "mobile_os"
+        "alcohol_status",
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "alcohol_status",
-        "religion",
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2608,16 +1888,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2630,16 +1904,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2652,16 +1920,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2674,16 +1936,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2696,16 +1952,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2717,39 +1967,24 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "nauru",
-      "sourceCoverageScore": 1,
+      "sourceCoverageScore": 0.9,
       "realSourceTraits": [
         "age_band",
         "sex",
         "smoker_status",
         "alcohol_status",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2762,16 +1997,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2784,15 +2013,11 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
         "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
@@ -2806,16 +2031,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2827,17 +2046,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2850,16 +2062,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2872,16 +2078,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2894,16 +2094,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os"
+        "marital_status"
       ],
       "fallbackTraits": [
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2916,16 +2109,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2938,16 +2125,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2960,16 +2141,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -2982,16 +2157,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3002,18 +2171,10 @@
         "age_band",
         "sex",
         "smoker_status",
-        "mobile_os",
+        "alcohol_status",
         "education_level"
       ],
       "fallbackTraits": [
-        "alcohol_status",
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3025,17 +2186,10 @@
         "sex",
         "smoker_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "alcohol_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3048,16 +2202,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3070,16 +2218,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3092,16 +2234,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3114,16 +2250,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3136,16 +2266,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3158,16 +2282,11 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
         "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3180,16 +2299,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3202,16 +2315,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3224,16 +2331,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3246,16 +2347,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3268,38 +2363,24 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "saint_kitts_and_nevis",
-      "sourceCoverageScore": 0.8,
+      "sourceCoverageScore": 0.9,
       "realSourceTraits": [
         "age_band",
         "sex",
         "alcohol_status",
-        "mobile_os"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "religion",
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3312,38 +2393,25 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "saint_vincent_and_the_grenadines",
-      "sourceCoverageScore": 0.95,
+      "sourceCoverageScore": 1,
       "realSourceTraits": [
         "age_band",
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3356,38 +2424,24 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "san_marino",
-      "sourceCoverageScore": 0.8,
+      "sourceCoverageScore": 0.9,
       "realSourceTraits": [
         "age_band",
         "sex",
-        "mobile_os",
-        "education_level"
+        "alcohol_status",
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "alcohol_status",
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3400,16 +2454,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3422,16 +2470,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3444,16 +2486,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3466,16 +2502,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3488,16 +2518,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3510,16 +2534,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3532,16 +2550,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3554,16 +2566,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3576,16 +2582,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3598,38 +2598,24 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "somalia",
-      "sourceCoverageScore": 1,
+      "sourceCoverageScore": 0.95,
       "realSourceTraits": [
         "age_band",
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3642,16 +2628,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3664,38 +2644,25 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
     {
       "code": "south_sudan",
-      "sourceCoverageScore": 0.95,
+      "sourceCoverageScore": 1,
       "realSourceTraits": [
         "age_band",
         "sex",
+        "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "alcohol_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3708,16 +2675,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3730,16 +2691,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3751,17 +2706,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3773,17 +2721,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3796,16 +2737,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3818,15 +2753,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
@@ -3839,17 +2769,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3861,17 +2784,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3884,16 +2800,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3906,16 +2816,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3928,16 +2832,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3950,16 +2848,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3972,16 +2864,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -3993,17 +2879,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4016,16 +2895,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4038,15 +2911,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
@@ -4060,16 +2928,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4081,17 +2942,10 @@
         "sex",
         "smoker_status",
         "alcohol_status",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "religion",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4104,16 +2958,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4126,16 +2974,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4148,16 +2989,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4170,16 +3005,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4192,15 +3021,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
         "blood_type",
         "height_band"
       ]
@@ -4214,16 +3038,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4236,16 +3054,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4258,16 +3069,9 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
         "education_level"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4278,17 +3082,6 @@
       "fallbackTraits": [
         "age_band",
         "sex",
-        "smoker_status",
-        "alcohol_status",
-        "religion",
-        "mobile_os",
-        "education_level",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4300,17 +3093,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4323,16 +3109,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4344,17 +3124,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "smoker_status",
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4367,16 +3140,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     },
@@ -4389,16 +3156,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "mobile_os",
-        "education_level"
+        "education_level",
+        "marital_status"
       ],
       "fallbackTraits": [
-        "marital_status",
-        "eye_color",
-        "hair_color",
-        "diet_type",
-        "pet_ownership",
-        "blood_type",
         "height_band"
       ]
     }

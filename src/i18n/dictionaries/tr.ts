@@ -43,7 +43,7 @@ export const trDictionary: Dictionary = {
     "Seçilen her olasılık yaklaşık %15 genişletilip birleştirilir. Bu bir güven aralığı değildir.",
   assumptionsTitle: "Hesaplama yöntemi",
   assumptionsBody:
-    "Seçilen olasılıklar çarpılır, sonra {alpha} kuvvetine yükseltilir. 1'den küçük bir üs, 1'den küçük olasılığı büyütür; birlikte görülen özellikleri dengelemek içindir. Taban, {country} nüfusudur (nüfus yılı {year}). Yaş seçilince sigara, eğitim, boy ve alkol o yaşa göre hesaplanır. Medeni hal de yaşa göre hesaplanır; ülkede takvim varsa cinsiyet de kullanılır. Telefon işletim sistemi cihaz payıdır ve sayıya katılmaz.",
+    "Seçilen olasılıklar çarpılır, sonra {alpha} kuvvetine yükseltilir. 1'den küçük bir üs, 1'den küçük olasılığı büyütür; birlikte görülen özellikleri dengelemek içindir. Taban, {country} nüfusudur (nüfus yılı {year}). Yaş seçilince sigara, eğitim, boy ve alkol o yaşa göre hesaplanır. Medeni hal de yaşa göre hesaplanır; ülkede takvim varsa cinsiyet de kullanılır.",
   countryStepTitle: "İlk soru: Ülke",
   countryStepBody:
     "Tahmin bu ülkenin nüfusunu kullanır. Sonraki sorular da o ülkenin olasılıklarını kullanır.",

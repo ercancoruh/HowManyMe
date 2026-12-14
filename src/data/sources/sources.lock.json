@@ -103,11 +103,6 @@
       "topic": "eye_hair_color",
       "citation": "Country series only, from opened CC BY papers: Pośpiech et al. 2016 (Poland), Mengel-From et al. 2009 (Denmark, north-European ancestry), Ruiz-Linares et al. 2014 CANDELA (Porto Alegre and Medellín). No world prior.",
       "url": ""
-    },
-    {
-      "topic": "mobile_os",
-      "citation": "StatCounter GlobalStats mobile OS share (device-weighted, not persons).",
-      "url": "https://gs.statcounter.com/os-market-share/mobile/worldwide"
     }
   ]
 }

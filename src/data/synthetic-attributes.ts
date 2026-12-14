@@ -1,7 +1,7 @@
 import rawQuestionsManifest from "@/data/questions.manifest.json"
 
-/** Shown in the wizard and left out of the people count. Currently the phone operating-system share. */
-export const syntheticAttributeIds = new Set(
+/** Attribute ids that would stay visible and still be left out of the people count. */
+export const syntheticAttributeIds = new Set<string>(
   rawQuestionsManifest.syntheticAttributeIds
 )
 
