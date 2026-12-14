@@ -400,10 +400,10 @@
         "tr": "Alkol kullanımı"
       },
       "description": {
-        "en": "How often you drink. Never is the share with no alcohol in the past 12 months. Rarely, monthly, and weekly divide the rest by a formula from liters per adult. Under 15 is counted as never.",
-        "tr": "Ne sıklıkla içki içtiğin. Hiç, son 12 ayda alkol kullanmayanların payıdır. Nadiren, aylık ve haftalık, kalan payı yetişkin başına litreden bölen bir formüldür. 15 yaş altı hiç içmez sayılır."
+        "en": "Never means no alcohol across life. Used to means a former drinker. Drinks means alcohol in the past 12 months. Under 15 is counted as never.",
+        "tr": "Hiç, yaşamı boyunca içmemiş demek. Bıraktı, eski içici demek. İçiyor, son 12 ayda içki içmiş demek. 15 yaş altı hiç içmez sayılır."
       },
-      "source": "WHO GHO SA_0000001411 (2020), past-12-month abstainers, age-standardized, both sexes. World Bank WDI SH.ALC.PCAP.LI (2020) supplies liters per adult; rarely, monthly, and weekly are a formula that splits only the drinking share. Under 15 is counted as never",
+      "source": "WHO GHO SA_0000001411 (2020), past-12-month abstainers, age-standardized, both sexes. WHO GHO SA_0000001414 (2020), former drinkers, age-standardized, both sexes. Never is abstainers minus former drinkers. Under 15 is counted as never",
       "year": 2020,
       "optional": true,
       "sensitive": true,
@@ -414,41 +414,32 @@
             "en": "Never",
             "tr": "Hiç"
           },
-          "p": 0.7259127526335736
+          "p": 0.5617152703096803
         },
         {
-          "id": "rarely",
+          "id": "former_drinker",
           "label": {
-            "en": "Rarely",
-            "tr": "Nadiren"
+            "en": "Used to",
+            "tr": "Bıraktı"
           },
-          "p": 0.09080310368789252
+          "p": 0.1641974823238933
         },
         {
-          "id": "monthly",
+          "id": "drinks",
           "label": {
-            "en": "Monthly",
-            "tr": "Aylık"
+            "en": "Drinks",
+            "tr": "İçiyor"
           },
-          "p": 0.07987219980259315
-        },
-        {
-          "id": "weekly_or_more",
-          "label": {
-            "en": "Weekly or more",
-            "tr": "Haftalık veya daha sık"
-          },
-          "p": 0.10341194387594077
+          "p": 0.2740872473664265
         }
       ],
       "conditioning": {
         "kind": "adult_only",
         "childValueId": "never",
         "adult": {
-          "never": 0.61285,
-          "rarely": 0.12825996805962203,
-          "monthly": 0.11281999600745275,
-          "weekly_or_more": 0.1460700359329252
+          "never": 0.38092,
+          "former_drinker": 0.23193000000000003,
+          "drinks": 0.38715
         }
       }
     },
@@ -558,5 +549,5 @@
       ]
     }
   ],
-  "version": "b5226dc99357"
+  "version": "f33d874e9573"
 }

@@ -1,0 +1,754 @@
+{
+  "indicator": "SA_0000001414",
+  "maxYear": 2026,
+  "countries": {
+    "AFG": {
+      "year": 2020,
+      "value": 1.444
+    },
+    "AGO": {
+      "year": 2020,
+      "value": 12.008
+    },
+    "ALB": {
+      "year": 2020,
+      "value": 16.494
+    },
+    "AND": {
+      "year": 2020,
+      "value": 6.493
+    },
+    "ARE": {
+      "year": 2020,
+      "value": 7.261
+    },
+    "ARG": {
+      "year": 2020,
+      "value": 19.363
+    },
+    "ARM": {
+      "year": 2020,
+      "value": 23.641
+    },
+    "ATG": {
+      "year": 2020,
+      "value": 20.152
+    },
+    "AUS": {
+      "year": 2020,
+      "value": 10.614
+    },
+    "AUT": {
+      "year": 2020,
+      "value": 9.809
+    },
+    "AZE": {
+      "year": 2020,
+      "value": 13.187
+    },
+    "BDI": {
+      "year": 2020,
+      "value": 12.073
+    },
+    "BEL": {
+      "year": 2020,
+      "value": 10.217
+    },
+    "BEN": {
+      "year": 2020,
+      "value": 9.401
+    },
+    "BFA": {
+      "year": 2020,
+      "value": 7.66
+    },
+    "BGD": {
+      "year": 2020,
+      "value": 2.963
+    },
+    "BGR": {
+      "year": 2020,
+      "value": 14.886
+    },
+    "BHR": {
+      "year": 2020,
+      "value": 11.513
+    },
+    "BHS": {
+      "year": 2020,
+      "value": 21.384
+    },
+    "BIH": {
+      "year": 2020,
+      "value": 13.846
+    },
+    "BLR": {
+      "year": 2020,
+      "value": 18.721
+    },
+    "BLZ": {
+      "year": 2020,
+      "value": 17.667
+    },
+    "BOL": {
+      "year": 2020,
+      "value": 24.986
+    },
+    "BRA": {
+      "year": 2020,
+      "value": 24.873
+    },
+    "BRB": {
+      "year": 2020,
+      "value": 20.351
+    },
+    "BRN": {
+      "year": 2020,
+      "value": 17.476
+    },
+    "BTN": {
+      "year": 2020,
+      "value": 8.702
+    },
+    "BWA": {
+      "year": 2020,
+      "value": 12.554
+    },
+    "CAF": {
+      "year": 2020,
+      "value": 10.843
+    },
+    "CAN": {
+      "year": 2020,
+      "value": 16.646
+    },
+    "CHE": {
+      "year": 2020,
+      "value": 10.628
+    },
+    "CHL": {
+      "year": 2020,
+      "value": 19.813
+    },
+    "CHN": {
+      "year": 2020,
+      "value": 2.449
+    },
+    "CIV": {
+      "year": 2020,
+      "value": 8.094
+    },
+    "CMR": {
+      "year": 2020,
+      "value": 9.484
+    },
+    "COD": {
+      "year": 2020,
+      "value": 11.326
+    },
+    "COG": {
+      "year": 2020,
+      "value": 11.853
+    },
+    "COK": {
+      "year": 2020,
+      "value": 22.479
+    },
+    "COL": {
+      "year": 2020,
+      "value": 25.651
+    },
+    "COM": {
+      "year": 2020,
+      "value": 0.953
+    },
+    "CPV": {
+      "year": 2020,
+      "value": 9.931
+    },
+    "CRI": {
+      "year": 2020,
+      "value": 27.149
+    },
+    "CUB": {
+      "year": 2020,
+      "value": 20.59
+    },
+    "CYP": {
+      "year": 2020,
+      "value": 10.159
+    },
+    "CZE": {
+      "year": 2020,
+      "value": 14.529
+    },
+    "DEU": {
+      "year": 2020,
+      "value": 10.042
+    },
+    "DJI": {
+      "year": 2020,
+      "value": 4.403
+    },
+    "DMA": {
+      "year": 2020,
+      "value": 19.092
+    },
+    "DNK": {
+      "year": 2020,
+      "value": 10.395
+    },
+    "DOM": {
+      "year": 2020,
+      "value": 19.499
+    },
+    "DZA": {
+      "year": 2020,
+      "value": 5.176
+    },
+    "ECU": {
+      "year": 2020,
+      "value": 26.292
+    },
+    "EGY": {
+      "year": 2020,
+      "value": 5.071
+    },
+    "ERI": {
+      "year": 2020,
+      "value": 8.558
+    },
+    "ESP": {
+      "year": 2020,
+      "value": 9.331
+    },
+    "EST": {
+      "year": 2020,
+      "value": 17.638
+    },
+    "ETH": {
+      "year": 2020,
+      "value": 9.457
+    },
+    "FIN": {
+      "year": 2020,
+      "value": 10.004
+    },
+    "FJI": {
+      "year": 2020,
+      "value": 19.529
+    },
+    "FRA": {
+      "year": 2020,
+      "value": 10.091
+    },
+    "FSM": {
+      "year": 2020,
+      "value": 17.619
+    },
+    "GAB": {
+      "year": 2020,
+      "value": 12.994
+    },
+    "GBR": {
+      "year": 2020,
+      "value": 9.564
+    },
+    "GEO": {
+      "year": 2020,
+      "value": 23.227
+    },
+    "GHA": {
+      "year": 2020,
+      "value": 9.502
+    },
+    "GIN": {
+      "year": 2020,
+      "value": 4.356
+    },
+    "GMB": {
+      "year": 2020,
+      "value": 9.2
+    },
+    "GNB": {
+      "year": 2020,
+      "value": 7.464
+    },
+    "GNQ": {
+      "year": 2020,
+      "value": 12.978
+    },
+    "GRC": {
+      "year": 2020,
+      "value": 9.746
+    },
+    "GRD": {
+      "year": 2020,
+      "value": 19.548
+    },
+    "GTM": {
+      "year": 2020,
+      "value": 22.92
+    },
+    "GUY": {
+      "year": 2020,
+      "value": 19.822
+    },
+    "HND": {
+      "year": 2020,
+      "value": 22.774
+    },
+    "HRV": {
+      "year": 2020,
+      "value": 14.998
+    },
+    "HTI": {
+      "year": 2020,
+      "value": 17.134
+    },
+    "HUN": {
+      "year": 2020,
+      "value": 14.499
+    },
+    "IDN": {
+      "year": 2020,
+      "value": 6.34
+    },
+    "IND": {
+      "year": 2020,
+      "value": 8.601
+    },
+    "IRL": {
+      "year": 2020,
+      "value": 10.559
+    },
+    "IRN": {
+      "year": 2020,
+      "value": 1.421
+    },
+    "IRQ": {
+      "year": 2020,
+      "value": 4.479
+    },
+    "ISL": {
+      "year": 2020,
+      "value": 9.429
+    },
+    "ISR": {
+      "year": 2020,
+      "value": 10.277
+    },
+    "ITA": {
+      "year": 2020,
+      "value": 10.332
+    },
+    "JAM": {
+      "year": 2020,
+      "value": 18.455
+    },
+    "JOR": {
+      "year": 2020,
+      "value": 4.823
+    },
+    "JPN": {
+      "year": 2020,
+      "value": 18.298
+    },
+    "KAZ": {
+      "year": 2020,
+      "value": 19.859
+    },
+    "KEN": {
+      "year": 2020,
+      "value": 11.621
+    },
+    "KGZ": {
+      "year": 2020,
+      "value": 12.844
+    },
+    "KHM": {
+      "year": 2020,
+      "value": 13.43
+    },
+    "KIR": {
+      "year": 2020,
+      "value": 16.524
+    },
+    "KNA": {
+      "year": 2020,
+      "value": 21.112
+    },
+    "KOR": {
+      "year": 2020,
+      "value": 16.181
+    },
+    "KWT": {
+      "year": 2020,
+      "value": 0.542
+    },
+    "LAO": {
+      "year": 2020,
+      "value": 13.317
+    },
+    "LBN": {
+      "year": 2020,
+      "value": 8.14
+    },
+    "LBR": {
+      "year": 2020,
+      "value": 9.07
+    },
+    "LBY": {
+      "year": 2020,
+      "value": 1.144
+    },
+    "LCA": {
+      "year": 2020,
+      "value": 18.873
+    },
+    "LKA": {
+      "year": 2020,
+      "value": 14.4
+    },
+    "LSO": {
+      "year": 2020,
+      "value": 10.153
+    },
+    "LTU": {
+      "year": 2020,
+      "value": 17.366
+    },
+    "LUX": {
+      "year": 2020,
+      "value": 11.308
+    },
+    "LVA": {
+      "year": 2020,
+      "value": 16.934
+    },
+    "MAR": {
+      "year": 2020,
+      "value": 4.756
+    },
+    "MDA": {
+      "year": 2020,
+      "value": 17.736
+    },
+    "MDG": {
+      "year": 2020,
+      "value": 11.364
+    },
+    "MDV": {
+      "year": 2020,
+      "value": 8.763
+    },
+    "MEX": {
+      "year": 2020,
+      "value": 26.298
+    },
+    "MKD": {
+      "year": 2020,
+      "value": 13.59
+    },
+    "MLI": {
+      "year": 2020,
+      "value": 4.956
+    },
+    "MLT": {
+      "year": 2020,
+      "value": 9.356
+    },
+    "MMR": {
+      "year": 2020,
+      "value": 12.994
+    },
+    "MNG": {
+      "year": 2020,
+      "value": 21.612
+    },
+    "MOZ": {
+      "year": 2020,
+      "value": 10.386
+    },
+    "MRT": {
+      "year": 2020,
+      "value": 0.974
+    },
+    "MUS": {
+      "year": 2020,
+      "value": 15.793
+    },
+    "MWI": {
+      "year": 2020,
+      "value": 11.31
+    },
+    "MYS": {
+      "year": 2020,
+      "value": 10.112
+    },
+    "NAM": {
+      "year": 2020,
+      "value": 11.167
+    },
+    "NER": {
+      "year": 2020,
+      "value": 3.545
+    },
+    "NGA": {
+      "year": 2020,
+      "value": 7.519
+    },
+    "NIC": {
+      "year": 2020,
+      "value": 23.193
+    },
+    "NIU": {
+      "year": 2020,
+      "value": 21.544
+    },
+    "NLD": {
+      "year": 2020,
+      "value": 10.629
+    },
+    "NOR": {
+      "year": 2020,
+      "value": 10.507
+    },
+    "NPL": {
+      "year": 2020,
+      "value": 7.937
+    },
+    "NRU": {
+      "year": 2020,
+      "value": 19.281
+    },
+    "NZL": {
+      "year": 2020,
+      "value": 10.19
+    },
+    "OMN": {
+      "year": 2020,
+      "value": 7.941
+    },
+    "PAK": {
+      "year": 2020,
+      "value": 3.644
+    },
+    "PAN": {
+      "year": 2020,
+      "value": 27.687
+    },
+    "PER": {
+      "year": 2020,
+      "value": 24.814
+    },
+    "PHL": {
+      "year": 2020,
+      "value": 13.653
+    },
+    "PNG": {
+      "year": 2020,
+      "value": 17.057
+    },
+    "POL": {
+      "year": 2020,
+      "value": 13.952
+    },
+    "PRK": {
+      "year": 2020,
+      "value": 2.411
+    },
+    "PRT": {
+      "year": 2020,
+      "value": 9.3
+    },
+    "PRY": {
+      "year": 2020,
+      "value": 25.031
+    },
+    "QAT": {
+      "year": 2020,
+      "value": 18.827
+    },
+    "ROU": {
+      "year": 2020,
+      "value": 13.009
+    },
+    "RUS": {
+      "year": 2020,
+      "value": 10.42
+    },
+    "RWA": {
+      "year": 2020,
+      "value": 12.011
+    },
+    "SAU": {
+      "year": 2020,
+      "value": 1.593
+    },
+    "SDN": {
+      "year": 2020,
+      "value": 4.504
+    },
+    "SEN": {
+      "year": 2020,
+      "value": 3.826
+    },
+    "SGP": {
+      "year": 2020,
+      "value": 23.924
+    },
+    "SLB": {
+      "year": 2020,
+      "value": 16.924
+    },
+    "SLE": {
+      "year": 2020,
+      "value": 7.788
+    },
+    "SLV": {
+      "year": 2020,
+      "value": 24.018
+    },
+    "SOM": {
+      "year": 2020,
+      "value": 0.927
+    },
+    "STP": {
+      "year": 2020,
+      "value": 9.731
+    },
+    "SUR": {
+      "year": 2020,
+      "value": 19.598
+    },
+    "SVK": {
+      "year": 2020,
+      "value": 13.794
+    },
+    "SVN": {
+      "year": 2020,
+      "value": 15.114
+    },
+    "SWE": {
+      "year": 2020,
+      "value": 10.235
+    },
+    "SWZ": {
+      "year": 2020,
+      "value": 11.547
+    },
+    "SYC": {
+      "year": 2020,
+      "value": 15.678
+    },
+    "SYR": {
+      "year": 2020,
+      "value": 1.366
+    },
+    "TCD": {
+      "year": 2020,
+      "value": 6.602
+    },
+    "TGO": {
+      "year": 2020,
+      "value": 8.798
+    },
+    "THA": {
+      "year": 2020,
+      "value": 16.012
+    },
+    "TJK": {
+      "year": 2020,
+      "value": 10.162
+    },
+    "TKM": {
+      "year": 2020,
+      "value": 13.576
+    },
+    "TLS": {
+      "year": 2020,
+      "value": 12.114
+    },
+    "TON": {
+      "year": 2020,
+      "value": 17.371
+    },
+    "TTO": {
+      "year": 2020,
+      "value": 21.416
+    },
+    "TUN": {
+      "year": 2020,
+      "value": 5.507
+    },
+    "TUR": {
+      "year": 2020,
+      "value": 6.878
+    },
+    "TUV": {
+      "year": 2020,
+      "value": 17.812
+    },
+    "TZA": {
+      "year": 2020,
+      "value": 11.64
+    },
+    "UGA": {
+      "year": 2020,
+      "value": 12.42
+    },
+    "UKR": {
+      "year": 2020,
+      "value": 18.917
+    },
+    "URY": {
+      "year": 2020,
+      "value": 21.162
+    },
+    "USA": {
+      "year": 2020,
+      "value": 17.457
+    },
+    "UZB": {
+      "year": 2020,
+      "value": 11.704
+    },
+    "VCT": {
+      "year": 2020,
+      "value": 19.773
+    },
+    "VEN": {
+      "year": 2020,
+      "value": 26.165
+    },
+    "VNM": {
+      "year": 2020,
+      "value": 14.425
+    },
+    "VUT": {
+      "year": 2020,
+      "value": 17.386
+    },
+    "WSM": {
+      "year": 2020,
+      "value": 18.41
+    },
+    "YEM": {
+      "year": 2020,
+      "value": 1.003
+    },
+    "ZAF": {
+      "year": 2020,
+      "value": 12.452
+    },
+    "ZMB": {
+      "year": 2020,
+      "value": 12.187
+    },
+    "ZWE": {
+      "year": 2020,
+      "value": 9.271
+    }
+  }
+}

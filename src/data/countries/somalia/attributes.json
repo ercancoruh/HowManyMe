@@ -400,10 +400,10 @@
         "tr": "Alkol kullanımı"
       },
       "description": {
-        "en": "Recorded liters per adult are zero, so this is counted as never, including under 15.",
-        "tr": "Yetişkin başına kayıtlı litre sıfır. 15 yaş altı dahil, hiç içmez sayılır."
+        "en": "Never means no alcohol across life. Used to means a former drinker. Drinks means alcohol in the past 12 months. Under 15 is counted as never.",
+        "tr": "Hiç, yaşamı boyunca içmemiş demek. Bıraktı, eski içici demek. İçiyor, son 12 ayda içki içmiş demek. 15 yaş altı hiç içmez sayılır."
       },
-      "source": "WHO GHO SA_0000001411 (2020), past-12-month abstainers, age-standardized, both sexes. World Bank WDI SH.ALC.PCAP.LI (2020) recorded liters per adult are zero, so adults are counted as never. Under 15 is counted as never",
+      "source": "WHO GHO SA_0000001411 (2020), past-12-month abstainers, age-standardized, both sexes. WHO GHO SA_0000001414 (2020), former drinkers, age-standardized, both sexes. Never is abstainers minus former drinkers. Under 15 is counted as never",
       "year": 2020,
       "optional": true,
       "sensitive": true,
@@ -414,14 +414,32 @@
             "en": "Never",
             "tr": "Hiç"
           },
-          "p": 1
+          "p": 0.9901355597483187
+        },
+        {
+          "id": "former_drinker",
+          "label": {
+            "en": "Used to",
+            "tr": "Bıraktı"
+          },
+          "p": 0.004942884385572182
+        },
+        {
+          "id": "drinks",
+          "label": {
+            "en": "Drinks",
+            "tr": "İçiyor"
+          },
+          "p": 0.004921555866109126
         }
       ],
       "conditioning": {
         "kind": "adult_only",
         "childValueId": "never",
         "adult": {
-          "never": 1
+          "never": 0.9814999999999999,
+          "former_drinker": 0.00927,
+          "drinks": 0.009230000000000071
         }
       }
     },
@@ -523,5 +541,5 @@
       ]
     }
   ],
-  "version": "559201d8d945"
+  "version": "bfb159cfaae6"
 }

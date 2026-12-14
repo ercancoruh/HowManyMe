@@ -27,6 +27,7 @@ const measuredTraitsPath = join(sourcesDir, "measured_traits.json")
 const heightMenPath = join(sourcesDir, "owid_height_men.csv")
 const heightWomenPath = join(sourcesDir, "owid_height_women.csv")
 const whoAlcoholPath = join(sourcesDir, "who_alcohol_abstainers_12m.json")
+const whoFormerPath = join(sourcesDir, "who_alcohol_former.json")
 const whoSmokingPath = join(sourcesDir, "who_smoking_current.json")
 const maritalPath = join(sourcesDir, "un_marital_by_age.json")
 const owidReligiousAnyPath = join(sourcesDir, "owid_religious_composition.csv")
@@ -115,7 +116,6 @@ const AGE_SOURCE_COUNTRY =
   "World Bank WDI 5-year age groups, female plus male (2023 country series)"
 const AGE_SOURCE_WORLD =
   "World Bank WDI 5-year age groups, female plus male (2023 World row)"
-const WB_ALCOHOL_PER_CAPITA = "SH.ALC.PCAP.LI"
 const WB_EDU_PRIMARY_PLUS = "SE.PRM.CUAT.ZS"
 const WB_EDU_LOWER_SEC_PLUS = "SE.SEC.CUAT.LO.ZS"
 const WB_EDU_UPPER_SEC_PLUS = "SE.SEC.CUAT.UP.ZS"
@@ -170,7 +170,7 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
     const adult = Object.fromEntries(smoker.values.map((value) => [value.id, value.p]))
     const conditioning: AttributeConditioning = {
       kind: "adult_only",
-      childValueId: "never_smoked",
+      childValueId: "not_smoking",
       adult,
     }
     smoker.conditioning = conditioning
@@ -184,11 +184,11 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
     )
     smoker.source = withSentence(
       smoker.source,
-      "The adult figure is age-standardized current tobacco smoking from age 15. Former versus never, among people who are not current smokers, follows one global ratio. Younger ages are never smoked",
+      "The figure is age-standardized current tobacco smoking from age 15. Former and never are not separated. Younger ages are counted as not smoking",
     )
     smoker.description = {
-      en: "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former versus never is not a country survey. Younger ages are counted as never smoked.",
-      tr: "15 yaşından itibaren sigara kullanımı. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrımı ülke anketi değildir. Daha genç yaşlar hiç içmemiş sayılır.",
+      en: "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former and never are not separated. Younger ages are counted as not smoking.",
+      tr: "15 yaşından itibaren sigara. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrılmıyor. Daha genç yaşlar içmiyor sayılır.",
     }
   }
 
@@ -210,16 +210,22 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
       ),
     )
     const onlyNever = alcohol.values.length === 1 && alcohol.values[0]?.id === "never"
+    const splitsFormer = alcohol.values.some((value) => value.id === "former_drinker" && value.p > 0)
     alcohol.source = withSentence(alcohol.source, "Under 15 is counted as never")
     alcohol.description = onlyNever
       ? {
-          en: "Recorded liters per adult are zero, so this is counted as never, including under 15.",
-          tr: "Yetişkin başına kayıtlı litre sıfır. 15 yaş altı dahil, hiç içmez sayılır.",
+          en: "Adults in this series are abstainers, so this is counted as never, including under 15.",
+          tr: "Bu seride yetişkinler içmiyor. 15 yaş altı dahil, hiç içmez sayılır.",
         }
-      : {
-          en: "How often you drink. Never is the share with no alcohol in the past 12 months. Rarely, monthly, and weekly divide the rest by a formula from liters per adult. Under 15 is counted as never.",
-          tr: "Ne sıklıkla içki içtiğin. Hiç, son 12 ayda alkol kullanmayanların payıdır. Nadiren, aylık ve haftalık, kalan payı yetişkin başına litreden bölen bir formüldür. 15 yaş altı hiç içmez sayılır.",
-        }
+      : splitsFormer
+        ? {
+            en: "Never means no alcohol across life. Used to means a former drinker. Drinks means alcohol in the past 12 months. Under 15 is counted as never.",
+            tr: "Hiç, yaşamı boyunca içmemiş demek. Bıraktı, eski içici demek. İçiyor, son 12 ayda içki içmiş demek. 15 yaş altı hiç içmez sayılır.",
+          }
+        : {
+            en: "Never is the share with no alcohol in the past 12 months. Drinks is everyone else. Former and lifetime never are not separated. Under 15 is counted as never.",
+            tr: "Hiç, son 12 ayda içki içmeyenlerin payı. İçiyor, kalan pay. Bırakan ile hiç içmemiş ayrılmıyor. 15 yaş altı hiç içmez sayılır.",
+          }
   }
 
   const education = attrs.find((attribute) => attribute.id === "education_level")
@@ -491,18 +497,16 @@ function literaturePatches(): Record<
       year: 2022,
       values: [
         { id: "current_smoker", p: 0.224 },
-        { id: "former_smoker", p: 0.152 },
-        { id: "never_smoked", p: 0.624 },
+        { id: "not_smoking", p: 0.776 },
       ],
     },
     alcohol_status: {
       source: "WHO Global status report on alcohol and health (frequency classes mapped loosely)",
       year: 2018,
       values: [
-        { id: "never", p: 0.43 },
-        { id: "rarely", p: 0.22 },
-        { id: "monthly", p: 0.17 },
-        { id: "weekly_or_more", p: 0.18 },
+        { id: "never", p: 0.35 },
+        { id: "former_drinker", p: 0.15 },
+        { id: "drinks", p: 0.5 },
       ],
     },
     religion: {
@@ -835,62 +839,36 @@ async function fetchStatcounterMobileOsByIso2(
   return out
 }
 
-function applySmokerDistributionFromCurrentRate(
-  values: DatasetValue[],
-  currentPct: number,
-): DatasetValue[] {
+function applyCurrentSmoking(values: DatasetValue[], currentPct: number): DatasetValue[] {
   const current = Math.max(0, Math.min(1, currentPct / 100))
-  const nonCurrent = Math.max(0, 1 - current)
-  // Keep former/non-smoker split proportional to the current global prior.
-  const formerShareOfNonCurrent = 0.152 / (0.152 + 0.624)
-  const former = nonCurrent * formerShareOfNonCurrent
-  const never = nonCurrent - former
-
-  const next = values.map((value) => ({ ...value }))
+  const next = values
+    .filter((value) => value.id === "current_smoker" || value.id === "not_smoking")
+    .map((value) => ({ ...value }))
   for (const value of next) {
     if (value.id === "current_smoker") value.p = current
-    if (value.id === "former_smoker") value.p = former
-    if (value.id === "never_smoked") value.p = never
+    if (value.id === "not_smoking") value.p = 1 - current
   }
   normalizeValuesList(next)
   return next
 }
 
-function drinkerFrequencyWeights(liters: number): { rarely: number; monthly: number; weekly: number } {
-  return {
-    weekly: Math.min(0.45, Math.max(0.03, 0.06 + liters * 0.03)),
-    monthly: Math.min(0.3, Math.max(0.05, 0.08 + liters * 0.014)),
-    rarely: Math.min(0.35, Math.max(0.08, 0.12 + liters * 0.008)),
-  }
-}
-
-function applyAlcoholFromAbstainers(
+function applyAlcoholStatus(
   values: DatasetValue[],
   abstainPct: number,
-  liters: number | undefined,
-): DatasetValue[] | null {
-  let never = Math.max(0, Math.min(1, abstainPct / 100))
-  if (liters === 0) never = 1
-  const remainder = 1 - never
-  let rarely = 0
-  let monthly = 0
-  let weekly = 0
-  if (remainder > 1e-6) {
-    if (liters === undefined || liters <= 0) return null
-    const weights = drinkerFrequencyWeights(liters)
-    const sum = weights.rarely + weights.monthly + weights.weekly
-    if (sum <= 0) return null
-    rarely = (remainder * weights.rarely) / sum
-    monthly = (remainder * weights.monthly) / sum
-    weekly = (remainder * weights.weekly) / sum
-  }
-
-  const next = values.map((value) => ({ ...value }))
+  formerPct: number | undefined,
+): DatasetValue[] {
+  const abstain = Math.max(0, Math.min(1, abstainPct / 100))
+  const former =
+    formerPct === undefined ? 0 : Math.max(0, Math.min(abstain, formerPct / 100))
+  const never = abstain - former
+  const drinks = 1 - abstain
+  const next = values
+    .filter((value) => value.id === "never" || value.id === "former_drinker" || value.id === "drinks")
+    .map((value) => ({ ...value }))
   for (const value of next) {
-    if (value.id === "weekly_or_more") value.p = weekly
-    if (value.id === "monthly") value.p = monthly
-    if (value.id === "rarely") value.p = rarely
     if (value.id === "never") value.p = never
+    if (value.id === "former_drinker") value.p = formerPct === undefined ? 0 : former
+    if (value.id === "drinks") value.p = drinks
   }
   normalizeValuesList(next)
   return next
@@ -996,8 +974,8 @@ async function buildCountryDatasets(
 
   const baseAttributes = allAttributes.filter((attribute) => attribute.id !== "country")
   const wbFemale = await fetchWorldBankIndicatorLatest(WB_FEMALE_PCT)
-  const wbAlcohol = await fetchWorldBankIndicatorLatest(WB_ALCOHOL_PER_CAPITA)
   const whoAbstainers = loadWhoCountryLatest(whoAlcoholPath)
+  const whoFormer = loadWhoCountryLatest(whoFormerPath)
   const whoSmoking = loadWhoCountryLatest(whoSmokingPath)
   const maritalSchedules = loadMaritalSchedules()
   const eduSeries = {
@@ -1049,8 +1027,8 @@ async function buildCountryDatasets(
 
     const female = wbFemale.get(facts.iso2)
     const smoking = whoSmoking.get(facts.iso3)
-    const alcohol = wbAlcohol.get(facts.iso2)
     const abstainers = whoAbstainers.get(facts.iso3)
+    const formerDrinkers = whoFormer.get(facts.iso3)
     const anyReligion = relAny.get(facts.iso3)
     const christianity = relChristianity.get(facts.iso3)
     const islam = relIslam.get(facts.iso3)
@@ -1087,7 +1065,7 @@ async function buildCountryDatasets(
 
     const smokerAttr = attrs.find((attribute) => attribute.id === "smoker_status")
     if (smokerAttr && smoking) {
-      smokerAttr.values = applySmokerDistributionFromCurrentRate(smokerAttr.values, smoking.value)
+      smokerAttr.values = dropZeroValues(applyCurrentSmoking(smokerAttr.values, smoking.value))
       smokerAttr.source = `WHO GHO M_Est_smk_curr_std (${smoking.year}), age-standardized current tobacco smoking, both sexes`
       smokerAttr.year = smoking.year
       coverageScore += 0.1
@@ -1096,20 +1074,19 @@ async function buildCountryDatasets(
     }
 
     const alcoholAttr = attrs.find((attribute) => attribute.id === "alcohol_status")
+    const formerSameYear =
+      formerDrinkers && abstainers && formerDrinkers.year === abstainers.year && formerDrinkers.value <= abstainers.value
+        ? formerDrinkers.value
+        : undefined
     const distributedAlcohol =
-      alcoholAttr && abstainers
-        ? applyAlcoholFromAbstainers(alcoholAttr.values, abstainers.value, alcohol?.value)
-        : null
+      alcoholAttr && abstainers ? applyAlcoholStatus(alcoholAttr.values, abstainers.value, formerSameYear) : null
     if (alcoholAttr && abstainers && distributedAlcohol) {
       alcoholAttr.values = dropZeroValues(distributedAlcohol)
-      const onlyNever = alcoholAttr.values.length === 1
       const abstainSource = `WHO GHO SA_0000001411 (${abstainers.year}), past-12-month abstainers, age-standardized, both sexes`
       alcoholAttr.source =
-        alcohol?.value === 0
-          ? `${abstainSource}. World Bank WDI ${WB_ALCOHOL_PER_CAPITA} (${alcohol.year}) recorded liters per adult are zero, so adults are counted as never`
-          : onlyNever
-            ? `${abstainSource}. The abstainer share covers adults, so the drinking frequencies are omitted`
-            : `${abstainSource}. World Bank WDI ${WB_ALCOHOL_PER_CAPITA} (${alcohol?.year}) supplies liters per adult; rarely, monthly, and weekly are a formula that splits only the drinking share`
+        formerSameYear === undefined
+          ? `${abstainSource}. Former drinkers are not separated from lifetime abstainers`
+          : `${abstainSource}. WHO GHO SA_0000001414 (${abstainers.year}), former drinkers, age-standardized, both sexes. Never is abstainers minus former drinkers`
       alcoholAttr.year = abstainers.year
       coverageScore += 0.1
     } else {

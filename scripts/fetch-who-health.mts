@@ -17,6 +17,10 @@ const targets = [
     indicator: "SA_0000001411",
   },
   {
+    file: "who_alcohol_former.json",
+    indicator: "SA_0000001414",
+  },
+  {
     file: "who_smoking_current.json",
     indicator: "M_Est_smk_curr_std",
   },

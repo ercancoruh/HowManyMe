@@ -44,6 +44,12 @@
       "description": "WHO GHO SA_0000001411, past-12-month alcohol abstainers, age-standardized, both sexes. Latest year at or before 2026 for each ISO3 code."
     },
     {
+      "path": "who_alcohol_former.json",
+      "sha256": "64a73b82fb3726ecbacdb50f1238dbbb8e56a428753896ce7d3294c8fe8ee4e5",
+      "url": "https://ghoapi.azureedge.net/api/SA_0000001414?$filter=SpatialDimType%20eq%20%27COUNTRY%27%20and%20Dim1%20eq%20%27SEX_BTSX%27",
+      "description": "WHO GHO SA_0000001414, former drinkers, age-standardized, both sexes. Latest year at or before 2026 for each ISO3 code. Used with the abstainer series from the same year."
+    },
+    {
       "path": "who_smoking_current.json",
       "sha256": "0b470d9e37e87daed569fdbc0f2fa81c84e4ee6775e3ee7ef61031cdbed2f3fd",
       "url": "https://ghoapi.azureedge.net/api/M_Est_smk_curr_std?$filter=SpatialDimType%20eq%20%27COUNTRY%27%20and%20Dim1%20eq%20%27SEX_BTSX%27",
@@ -69,7 +75,7 @@
     },
     {
       "topic": "smoking_alcohol",
-      "citation": "WHO Global Health Observatory. Alcohol never-share: SA_0000001411, past-12-month abstainers, age-standardized, both sexes, latest year through 2026. Smoking: M_Est_smk_curr_std, age-standardized current tobacco smoking, both sexes, latest year through 2026. Drinking frequency among non-abstainers still comes from liters per adult.",
+      "citation": "WHO Global Health Observatory. Alcohol: SA_0000001411 past-12-month abstainers and SA_0000001414 former drinkers, age-standardized, both sexes, latest year through 2026. Never is abstainers minus former drinkers. Smoking: M_Est_smk_curr_std, age-standardized current tobacco smoking, both sexes, latest year through 2026. Former and never smokers are not separated.",
       "url": "https://www.who.int/data/gho"
     },
     {

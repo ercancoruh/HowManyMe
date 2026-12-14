@@ -12,4 +12,5 @@
 - Education uses one attainment year and does not invent a missing rung. Sex is the two World Bank shares. Religion names Judaism and keeps folk religions inside the remaining group. Recorded alcohol of zero liters is counted as never. Adult height uses the country mean when both sex means are available. The tobacco question is labeled as tobacco use.
 - Alcohol's "never" share is the WHO past-12-month abstainer rate. Liters per adult split only the people who drank. Smoking uses WHO current tobacco smoking and leaves out smokeless tobacco. Countries missing either series are not asked that question.
 - Marital status uses United Nations World Marriage Data 2019 by age and sex when the four legal categories already sum to about 100. Consensual unions are not added to married. Countries without that series are not asked.
+- Smoking asks only whether someone smokes now. Former and never are no longer split by a global ratio. Alcohol asks never, former, and current drinking from WHO. The liters formula for rarely, monthly, and weekly is gone.
 - Theme and language settings use `howmanyme.theme` and `howmanyme.language`.

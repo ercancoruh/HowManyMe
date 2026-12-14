@@ -664,10 +664,10 @@
         "tr": "Sigara"
       },
       "description": {
-        "en": "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former versus never is not a country survey. Younger ages are counted as never smoked.",
-        "tr": "15 yaşından itibaren sigara kullanımı. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrımı ülke anketi değildir. Daha genç yaşlar hiç içmemiş sayılır."
+        "en": "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former and never are not separated. Younger ages are counted as not smoking.",
+        "tr": "15 yaşından itibaren sigara. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrılmıyor. Daha genç yaşlar içmiyor sayılır."
       },
-      "source": "WHO GHO M_Est_smk_curr_std (2025), age-standardized current tobacco smoking, both sexes. The adult figure is age-standardized current tobacco smoking from age 15. Former versus never, among people who are not current smokers, follows one global ratio. Younger ages are never smoked",
+      "source": "WHO GHO M_Est_smk_curr_std (2025), age-standardized current tobacco smoking, both sexes. The figure is age-standardized current tobacco smoking from age 15. Former and never are not separated. Younger ages are counted as not smoking",
       "year": 2025,
       "optional": true,
       "sensitive": true,
@@ -681,29 +681,20 @@
           "p": 0.33917279846067994
         },
         {
-          "id": "former_smoker",
+          "id": "not_smoking",
           "label": {
-            "en": "Used to",
-            "tr": "Bıraktı"
+            "en": "Does not smoke",
+            "tr": "İçmiyor"
           },
-          "p": 0.1013315379343633
-        },
-        {
-          "id": "never_smoked",
-          "label": {
-            "en": "Never smoked",
-            "tr": "Hiç içmemiş"
-          },
-          "p": 0.5594956636049568
+          "p": 0.6608272015393201
         }
       ],
       "conditioning": {
         "kind": "adult_only",
-        "childValueId": "never_smoked",
+        "childValueId": "not_smoking",
         "adult": {
           "current_smoker": 0.396,
-          "former_smoker": 0.11830927835051545,
-          "never_smoked": 0.4856907216494845
+          "not_smoking": 0.604
         }
       }
     },
@@ -714,10 +705,10 @@
         "tr": "Alkol kullanımı"
       },
       "description": {
-        "en": "How often you drink. Never is the share with no alcohol in the past 12 months. Rarely, monthly, and weekly divide the rest by a formula from liters per adult. Under 15 is counted as never.",
-        "tr": "Ne sıklıkla içki içtiğin. Hiç, son 12 ayda alkol kullanmayanların payıdır. Nadiren, aylık ve haftalık, kalan payı yetişkin başına litreden bölen bir formüldür. 15 yaş altı hiç içmez sayılır."
+        "en": "Never is the share with no alcohol in the past 12 months. Drinks is everyone else. Former and lifetime never are not separated. Under 15 is counted as never.",
+        "tr": "Hiç, son 12 ayda içki içmeyenlerin payı. İçiyor, kalan pay. Bırakan ile hiç içmemiş ayrılmıyor. 15 yaş altı hiç içmez sayılır."
       },
-      "source": "WHO GHO SA_0000001411 (2016), past-12-month abstainers, age-standardized, both sexes. World Bank WDI SH.ALC.PCAP.LI (2019) supplies liters per adult; rarely, monthly, and weekly are a formula that splits only the drinking share. Under 15 is counted as never",
+      "source": "WHO GHO SA_0000001411 (2016), past-12-month abstainers, age-standardized, both sexes. Former drinkers are not separated from lifetime abstainers. Under 15 is counted as never",
       "year": 2016,
       "optional": true,
       "sensitive": true,
@@ -728,31 +719,15 @@
             "en": "Never",
             "tr": "Hiç"
           },
-          "p": 0.4861018205141213
+          "p": 0.48610182051412126
         },
         {
-          "id": "rarely",
+          "id": "drinks",
           "label": {
-            "en": "Rarely",
-            "tr": "Nadiren"
+            "en": "Drinks",
+            "tr": "İçiyor"
           },
-          "p": 0.14039660235640944
-        },
-        {
-          "id": "monthly",
-          "label": {
-            "en": "Monthly",
-            "tr": "Aylık"
-          },
-          "p": 0.1460241201660209
-        },
-        {
-          "id": "weekly_or_more",
-          "label": {
-            "en": "Weekly or more",
-            "tr": "Haftalık veya daha sık"
-          },
-          "p": 0.2274774569634484
+          "p": 0.5138981794858787
         }
       ],
       "conditioning": {
@@ -760,9 +735,7 @@
         "childValueId": "never",
         "adult": {
           "never": 0.4,
-          "rarely": 0.16391955600644506,
-          "monthly": 0.17048994450080565,
-          "weekly_or_more": 0.26559049949274927
+          "drinks": 0.6
         }
       }
     },
@@ -880,5 +853,5 @@
       ]
     }
   ],
-  "version": "ae33136ae287"
+  "version": "15553fa8b917"
 }

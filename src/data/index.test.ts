@@ -218,18 +218,41 @@ describe("country datasets", () => {
     )
     expect(turkeyAlcohol?.conditioning?.kind).toBe("adult_only")
     if (turkeyAlcohol?.conditioning?.kind === "adult_only") {
-      expect(turkeyAlcohol.conditioning.adult.never).toBeCloseTo(0.8968, 3)
+      expect(turkeyAlcohol.conditioning.adult.never).toBeCloseTo(0.82801, 4)
+      expect(turkeyAlcohol.conditioning.adult.former_drinker).toBeCloseTo(
+        0.06878,
+        4
+      )
+      expect(turkeyAlcohol.conditioning.adult.drinks).toBeCloseTo(0.10321, 4)
     }
-    expect(turkeyAlcohol?.source ?? "").toContain("SA_0000001411")
+    expect(turkeyAlcohol?.source ?? "").toContain("SA_0000001414")
+    expect(turkeyAlcohol?.values.map((value) => value.id).sort()).toEqual([
+      "drinks",
+      "former_drinker",
+      "never",
+    ])
     expect(indiaSmoking?.conditioning?.kind).toBe("adult_only")
     if (indiaSmoking?.conditioning?.kind === "adult_only") {
       expect(indiaSmoking.conditioning.adult.current_smoker).toBeCloseTo(
         0.089,
         3
       )
+      expect(indiaSmoking.conditioning.adult.not_smoking).toBeCloseTo(0.911, 3)
     }
+    expect(indiaSmoking?.values.map((value) => value.id).sort()).toEqual([
+      "current_smoker",
+      "not_smoking",
+    ])
+    expect(
+      indiaSmoking?.values.find((value) => value.id === "not_smoking")?.label
+        .tr
+    ).toBe("İçmiyor")
     expect(indiaSmoking?.label.tr).toBe("Sigara")
-    expect(saudiAlcohol?.values.map((value) => value.id)).toEqual(["never"])
+    expect(saudiAlcohol?.values.map((value) => value.id).sort()).toEqual([
+      "drinks",
+      "former_drinker",
+      "never",
+    ])
     const brazil = await loadDatasetForCountry("brazil")
     expect(
       brazil.attributes.some((attribute) => attribute.id === "marital_status")
