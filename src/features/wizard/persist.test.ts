@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import type { PopulationDataset } from "@/data/schema"
 import {
   WIZARD_STORAGE_KEY,
+  answersForShare,
   decodeShareAnswers,
   encodeShareAnswers,
   forgetWizardStorage,
@@ -83,6 +84,15 @@ describe("share links", () => {
     })
   })
 
+  it("leaves sensitive answers out of a copied link", () => {
+    const shared = answersForShare(dataset, {
+      age_band: "age_30_34",
+      blood_type: "ab_neg",
+    })
+    expect(shared).toEqual({ age_band: "age_30_34" })
+    expect(encodeShareAnswers(shared)).not.toContain("blood_type")
+  })
+
   it("restores a shared result and drops unknown ids", () => {
     const encoded = encodeShareAnswers({
       age_band: "age_30_34",
@@ -103,7 +113,7 @@ describe("share links", () => {
     expect(restored.stepIndex).toBe(0)
   })
 
-  it("moves a child off the marriage question", () => {
+  it("moves a child past marriage and smoking", () => {
     const childDataset: PopulationDataset = {
       ...dataset,
       attributes: [
@@ -134,9 +144,10 @@ describe("share links", () => {
       },
     })
     const restored = resolveWizardInitialState(childDataset)
-    expect(restored.isComplete).toBe(false)
-    expect(restored.stepIndex).toBe(2)
+    expect(restored.isComplete).toBe(true)
+    expect(restored.answers).toEqual({ age_band: "age_0_4" })
     expect(restored.answers.marital_status).toBeUndefined()
+    expect(restored.answers.smoker_status).toBeUndefined()
   })
 })
 

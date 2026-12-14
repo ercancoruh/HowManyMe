@@ -179,11 +179,11 @@ function finalizeAgeConditioning(attrs: DatasetAttribute[]): void {
     )
     smoker.source = withSentence(
       smoker.source,
-      "The figure is age-standardized current tobacco smoking from age 15. Former and never are not separated. Younger ages are counted as not smoking",
+      "The figure is age-standardized current tobacco smoking from age 15. Former and never are not separated. Ages under 15 are not asked",
     )
     smoker.description = {
-      en: "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former and never are not separated. Younger ages are counted as not smoking.",
-      tr: "15 yaşından itibaren sigara. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrılmıyor. Daha genç yaşlar içmiyor sayılır.",
+      en: "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former and never are not separated. Ages under 15 are not asked.",
+      tr: "15 yaşından itibaren sigara. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrılmıyor. 15 yaş altı sorulmaz.",
     }
   }
 
@@ -515,7 +515,8 @@ function literaturePatches(): Record<
       ],
     },
     religion: {
-      source: "Pew Research Center, Global Religious Futures (2020 baseline, rounded)",
+      source:
+        "Pew Research Center (2025) via OWID, 2020 round. Template shares are not copied into a country that has no series.",
       year: 2020,
       values: [
         { id: "christianity", p: 0.311 },
@@ -694,6 +695,12 @@ function latestHeightByIso3(csvPath: string): Map<string, { value: number; year:
 function dropZeroValues(values: DatasetValue[]): DatasetValue[] {
   const kept = values.filter((value) => value.p > 0)
   return kept.length > 0 ? kept : values
+}
+
+/** One answer at probability 1 does not change the count, so it is not asked. */
+function isSingleCertainty(values: DatasetValue[]): boolean {
+  const only = values.length === 1 ? values[0] : undefined
+  return only !== undefined && Math.abs(only.p - 1) <= 1e-9
 }
 
 function applyMeasuredRow(attribute: DatasetAttribute, row: MeasuredRow): void {
@@ -1017,13 +1024,17 @@ async function buildCountryDatasets(
       alcoholAttr && abstainers ? applyAlcoholStatus(alcoholAttr.values, abstainers.value, formerSameYear) : null
     if (alcoholAttr && abstainers && distributedAlcohol) {
       alcoholAttr.values = dropZeroValues(distributedAlcohol)
-      const abstainSource = `WHO GHO SA_0000001411 (${abstainers.year}), past-12-month abstainers, age-standardized, both sexes`
-      alcoholAttr.source =
-        formerSameYear === undefined
-          ? `${abstainSource}. Former drinkers are not separated from lifetime abstainers`
-          : `${abstainSource}. WHO GHO SA_0000001414 (${abstainers.year}), former drinkers, age-standardized, both sexes. Never is abstainers minus former drinkers`
-      alcoholAttr.year = abstainers.year
-      coverageScore += 0.1
+      if (isSingleCertainty(alcoholAttr.values)) {
+        removeAttribute(attrs, "alcohol_status")
+      } else {
+        const abstainSource = `WHO GHO SA_0000001411 (${abstainers.year}), past-12-month abstainers, age-standardized, both sexes`
+        alcoholAttr.source =
+          formerSameYear === undefined
+            ? `${abstainSource}. Former drinkers are not separated from lifetime abstainers`
+            : `${abstainSource}. WHO GHO SA_0000001414 (${abstainers.year}), former drinkers, age-standardized, both sexes. Never is abstainers minus former drinkers`
+        alcoholAttr.year = abstainers.year
+        coverageScore += 0.1
+      }
     } else {
       removeAttribute(attrs, "alcohol_status")
     }
@@ -1062,7 +1073,7 @@ async function buildCountryDatasets(
       religionAttr.values = dropZeroValues(religionAttr.values)
       normalizeValuesList(religionAttr.values)
       religionAttr.source =
-        "Pew 2025 religious composition by country via OWID. Other religions is the Pew remainder after Christians, Muslims, Hindus, Buddhists, and Jews. Folk religions are inside that remainder."
+        "Pew Research Center (2025) via OWID, 2020 round. Other religions is the Pew remainder after Christians, Muslims, Hindus, Buddhists, and Jews. Folk religions are inside that remainder."
       religionAttr.year = Math.min(
         anyReligion.year,
         christianity.year,

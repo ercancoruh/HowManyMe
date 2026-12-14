@@ -27,6 +27,8 @@ export type Dictionary = {
   shareButton: string
   shareCopied: string
   shareNote: string
+  /** `{traits}` is the list of answered sensitive questions left out of the link. */
+  shareOmitsSensitive: string
   selectPrompt: string
   noSearchResult: string
   resultTitle: string

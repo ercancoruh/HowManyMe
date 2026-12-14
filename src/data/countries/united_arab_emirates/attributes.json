@@ -673,10 +673,10 @@
         "tr": "Sigara"
       },
       "description": {
-        "en": "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former and never are not separated. Younger ages are counted as not smoking.",
-        "tr": "15 yaşından itibaren sigara. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrılmıyor. Daha genç yaşlar içmiyor sayılır."
+        "en": "Current tobacco smoking from age 15. Smokeless tobacco is not included. Former and never are not separated. Ages under 15 are not asked.",
+        "tr": "15 yaşından itibaren sigara. Dumansız tütün dahil değil. Bırakan ile hiç içmemiş ayrılmıyor. 15 yaş altı sorulmaz."
       },
-      "source": "WHO GHO M_Est_smk_curr_std (2025), age-standardized current tobacco smoking, both sexes. The figure is age-standardized current tobacco smoking from age 15. Former and never are not separated. Younger ages are counted as not smoking",
+      "source": "WHO GHO M_Est_smk_curr_std (2025), age-standardized current tobacco smoking, both sexes. The figure is age-standardized current tobacco smoking from age 15. Former and never are not separated. Ages under 15 are not asked",
       "year": 2025,
       "optional": true,
       "sensitive": true,
@@ -767,7 +767,7 @@
         "en": "Optional broad religion group.",
         "tr": "İsteğe bağlı geniş din grubu."
       },
-      "source": "Pew 2025 religious composition by country via OWID. Other religions is the Pew remainder after Christians, Muslims, Hindus, Buddhists, and Jews. Folk religions are inside that remainder.",
+      "source": "Pew Research Center (2025) via OWID, 2020 round. Other religions is the Pew remainder after Christians, Muslims, Hindus, Buddhists, and Jews. Folk religions are inside that remainder.",
       "year": 2020,
       "optional": true,
       "sensitive": true,
@@ -831,5 +831,5 @@
       ]
     }
   ],
-  "version": "5d6d9c93c0d0"
+  "version": "f9d23200b653"
 }

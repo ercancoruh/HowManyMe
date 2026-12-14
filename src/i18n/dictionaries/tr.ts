@@ -26,7 +26,9 @@ export const trDictionary: Dictionary = {
   shareButton: "Sonuç bağlantısını kopyala",
   shareCopied: "Kopyalandı",
   shareNote:
-    "Bağlantı yanıtlarını içerir. Adres çubuğunda durur ve sayfa isteği olarak gönderilmez.",
+    "Bağlantı hassas yanıtları içermez. Adres çubuğunda durur ve sayfa isteği olarak gönderilmez.",
+  shareOmitsSensitive:
+    "Bağlantıda yok: {traits}. Bu sayfayı yenilersen bu yanıtlar düşer.",
   selectPrompt: "Bir seçenek seç",
   noSearchResult: "Sonuç bulunamadı.",
   resultTitle: "Tahminimiz",
@@ -43,7 +45,7 @@ export const trDictionary: Dictionary = {
     "Seçilen her olasılık yaklaşık %15 genişletilip birleştirilir. Bu bir güven aralığı değildir.",
   assumptionsTitle: "Hesaplama yöntemi",
   assumptionsBody:
-    "Seçilen olasılıklar çarpılır, sonra {alpha} kuvvetine yükseltilir. 1'den küçük bir üs, 1'den küçük olasılığı büyütür; birlikte görülen özellikleri dengelemek içindir. Taban, {country} nüfusudur (nüfus yılı {year}). Yaş seçilince sigara, eğitim, boy ve alkol o yaşa göre hesaplanır. Medeni hal de yaşa göre hesaplanır; ülkede takvim varsa cinsiyet de kullanılır.",
+    "Seçilen olasılıklar çarpılır, sonra {alpha} kuvvetine yükseltilir. 1'den küçük bir üs, 1'den küçük olasılığı büyütür. Bu, birlikte görülen özellikleri dengelemek içindir ve tek bir cevap seçildiğinde de geçerlidir. Taban, {country} nüfusudur (nüfus yılı {year}). Yaş seçilince eğitim ve boy o yaşa göre hesaplanır. 15 yaş altında sigara, evlilik ve alkol sorulmaz; 15 yaşından itibaren o yaşa göre hesaplanır. Medeni halde ülkede takvim varsa cinsiyet de kullanılır.",
   countryStepTitle: "İlk soru: Ülke",
   countryStepBody:
     "Tahmin bu ülkenin nüfusunu kullanır. Sonraki sorular da o ülkenin olasılıklarını kullanır.",

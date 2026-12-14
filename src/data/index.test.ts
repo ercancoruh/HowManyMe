@@ -5,6 +5,7 @@ import {
   defaultCountryCode,
   loadDatasetForCountry,
 } from "@/data"
+import measuredTraits from "@/data/sources/measured_traits.json"
 import {
   conditionalValueProbability,
   populationMarginal,
@@ -241,8 +242,7 @@ describe("country datasets", () => {
       "not_smoking",
     ])
     expect(
-      indiaSmoking?.values.find((value) => value.id === "not_smoking")?.label
-        .tr
+      indiaSmoking?.values.find((value) => value.id === "not_smoking")?.label.tr
     ).toBe("İçmiyor")
     expect(indiaSmoking?.label.tr).toBe("Sigara")
     expect(saudiAlcohol?.values.map((value) => value.id).sort()).toEqual([
@@ -281,5 +281,62 @@ describe("country datasets", () => {
       liechtensteinReligion?.values.find((value) => value.id === "christianity")
         ?.p
     ).toBeCloseTo(30912 / 37502, 4)
+  })
+
+  it("omits alcohol when the only answer would be certain", async () => {
+    for (const code of [
+      "marshall_islands",
+      "monaco",
+      "palau",
+      "san_marino",
+      "south_sudan",
+    ]) {
+      const dataset = await loadDatasetForCountry(code)
+      expect(
+        dataset.attributes.some(
+          (attribute) => attribute.id === "alcohol_status"
+        )
+      ).toBe(false)
+    }
+  })
+
+  it("asks a trait only where a cited series exists", async () => {
+    const cited = measuredTraits as Record<string, Record<string, unknown>>
+    const traits = [
+      "blood_type",
+      "eye_color",
+      "hair_color",
+      "diet_type",
+    ] as const
+    const datasets = await Promise.all(
+      countryCatalog.map((country) => loadDatasetForCountry(country.code))
+    )
+    expect(datasets).toHaveLength(195)
+    for (const dataset of datasets) {
+      expect(
+        dataset.attributes.some((attribute) => attribute.id === "pet_ownership")
+      ).toBe(false)
+      for (const trait of traits) {
+        const asked = dataset.attributes.some(
+          (attribute) => attribute.id === trait
+        )
+        const hasSeries = Object.prototype.hasOwnProperty.call(
+          cited[trait] ?? {},
+          dataset.countryCode
+        )
+        expect(asked).toBe(hasSeries)
+      }
+    }
+    const turkiye = datasets.find(
+      (dataset) => dataset.countryCode === "turkiye"
+    )
+    expect(
+      turkiye?.attributes.find((attribute) => attribute.id === "religion")
+        ?.source
+    ).toContain("2020 round")
+    expect(
+      turkiye?.attributes.find((attribute) => attribute.id === "smoker_status")
+        ?.description?.en
+    ).toContain("Ages under 15 are not asked")
   })
 })

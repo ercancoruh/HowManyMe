@@ -66,6 +66,42 @@
       "sha256": "99afb270706df638bbe61c8abb542949c3a16e886b5c72d0753a985256ac85af",
       "url": "https://www.statistikportal.li/de/publikation/bevoelkerungsstruktur-2020/2020/01/v-1/p11876",
       "description": "National census religious affiliation used where Pew has no series. Liechtenstein 2020 counts leave non-response out of the denominator."
+    },
+    {
+      "path": "owid_religious_composition.csv",
+      "sha256": "9f966af33a731f8202b64107a09400469bbd682dbae49f598413d7513c7aab20",
+      "url": "https://ourworldindata.org/grapher/religious-composition.csv?v=1&csvType=full&useColumnShortNames=false&indicator=share&religion=any_religion",
+      "description": "Pew Research Center (2025) via Our World in Data: share who identify with any religion, 2010 and 2020. The build uses the latest year, 2020."
+    },
+    {
+      "path": "owid_religion_christians.csv",
+      "sha256": "b6de0bc4bc8f3dcf973a0aa57e7b3f162c16a90e108702d5a0801659738b021b",
+      "url": "https://ourworldindata.org/grapher/religious-composition.csv?v=1&csvType=full&useColumnShortNames=false&indicator=share&religion=christians",
+      "description": "Pew Research Center (2025) via Our World in Data: Christian share, 2010 and 2020. The build uses the latest year, 2020."
+    },
+    {
+      "path": "owid_religion_muslims.csv",
+      "sha256": "2844115090eb166783bbf19b9b896e21510504761829a084088baee8832555cb",
+      "url": "https://ourworldindata.org/grapher/religious-composition.csv?v=1&csvType=full&useColumnShortNames=false&indicator=share&religion=muslims",
+      "description": "Pew Research Center (2025) via Our World in Data: Muslim share, 2010 and 2020. The build uses the latest year, 2020."
+    },
+    {
+      "path": "owid_religion_hindus.csv",
+      "sha256": "b27fa2860ebe7a69418d6b89f0fce8a71045af1d0ac1be3de0f0c610daf85041",
+      "url": "https://ourworldindata.org/grapher/religious-composition.csv?v=1&csvType=full&useColumnShortNames=false&indicator=share&religion=hindus",
+      "description": "Pew Research Center (2025) via Our World in Data: Hindu share, 2010 and 2020. The build uses the latest year, 2020."
+    },
+    {
+      "path": "owid_religion_buddhists.csv",
+      "sha256": "9994a588c8a89fc6ea2a5995cc1e3dacf4e5735e92848492927b52a5375e7f59",
+      "url": "https://ourworldindata.org/grapher/religious-composition.csv?v=1&csvType=full&useColumnShortNames=false&indicator=share&religion=buddhists",
+      "description": "Pew Research Center (2025) via Our World in Data: Buddhist share, 2010 and 2020. The build uses the latest year, 2020."
+    },
+    {
+      "path": "owid_religion_jews.csv",
+      "sha256": "cdc147eaec724c76c0e95a34a2bda4d7a103aec2788a6c95d017104a9b9f8bb8",
+      "url": "https://ourworldindata.org/grapher/religious-composition.csv?v=1&csvType=full&useColumnShortNames=false&indicator=share&religion=jews",
+      "description": "Pew Research Center (2025) via Our World in Data: Jewish share, 2010 and 2020. The build uses the latest year, 2020."
     }
   ],
   "references": [
@@ -76,7 +112,7 @@
     },
     {
       "topic": "religion",
-      "citation": "Pew Research Center, Global Religious Futures / Religion Data (2020 round).",
+      "citation": "Pew Research Center (2025), religious composition by country, 2010 and 2020 rounds, via Our World in Data. Country files use the 2020 round. Other religions is the remainder after Christians, Muslims, Hindus, Buddhists, and Jews.",
       "url": "https://www.pewresearch.org/religion/"
     },
     {

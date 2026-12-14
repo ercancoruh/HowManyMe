@@ -655,39 +655,7 @@
         "tr": "Bu ülkenin yaşa ve cinsiyete göre medeni durumu. 15 yaş altı hiç evlenmemiş sayılır. Birlikte yaşama evli sayılmaz."
       },
       "year": 2017
-    },
-    {
-      "id": "alcohol_status",
-      "label": {
-        "en": "Alcohol use",
-        "tr": "Alkol kullanımı"
-      },
-      "description": {
-        "en": "Never is the share with no alcohol in the past 12 months. Drinks is everyone else. Former and lifetime never are not separated. Under 15 is counted as never.",
-        "tr": "Hiç, son 12 ayda içki içmeyenlerin payı. İçiyor, kalan pay. Bırakan ile hiç içmemiş ayrılmıyor. 15 yaş altı hiç içmez sayılır."
-      },
-      "source": "WHO GHO SA_0000001411 (2016), past-12-month abstainers, age-standardized, both sexes. Former drinkers are not separated from lifetime abstainers. Under 15 is counted as never",
-      "year": 2016,
-      "optional": true,
-      "sensitive": true,
-      "values": [
-        {
-          "id": "drinks",
-          "label": {
-            "en": "Drinks",
-            "tr": "İçiyor"
-          },
-          "p": 1
-        }
-      ],
-      "conditioning": {
-        "kind": "adult_only",
-        "childValueId": "never",
-        "adult": {
-          "drinks": 1
-        }
-      }
     }
   ],
-  "version": "1a7eddecc5cc"
+  "version": "9fece43d7fde"
 }

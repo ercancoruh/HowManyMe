@@ -683,7 +683,7 @@
         "en": "Optional broad religion group.",
         "tr": "İsteğe bağlı geniş din grubu."
       },
-      "source": "Pew 2025 religious composition by country via OWID. Other religions is the Pew remainder after Christians, Muslims, Hindus, Buddhists, and Jews. Folk religions are inside that remainder.",
+      "source": "Pew Research Center (2025) via OWID, 2020 round. Other religions is the Pew remainder after Christians, Muslims, Hindus, Buddhists, and Jews. Folk religions are inside that remainder.",
       "year": 2020,
       "optional": true,
       "sensitive": true,
@@ -747,5 +747,5 @@
       ]
     }
   ],
-  "version": "5c7d0e53649a"
+  "version": "693347b28147"
 }

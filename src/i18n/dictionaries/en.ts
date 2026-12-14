@@ -25,7 +25,9 @@ export const enDictionary: Dictionary = {
   shareButton: "Copy result link",
   shareCopied: "Copied",
   shareNote:
-    "The link contains your answers. It stays in the address bar and is not sent as a page request.",
+    "The link leaves out sensitive answers. It stays in the address bar and is not sent as a page request.",
+  shareOmitsSensitive:
+    "Not in the link: {traits}. Refreshing this page drops those answers.",
   selectPrompt: "Choose one option",
   noSearchResult: "No results found.",
   resultTitle: "Our estimate",
@@ -42,7 +44,7 @@ export const enDictionary: Dictionary = {
     "Each selected probability is widened by about 15% on either side, then compounded. This is not a confidence interval.",
   assumptionsTitle: "How this is calculated",
   assumptionsBody:
-    "Selected probabilities are multiplied, then raised to {alpha}. An exponent below 1 makes a probability below 1 larger, which offsets traits that tend to occur together. The baseline is the population of {country} (population year {year}). When age is selected, smoking, education, height, and alcohol use that age. Marital status uses that age, and sex when this country has a schedule.",
+    "Selected probabilities are multiplied, then raised to {alpha}. An exponent below 1 makes a probability below 1 larger. That offsets traits that tend to occur together, and it also applies when only one answer is selected. The baseline is the population of {country} (population year {year}). When age is selected, education and height use that age. Smoking, marriage, and alcohol are not asked under 15; from 15 they use that age. Marital status also uses sex when this country has a schedule.",
   countryStepTitle: "First question: Country",
   countryStepBody:
     "The estimate uses this country's population. Later questions use that country's probabilities.",

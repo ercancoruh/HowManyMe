@@ -8,7 +8,7 @@ that country's population.
 
 - No backend and no database.
 - Answers stay in this tab until you leave or start over. They are not written to site storage.
-- Copying a result link puts those answers in the address hash. The hash is not sent as a page request.
+- Copying a result link puts the answers that are not marked sensitive into the address hash. Blood type, smoking, alcohol, and religion stay out of the link. The hash is not sent as a page request.
 - Country-conditioned static JSON datasets power all calculations.
 
 ## Formula
@@ -20,9 +20,9 @@ For selected attributes:
 3. Apply minimum floor to avoid literal zero.
 4. Estimate count: `estimatedCount = countryPopulation * pAdjusted`. In each country file this baseline is stored in the `worldPopulation` field.
 
-When age is selected, smoking, education, height, and marital status use the probability for that age instead of the population-wide share. Smoking applies the adult rate from age 15. Education uses the 25+ attainment mix, and younger ages keep only levels that can be completed by then. Height follows a growth curve, and shifts when sex is selected. Marital status follows a global age schedule weighted by the country's age structure. The stored probability, used when age is not selected, is that age-weighted marginal. `alpha` is applied after this step.
+When age is selected, education, height, and marital status use the probability for that age instead of the population-wide share. Smoking, marriage, and alcohol are not asked under 15. From 15, smoking uses the adult rate. Education uses the 25+ attainment mix, and younger ages keep only levels that can be completed by then. Height follows a growth curve, and shifts when sex is selected. Marital status uses the country's age and sex schedule when one exists. The stored probability, used when age is not selected, is that age-weighted marginal. `alpha` is applied after this step, including when only one trait is selected.
 
-Blood type, eye color, hair color, and diet are multiplied in only for countries with a cited series. Countries without that series are not asked those questions, and they are not filled with a world guess. Phone operating system stays in `syntheticAttributeIds` because it is a share of devices, not of people.
+Blood type, eye color, hair color, and diet are multiplied in only for countries with a cited series. Countries without that series are not asked those questions, and they are not filled with a world guess. Pet ownership is omitted. Phone operating system is not asked.
 
 The app also shows a sensitivity band: each selected probability is widened by about 15% and compounded. That band is not a confidence interval.
 

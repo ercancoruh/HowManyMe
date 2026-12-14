@@ -1,12 +1,24 @@
 {
   "summary": {
-    "generatedAt": "2026-12-14T09:18:49.302Z",
+    "generatedAt": "2026-12-14T10:13:57.318Z",
     "totalCountries": 195,
-    "countriesBelowCoverage09": 1,
+    "countriesBelowCoverage09": 4,
     "lowCoverageCountries": [
       {
         "code": "vatican_city",
         "sourceCoverageScore": 0.35
+      },
+      {
+        "code": "monaco",
+        "sourceCoverageScore": 0.8
+      },
+      {
+        "code": "palau",
+        "sourceCoverageScore": 0.8
+      },
+      {
+        "code": "san_marino",
+        "sourceCoverageScore": 0.8
       }
     ],
     "traitCoverage": {
@@ -29,8 +41,8 @@
         "realSourceRate": 1
       },
       "alcohol_status": {
-        "total": 192,
-        "realSource": 192,
+        "total": 187,
+        "realSource": 187,
         "fallbackOrSynthetic": 0,
         "realSourceRate": 1
       },
@@ -84,9 +96,9 @@
       },
       "height_band": {
         "total": 195,
-        "realSource": 0,
-        "fallbackOrSynthetic": 195,
-        "realSourceRate": 0
+        "realSource": 190,
+        "fallbackOrSynthetic": 5,
+        "realSourceRate": 0.9744
       }
     }
   },
@@ -101,11 +113,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "albania",
@@ -117,11 +128,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "algeria",
@@ -133,11 +143,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "andorra",
@@ -147,11 +156,10 @@
         "sex",
         "smoker_status",
         "alcohol_status",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "angola",
@@ -162,11 +170,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "antigua_and_barbuda",
@@ -176,11 +183,10 @@
         "sex",
         "alcohol_status",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "argentina",
@@ -192,11 +198,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "armenia",
@@ -208,11 +213,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "australia",
@@ -224,11 +228,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "austria",
@@ -240,11 +243,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "azerbaijan",
@@ -256,11 +258,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "bahamas",
@@ -272,11 +273,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "bahrain",
@@ -288,11 +288,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "bangladesh",
@@ -304,11 +303,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "barbados",
@@ -319,11 +317,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "belarus",
@@ -334,11 +331,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "belgium",
@@ -350,11 +346,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "belize",
@@ -366,11 +361,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "benin",
@@ -382,11 +376,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "bhutan",
@@ -398,11 +391,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "bolivia",
@@ -414,11 +406,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "bosnia_and_herzegovina",
@@ -429,11 +420,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "botswana",
@@ -445,11 +435,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "brazil",
@@ -461,11 +450,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "eye_color",
-        "height_band"
+        "eye_color"
       ]
     },
     {
@@ -478,11 +467,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "bulgaria",
@@ -494,11 +482,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "burkina_faso",
@@ -510,11 +497,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "burundi",
@@ -526,11 +512,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "cabo_verde",
@@ -542,11 +527,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "cambodia",
@@ -558,11 +542,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "cameroon",
@@ -574,11 +557,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "canada",
@@ -590,11 +572,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "central_african_republic",
@@ -605,11 +586,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "chad",
@@ -621,11 +601,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "chile",
@@ -637,11 +616,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "china",
@@ -653,11 +631,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "colombia",
@@ -669,11 +646,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "eye_color",
-        "height_band"
+        "eye_color"
       ]
     },
     {
@@ -686,11 +663,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "congo",
@@ -702,11 +678,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "costa_rica",
@@ -718,11 +693,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "cote_divoire",
@@ -734,11 +708,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "croatia",
@@ -750,11 +723,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "cuba",
@@ -766,11 +738,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "cyprus",
@@ -782,11 +753,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "czechia",
@@ -798,11 +768,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "democratic_republic_of_the_congo",
@@ -814,11 +783,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "denmark",
@@ -830,12 +798,12 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
         "eye_color",
-        "hair_color",
-        "height_band"
+        "hair_color"
       ]
     },
     {
@@ -846,11 +814,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "dominica",
@@ -860,11 +827,10 @@
         "sex",
         "alcohol_status",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "dominican_republic",
@@ -875,11 +841,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "ecuador",
@@ -891,11 +856,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "egypt",
@@ -907,11 +871,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "el_salvador",
@@ -923,11 +886,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "equatorial_guinea",
@@ -937,11 +899,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "eritrea",
@@ -951,11 +912,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "estonia",
@@ -967,11 +927,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "eswatini",
@@ -983,11 +942,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "ethiopia",
@@ -999,11 +957,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "fiji",
@@ -1015,11 +972,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "finland",
@@ -1031,11 +987,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "france",
@@ -1047,11 +1002,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -1063,11 +1018,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "gambia",
@@ -1079,11 +1033,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "georgia",
@@ -1095,11 +1048,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "germany",
@@ -1111,11 +1063,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -1128,11 +1080,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "greece",
@@ -1144,11 +1095,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "grenada",
@@ -1159,11 +1109,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "guatemala",
@@ -1175,11 +1124,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "guinea",
@@ -1190,11 +1138,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "guinea_bissau",
@@ -1206,11 +1153,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "guyana",
@@ -1222,11 +1168,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "haiti",
@@ -1238,11 +1183,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "honduras",
@@ -1254,11 +1198,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "hungary",
@@ -1270,11 +1213,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "iceland",
@@ -1286,11 +1228,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "india",
@@ -1302,11 +1243,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "indonesia",
@@ -1318,11 +1258,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "iran",
@@ -1334,11 +1273,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "iraq",
@@ -1350,11 +1288,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "ireland",
@@ -1366,11 +1303,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "israel",
@@ -1382,11 +1318,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "italy",
@@ -1398,11 +1333,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -1415,11 +1350,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "japan",
@@ -1431,11 +1365,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -1448,11 +1382,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "kazakhstan",
@@ -1463,11 +1396,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "kenya",
@@ -1479,11 +1411,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "kiribati",
@@ -1495,11 +1426,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "kuwait",
@@ -1511,11 +1441,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "kyrgyzstan",
@@ -1527,11 +1456,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "laos",
@@ -1543,11 +1471,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "latvia",
@@ -1559,11 +1486,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "lebanon",
@@ -1575,11 +1501,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "lesotho",
@@ -1591,11 +1516,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "liberia",
@@ -1607,11 +1531,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "libya",
@@ -1623,11 +1546,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "liechtenstein",
@@ -1653,11 +1575,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "luxembourg",
@@ -1669,11 +1590,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "madagascar",
@@ -1685,11 +1605,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "malawi",
@@ -1701,11 +1620,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "malaysia",
@@ -1717,11 +1635,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "maldives",
@@ -1733,11 +1650,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "mali",
@@ -1749,11 +1665,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "malta",
@@ -1765,26 +1680,23 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "marshall_islands",
-      "sourceCoverageScore": 1,
+      "sourceCoverageScore": 0.9,
       "realSourceTraits": [
         "age_band",
         "sex",
         "smoker_status",
-        "alcohol_status",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "mauritania",
@@ -1796,11 +1708,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "mauritius",
@@ -1812,11 +1723,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "mexico",
@@ -1828,11 +1738,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -1843,11 +1753,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "moldova",
@@ -1859,19 +1768,17 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "monaco",
-      "sourceCoverageScore": 0.9,
+      "sourceCoverageScore": 0.8,
       "realSourceTraits": [
         "age_band",
         "sex",
-        "alcohol_status",
         "education_level",
         "marital_status"
       ],
@@ -1889,11 +1796,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "montenegro",
@@ -1905,11 +1811,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "morocco",
@@ -1921,11 +1826,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "mozambique",
@@ -1937,11 +1841,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "myanmar",
@@ -1953,11 +1856,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "namibia",
@@ -1968,11 +1870,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "nauru",
@@ -1982,11 +1883,10 @@
         "sex",
         "smoker_status",
         "alcohol_status",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "nepal",
@@ -1998,11 +1898,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "netherlands",
@@ -2014,12 +1913,12 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
         "diet_type",
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -2032,11 +1931,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "nicaragua",
@@ -2047,11 +1945,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "niger",
@@ -2063,11 +1960,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "nigeria",
@@ -2079,11 +1975,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "north_korea",
@@ -2094,11 +1989,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "north_macedonia",
@@ -2110,11 +2004,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "norway",
@@ -2126,11 +2019,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "oman",
@@ -2142,11 +2034,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "pakistan",
@@ -2158,25 +2049,22 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "palau",
-      "sourceCoverageScore": 0.9,
+      "sourceCoverageScore": 0.8,
       "realSourceTraits": [
         "age_band",
         "sex",
         "smoker_status",
-        "alcohol_status",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "palestine",
@@ -2187,11 +2075,10 @@
         "smoker_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "panama",
@@ -2203,11 +2090,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "papua_new_guinea",
@@ -2219,11 +2105,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "paraguay",
@@ -2235,11 +2120,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "peru",
@@ -2251,11 +2135,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "philippines",
@@ -2267,11 +2150,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "poland",
@@ -2283,11 +2165,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "eye_color",
-        "height_band"
+        "eye_color"
       ]
     },
     {
@@ -2300,11 +2182,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "qatar",
@@ -2316,11 +2197,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "romania",
@@ -2332,11 +2212,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "russia",
@@ -2348,11 +2227,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "rwanda",
@@ -2364,11 +2242,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "saint_kitts_and_nevis",
@@ -2378,11 +2255,10 @@
         "sex",
         "alcohol_status",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "saint_lucia",
@@ -2394,11 +2270,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "saint_vincent_and_the_grenadines",
@@ -2409,11 +2284,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "samoa",
@@ -2425,19 +2299,17 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "san_marino",
-      "sourceCoverageScore": 0.9,
+      "sourceCoverageScore": 0.8,
       "realSourceTraits": [
         "age_band",
         "sex",
-        "alcohol_status",
         "education_level",
         "marital_status"
       ],
@@ -2455,11 +2327,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "saudi_arabia",
@@ -2471,11 +2342,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "senegal",
@@ -2487,11 +2357,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "serbia",
@@ -2503,11 +2372,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "seychelles",
@@ -2519,11 +2387,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "sierra_leone",
@@ -2535,11 +2402,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "singapore",
@@ -2551,11 +2417,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "slovakia",
@@ -2567,11 +2432,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "slovenia",
@@ -2583,11 +2447,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "solomon_islands",
@@ -2599,11 +2462,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "somalia",
@@ -2613,11 +2475,10 @@
         "sex",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "south_africa",
@@ -2629,11 +2490,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "south_korea",
@@ -2645,19 +2505,17 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "south_sudan",
-      "sourceCoverageScore": 1,
+      "sourceCoverageScore": 0.95,
       "realSourceTraits": [
         "age_band",
         "sex",
-        "alcohol_status",
         "religion",
         "education_level",
         "marital_status"
@@ -2676,11 +2534,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "sri_lanka",
@@ -2692,11 +2549,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "sudan",
@@ -2707,11 +2563,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "suriname",
@@ -2722,11 +2577,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "sweden",
@@ -2738,11 +2592,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "switzerland",
@@ -2754,11 +2607,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -2770,11 +2623,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "tajikistan",
@@ -2785,11 +2637,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "tanzania",
@@ -2801,11 +2652,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "thailand",
@@ -2817,11 +2667,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "timor_leste",
@@ -2833,11 +2682,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "togo",
@@ -2849,11 +2697,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "tonga",
@@ -2865,11 +2712,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "trinidad_and_tobago",
@@ -2880,11 +2726,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "tunisia",
@@ -2896,11 +2741,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "turkiye",
@@ -2912,11 +2756,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -2928,11 +2772,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "tuvalu",
@@ -2943,11 +2786,10 @@
         "smoker_status",
         "alcohol_status",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "uganda",
@@ -2959,11 +2801,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "ukraine",
@@ -2974,11 +2815,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "united_arab_emirates",
@@ -2990,11 +2830,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "united_kingdom",
@@ -3006,11 +2845,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "united_states",
@@ -3022,11 +2860,11 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
+        "marital_status",
+        "height_band"
       ],
       "fallbackTraits": [
-        "blood_type",
-        "height_band"
+        "blood_type"
       ]
     },
     {
@@ -3039,11 +2877,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "uzbekistan",
@@ -3054,11 +2891,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "vanuatu",
@@ -3069,11 +2905,10 @@
         "smoker_status",
         "alcohol_status",
         "religion",
-        "education_level"
-      ],
-      "fallbackTraits": [
+        "education_level",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "vatican_city",
@@ -3094,11 +2929,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "vietnam",
@@ -3110,11 +2944,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "yemen",
@@ -3125,11 +2958,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "zambia",
@@ -3141,11 +2973,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     },
     {
       "code": "zimbabwe",
@@ -3157,11 +2988,10 @@
         "alcohol_status",
         "religion",
         "education_level",
-        "marital_status"
-      ],
-      "fallbackTraits": [
+        "marital_status",
         "height_band"
-      ]
+      ],
+      "fallbackTraits": []
     }
   ]
 }

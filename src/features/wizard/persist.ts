@@ -30,6 +30,22 @@ export function forgetWizardStorage(): void {
   }
 }
 
+/** Sensitive traits stay out of a copied result link. */
+export function answersForShare(
+  dataset: PopulationDataset,
+  answers: UserAnswers
+): UserAnswers {
+  const shared: UserAnswers = {}
+  for (const attribute of dataset.attributes) {
+    if (attribute.sensitive) continue
+    const valueId = answers[attribute.id]
+    if (typeof valueId === "string" && valueId.length > 0) {
+      shared[attribute.id] = valueId
+    }
+  }
+  return shared
+}
+
 export function encodeShareAnswers(answers: UserAnswers): string {
   return Object.entries(answers)
     .filter(
@@ -216,17 +232,22 @@ export function clearWizardHistory(): void {
 }
 
 export function publishShareUrl(
-  countryCode: string,
+  dataset: PopulationDataset,
   answers: UserAnswers
 ): string {
   const url = new URL(window.location.href)
   url.search = ""
-  url.searchParams.set("country", countryCode)
+  url.searchParams.set("country", dataset.countryCode)
   url.searchParams.set("view", "result")
-  url.hash = `hm=${encodeShareAnswers(answers)}`
+  url.hash = `hm=${encodeShareAnswers(answersForShare(dataset, answers))}`
   const state = window.history.state as WizardHistoryState | null
   window.history.replaceState(
-    state ?? { stepIndex: 0, isComplete: true, answers, countryCode },
+    state ?? {
+      stepIndex: 0,
+      isComplete: true,
+      answers,
+      countryCode: dataset.countryCode,
+    },
     "",
     url
   )

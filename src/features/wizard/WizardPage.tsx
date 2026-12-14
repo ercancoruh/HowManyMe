@@ -296,8 +296,22 @@ function CountryWizardFlow(props: {
     props.onResetToCountryStep()
   }
 
+  const omittedSensitiveLabels = props.dataset.attributes
+    .filter(
+      (attribute) =>
+        attribute.sensitive === true &&
+        typeof wizard.answers[attribute.id] === "string"
+    )
+    .map((attribute) => attribute.label[language])
+  const shareOmitsSensitive =
+    omittedSensitiveLabels.length > 0
+      ? fillTemplate(t.shareOmitsSensitive, {
+          traits: omittedSensitiveLabels.join(", "),
+        })
+      : null
+
   const copyShareLink = () => {
-    const url = publishShareUrl(props.dataset.countryCode, wizard.answers)
+    const url = publishShareUrl(props.dataset, wizard.answers)
     setShareCopied(false)
     const done = () => setShareCopied(true)
     if (navigator.clipboard?.writeText) {
@@ -426,6 +440,11 @@ function CountryWizardFlow(props: {
                   <p className="mt-2 text-xs text-pretty text-muted-foreground">
                     {t.shareNote}
                   </p>
+                  {shareOmitsSensitive ? (
+                    <p className="mt-1 text-xs text-pretty text-muted-foreground">
+                      {shareOmitsSensitive}
+                    </p>
+                  ) : null}
                 </div>
               </div>
             </div>

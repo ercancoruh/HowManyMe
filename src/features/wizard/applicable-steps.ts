@@ -1,9 +1,13 @@
 import type { UserAnswers } from "@/features/estimator/estimate"
 
-/** Ages under 15. Marriage and alcohol are not asked for these bands. */
+/** Ages under 15. Marriage, smoking, and alcohol are not asked for these bands. */
 export const CHILD_AGE_IDS = new Set(["age_0_4", "age_5_9", "age_10_14"])
 
-const HIDDEN_FOR_CHILD = new Set(["marital_status", "alcohol_status"])
+const HIDDEN_FOR_CHILD = new Set([
+  "marital_status",
+  "smoker_status",
+  "alcohol_status",
+])
 
 export function isAttributeApplicable(
   attributeId: string,
