@@ -8,6 +8,9 @@ import {
   encodeShareAnswers,
   forgetWizardStorage,
   resolveWizardInitialState,
+  sealHistoryAnswers,
+  shareHashMismatches,
+  unsealHistoryAnswers,
 } from "@/features/wizard/persist"
 
 const dataset: PopulationDataset = {
@@ -91,6 +94,47 @@ describe("share links", () => {
     })
     expect(shared).toEqual({ age_band: "age_30_34" })
     expect(encodeShareAnswers(shared)).not.toContain("blood_type")
+  })
+
+  it("drops a valid sensitive answer when a link is opened", () => {
+    const encoded = encodeShareAnswers({
+      age_band: "age_30_34",
+      blood_type: "ab_neg",
+    })
+    Object.defineProperty(globalThis, "location", {
+      configurable: true,
+      value: {
+        search: "?country=turkiye&view=result",
+        hash: `#hm=${encoded}`,
+        pathname: "/",
+      },
+    })
+    expect(resolveWizardInitialState(dataset).answers).toEqual({
+      age_band: "age_30_34",
+    })
+    expect(
+      shareHashMismatches(`#hm=${encoded}`, { age_band: "age_30_34" })
+    ).toBe(true)
+  })
+
+  it("keeps sensitive answers in this page and strips them from history entries", () => {
+    const sealed = sealHistoryAnswers(dataset, {
+      age_band: "age_30_34",
+      blood_type: "ab_neg",
+    })
+    expect(sealed.answers).toEqual({ age_band: "age_30_34" })
+    expect(unsealHistoryAnswers(dataset, sealed)).toEqual({
+      age_band: "age_30_34",
+      blood_type: "ab_neg",
+    })
+    expect(
+      unsealHistoryAnswers(dataset, {
+        answers: { age_band: "age_30_34", blood_type: "ab_neg" },
+      })
+    ).toEqual({ age_band: "age_30_34" })
+    expect(
+      unsealHistoryAnswers(dataset, { answers: { age_band: "nope" } })
+    ).toEqual({})
   })
 
   it("restores a shared result and drops unknown ids", () => {

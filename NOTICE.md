@@ -12,4 +12,4 @@ The template world-population total is taken from a broad-age CSV published by O
 
 ## Other references
 
-Further citations for literature-based priors (Pew, WHO, UNESCO UIS, StatCounter, etc.) are summarized in [src/data/README.md](src/data/README.md) and [src/data/sources/sources.lock.json](src/data/sources/sources.lock.json).
+Further citations (Pew, WHO, UNESCO UIS, and the UN marriage tables) are summarized in [src/data/README.md](src/data/README.md) and [src/data/sources/sources.lock.json](src/data/sources/sources.lock.json).

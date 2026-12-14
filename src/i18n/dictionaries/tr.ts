@@ -60,7 +60,7 @@ export const trDictionary: Dictionary = {
   choicesSoFarTitle: "Şu ana kadar verdiğin yanıtlar",
   skippedStepLabel: "Atlandı",
   progressPersistHint:
-    "Seçimler, ayrılana veya baştan başlayana kadar bu sekmede kalır.",
+    "Seçimler, sayfayı yenileyene, ayrılana veya baştan başlayana kadar bu sekmede kalır. Sonuç bağlantısı yalnızca bağlantıdaki yanıtları geri getirir.",
   noAnswersYet: "Henüz yanıt yok — seçtiklerin burada listelenir.",
   liveEstimateTitle: "Canlı tahmin",
   estimateNoteBaseline: "Hiç özellik seçilmedi. {country} nüfusu gösteriliyor.",

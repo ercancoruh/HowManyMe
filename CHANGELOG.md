@@ -15,5 +15,6 @@
 - Smoking asks only whether someone smokes now. Former and never are no longer split by a global ratio. Alcohol asks never, former, and current drinking from WHO. The liters formula for rarely, monthly, and weekly is gone.
 - Marital status keeps living together as its own answer when World Marriage Data published it. Married still means legal marriage only. Liechtenstein's religion uses the 2020 census where Pew has no series.
 - Theme and language settings use `howmanyme.theme` and `howmanyme.language`.
-- Ages under 15 are not asked about smoking. A copied result link leaves out sensitive answers. The calculation note says the exponent also applies when only one answer is selected.
+- Ages under 15 are not asked about smoking. A copied result link leaves out sensitive answers, and loading a link does too. The calculation note says the exponent also applies when only one answer is selected.
+- Education levels a selected age cannot have finished are not offered. A marital status with probability 0 at the selected age is not offered. A single certain answer is not asked.
 - Alcohol is not asked when the series leaves a single answer at probability 1. Pew religion files are checksummed in the source lock, and the citation names the 2025 publication together with the 2020 round. The quality report counts an NCD-RisC height mean as a real source.

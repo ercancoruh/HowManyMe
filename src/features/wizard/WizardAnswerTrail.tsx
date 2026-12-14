@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "motion/react"
 
 import type { PopulationDataset } from "@/data/schema"
 import type { UserAnswers } from "@/features/estimator/estimate"
-import { isAttributeApplicable } from "@/features/wizard/applicable-steps"
+import { isStepShown } from "@/features/wizard/applicable-steps"
 import type { Dictionary, Language } from "@/i18n/types"
 import {
   PANEL_FRAME_CLASS,
@@ -45,7 +45,7 @@ export function WizardAnswerTrail({
       ? []
       : dataset.attributes
           .slice(0, endExclusive)
-          .filter((attr) => isAttributeApplicable(attr.id, answers))
+          .filter((attr) => isStepShown(attr, answers))
           .map((attr) => {
             const valueId = answers[attr.id]
             const valueLabel =

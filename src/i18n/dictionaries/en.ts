@@ -59,7 +59,7 @@ export const enDictionary: Dictionary = {
   choicesSoFarTitle: "Your answers so far",
   skippedStepLabel: "Skipped",
   progressPersistHint:
-    "Choices stay in this tab until you leave or start over.",
+    "Choices stay in this tab until you refresh, leave, or start over. A result link restores only the answers in that link.",
   noAnswersYet: "No answers yet — your selections will appear here.",
   liveEstimateTitle: "Live estimate",
   estimateNoteBaseline:

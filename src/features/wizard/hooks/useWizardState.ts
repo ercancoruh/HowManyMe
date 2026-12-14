@@ -13,12 +13,16 @@ import {
   applicableIndexes,
   nextStepIndex,
   withAnswer,
-  withoutHiddenAnswers,
+  withoutUnscoredAnswers,
 } from "@/features/wizard/applicable-steps"
 import {
+  publishShareUrl,
   pushWizardHistory,
   replaceWizardHistory,
   resolveWizardInitialState,
+  sealHistoryAnswers,
+  shareHashMismatches,
+  unsealHistoryAnswers,
   type WizardHistoryState,
 } from "@/features/wizard/persist"
 
@@ -33,7 +37,14 @@ function historyState(
   isComplete: boolean,
   answers: UserAnswers
 ): WizardHistoryState {
-  return { stepIndex, isComplete, answers, countryCode: dataset.countryCode }
+  const sealed = sealHistoryAnswers(dataset, answers)
+  return {
+    stepIndex,
+    isComplete,
+    answers: sealed.answers,
+    countryCode: dataset.countryCode,
+    sessionToken: sealed.sessionToken,
+  }
 }
 
 export function useWizardState(dataset: PopulationDataset) {
@@ -50,10 +61,14 @@ export function useWizardState(dataset: PopulationDataset) {
   const answersRef = useRef(snapshot.answers)
   const historySeeded = useRef(false)
 
-  const remember = useCallback((nextAnswers: UserAnswers) => {
-    answersRef.current = nextAnswers
-    setAnswers(nextAnswers)
-  }, [])
+  const remember = useCallback(
+    (nextAnswers: UserAnswers) => {
+      const clean = withoutUnscoredAnswers(dataset.attributes, nextAnswers)
+      answersRef.current = clean
+      setAnswers(clean)
+    },
+    [dataset.attributes]
+  )
 
   useLayoutEffect(() => {
     if (typeof window === "undefined" || historySeeded.current) return
@@ -67,6 +82,12 @@ export function useWizardState(dataset: PopulationDataset) {
       ),
       true
     )
+    if (
+      snapshot.isComplete &&
+      shareHashMismatches(window.location.hash, snapshot.answers)
+    ) {
+      publishShareUrl(dataset, snapshot.answers)
+    }
   }, [dataset, snapshot.answers, snapshot.isComplete, snapshot.stepIndex])
 
   useEffect(() => {
@@ -79,7 +100,10 @@ export function useWizardState(dataset: PopulationDataset) {
       ) {
         return
       }
-      const restored = withoutHiddenAnswers(attributeIds, state.answers ?? {})
+      const restored = withoutUnscoredAnswers(
+        dataset.attributes,
+        unsealHistoryAnswers(dataset, state)
+      )
       answersRef.current = restored
       setAnswers(restored)
       setStepIndex(clampStep(state.stepIndex, totalSteps))
@@ -87,11 +111,11 @@ export function useWizardState(dataset: PopulationDataset) {
     }
     window.addEventListener("popstate", onPop)
     return () => window.removeEventListener("popstate", onPop)
-  }, [attributeIds, totalSteps])
+  }, [dataset, totalSteps])
 
   const applicable = useMemo(
-    () => applicableIndexes(attributeIds, answers),
-    [attributeIds, answers]
+    () => applicableIndexes(attributeIds, answers, dataset.attributes),
+    [attributeIds, answers, dataset.attributes]
   )
   const position = applicable.indexOf(clampStep(stepIndex, totalSteps))
   const stepNumber = position >= 0 ? position + 1 : 1
@@ -119,13 +143,18 @@ export function useWizardState(dataset: PopulationDataset) {
     if (!id) return
     const next = { ...answersRef.current }
     delete next[id]
-    remember(withoutHiddenAnswers(attributeIds, next))
-  }, [attributeIds, remember, stepIndex, totalSteps])
+    remember(withoutUnscoredAnswers(dataset.attributes, next))
+  }, [attributeIds, dataset.attributes, remember, stepIndex, totalSteps])
 
   const goNext = useCallback(() => {
     if (totalSteps === 0) return
     const currentAnswers = answersRef.current
-    const next = nextStepIndex(attributeIds, currentAnswers, stepIndex)
+    const next = nextStepIndex(
+      attributeIds,
+      currentAnswers,
+      stepIndex,
+      dataset.attributes
+    )
     if (next === null) {
       setIsComplete(true)
       pushWizardHistory(

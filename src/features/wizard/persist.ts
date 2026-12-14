@@ -1,10 +1,10 @@
 import type { PopulationDataset } from "@/data/schema"
 import type { UserAnswers } from "@/features/estimator/estimate"
 import {
-  isAttributeApplicable,
+  isStepShown,
   lastAnsweredIndex,
   nextStepIndex,
-  withoutHiddenAnswers,
+  withoutUnscoredAnswers,
 } from "@/features/wizard/applicable-steps"
 
 /** Removed on load so another page on this origin cannot read an old wizard blob. */
@@ -13,8 +13,40 @@ export const WIZARD_STORAGE_KEY = "howmanyme.wizard.v1"
 export type WizardHistoryState = {
   stepIndex: number
   isComplete: boolean
+  /** Non-sensitive answers stored in the browser history entry. */
   answers: UserAnswers
   countryCode?: string
+  /** Key for the full in-tab answers. Lost on refresh. */
+  sessionToken?: string
+}
+
+const sessionAnswers = new Map<string, UserAnswers>()
+let sessionSerial = 0
+
+/** Keeps the full answers in this page only, and returns a history entry without sensitive ones. */
+export function sealHistoryAnswers(
+  dataset: PopulationDataset,
+  answers: UserAnswers
+): { sessionToken: string; answers: UserAnswers } {
+  const sessionToken = `s${sessionSerial}`
+  sessionSerial += 1
+  sessionAnswers.set(sessionToken, answers)
+  return { sessionToken, answers: answersForShare(dataset, answers) }
+}
+
+/** Restores this page's answers, or the history entry with sensitive traits removed. */
+export function unsealHistoryAnswers(
+  dataset: PopulationDataset,
+  state: { sessionToken?: string; answers?: UserAnswers }
+): UserAnswers {
+  if (state.sessionToken) {
+    const recalled = sessionAnswers.get(state.sessionToken)
+    if (recalled) return knownValueAnswers(dataset, recalled)
+  }
+  return knownValueAnswers(
+    dataset,
+    answersForShare(dataset, state.answers ?? {})
+  )
 }
 
 export function datasetStamp(dataset: PopulationDataset): string {
@@ -44,6 +76,15 @@ export function answersForShare(
     }
   }
   return shared
+}
+
+/** True when a result hash still carries an answer the page will not load. */
+export function shareHashMismatches(
+  hash: string,
+  answers: UserAnswers
+): boolean {
+  if (!hash.startsWith("#hm=")) return false
+  return hash.slice(4) !== encodeShareAnswers(answers)
 }
 
 export function encodeShareAnswers(answers: UserAnswers): string {
@@ -78,11 +119,10 @@ export function decodeShareAnswers(hash: string): UserAnswers {
   return answers
 }
 
-function answersForDataset(
+function knownValueAnswers(
   dataset: PopulationDataset,
   answers: UserAnswers
 ): UserAnswers {
-  const ids = dataset.attributes.map((attribute) => attribute.id)
   const known: UserAnswers = {}
   for (const attribute of dataset.attributes) {
     const valueId = answers[attribute.id]
@@ -93,7 +133,17 @@ function answersForDataset(
       known[attribute.id] = valueId
     }
   }
-  return withoutHiddenAnswers(ids, known)
+  return known
+}
+
+function answersForDataset(
+  dataset: PopulationDataset,
+  answers: UserAnswers
+): UserAnswers {
+  return withoutUnscoredAnswers(
+    dataset.attributes,
+    answersForShare(dataset, knownValueAnswers(dataset, answers))
+  )
 }
 
 function readLocation(): {
@@ -163,9 +213,9 @@ export function resolveWizardInitialState(
 
   if (typeof url.stepIndex === "number") {
     let stepIndex = clampStep(url.stepIndex, total)
-    const id = ids[stepIndex]
-    if (id && !isAttributeApplicable(id, shared)) {
-      const next = nextStepIndex(ids, shared, stepIndex - 1)
+    const current = dataset.attributes[stepIndex]
+    if (current && !isStepShown(current, shared)) {
+      const next = nextStepIndex(ids, shared, stepIndex - 1, dataset.attributes)
       if (next === null) {
         return {
           stepIndex: clampStep(stepIndex, total),
@@ -241,13 +291,21 @@ export function publishShareUrl(
   url.searchParams.set("view", "result")
   url.hash = `hm=${encodeShareAnswers(answersForShare(dataset, answers))}`
   const state = window.history.state as WizardHistoryState | null
+  const sealed = sealHistoryAnswers(dataset, answers)
   window.history.replaceState(
-    state ?? {
-      stepIndex: 0,
-      isComplete: true,
-      answers,
-      countryCode: dataset.countryCode,
-    },
+    state
+      ? {
+          ...state,
+          answers: answersForShare(dataset, state.answers ?? {}),
+          sessionToken: state.sessionToken ?? sealed.sessionToken,
+        }
+      : {
+          stepIndex: 0,
+          isComplete: true,
+          answers: sealed.answers,
+          countryCode: dataset.countryCode,
+          sessionToken: sealed.sessionToken,
+        },
     "",
     url
   )

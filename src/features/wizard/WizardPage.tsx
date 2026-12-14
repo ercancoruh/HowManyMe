@@ -33,6 +33,7 @@ import {
 } from "@/features/estimator/estimate-notes"
 import { estimateHowManyLikeMe } from "@/features/estimator/estimate"
 import { EstimateCard } from "@/features/results/EstimateCard"
+import { offeredAttributeValues } from "@/features/wizard/applicable-steps"
 import { useWizardState } from "@/features/wizard/hooks/useWizardState"
 import {
   clearWizardHistory,
@@ -274,6 +275,10 @@ function CountryWizardFlow(props: {
   const [restartOpen, setRestartOpen] = useState(false)
   const [shareCopied, setShareCopied] = useState(false)
   const currentAnswer = wizard.answers[wizard.currentAttribute.id] ?? ""
+  const offeredValues = offeredAttributeValues(
+    wizard.currentAttribute,
+    wizard.answers
+  )
   const estimate = estimateHowManyLikeMe(props.dataset, wizard.answers)
   const countryName = props.countryName[language]
   const excludedNote = excludedNoteFor(
@@ -510,12 +515,10 @@ function CountryWizardFlow(props: {
                         value={currentAnswer}
                         placeholder={t.selectPrompt}
                         emptyText={t.noSearchResult}
-                        options={wizard.currentAttribute.values.map(
-                          (value) => ({
-                            id: value.id,
-                            label: value.label[language],
-                          })
-                        )}
+                        options={offeredValues.map((value) => ({
+                          id: value.id,
+                          label: value.label[language],
+                        }))}
                         onSelect={(valueId) => {
                           wizard.selectValue(
                             wizard.currentAttribute.id,
@@ -533,7 +536,7 @@ function CountryWizardFlow(props: {
                           wizard.goNext()
                         }}
                       >
-                        {wizard.currentAttribute.values.map((value) => {
+                        {offeredValues.map((value) => {
                           const selected = currentAnswer === value.id
                           return (
                             <WizardOptionCard
